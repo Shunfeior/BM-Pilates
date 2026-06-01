@@ -1,0 +1,16 @@
+# AI / IDE config
+.claude/
+
+# Archives (historical backups)
+archive/
+
+# Design assets (large binary files)
+design/图片素材/
+design/export/
+
+# Generated exports
+code/exports/
+
+# OS files
+.DS_Store
+Thumbs.db
