@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+<meta http-equiv="Pragma" content="no-cache" />
+<meta http-equiv="Expires" content="0" />
+<title>登录 — BM 身心普拉提 后台管理</title>
+<style>
+/* ============================================================
+   Token 层 — Ant Design System
+   ============================================================ */
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --surface-warm: #f0fae8;
+  --fg: #1f1f1f;
+  --fg-2: #4b5563;
+  --muted: #697386;
+  --meta: #52c41a;
+  --border: #d9dce3;
+  --border-soft: #eef0f4;
+  --accent: #52c41a;
+  --accent-on: #ffffff;
+  --accent-hover: color-mix(in oklab, var(--accent), black 8%);
+  --accent-active: color-mix(in oklab, var(--accent), black 14%);
+  --success: #22a06b;
+  --warn: #faad14;
+  --danger: #cf1322;
+  --font-display: "Ant Sans", "Alibaba PuHuiTi", Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: "Ant Sans", "Alibaba PuHuiTi", Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "SF Mono", ui-monospace, Menlo, monospace;
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-base: 16px;
+  --text-xl: 22px;
+  --text-2xl: 32px;
+  --text-3xl: 48px;
+  --leading-body: 1.52;
+  --leading-tight: 1.08;
+  --tracking-display: -0.018em;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-pill: 9999px;
+  --elev-flat: none;
+  --elev-ring: 0 0 0 1px var(--border);
+  --elev-raised: 0 18px 42px rgba(31, 31, 31, 0.10);
+  --focus-ring: 0 0 0 4px rgba(82, 196, 26, 0.22);
+  --motion-fast: 140ms;
+  --motion-base: 220ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --container-max: 1200px;
+}
+
+/* ============================================================
+   重置 & 基础
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+  color: var(--fg);
+  background: var(--surface);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ============================================================
+   登录页布局
+   ============================================================ */
+.login-page {
+  display: flex;
+  min-height: 100vh;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #f0f2f5 0%, #e8ecf1 100%);
+  padding: var(--space-6);
+}
+
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  background: var(--bg);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--elev-raised);
+  padding: var(--space-12) var(--space-8);
+}
+
+.login-brand {
+  text-align: center;
+  margin-bottom: var(--space-8);
+}
+
+.login-brand-icon {
+  width: 56px;
+  height: 56px;
+  background: linear-gradient(135deg, var(--accent), color-mix(in oklab, var(--accent), white 30%));
+  border-radius: var(--radius-md);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--space-4);
+  color: white;
+  font-weight: 700;
+  font-size: 24px;
+  letter-spacing: var(--tracking-display);
+}
+
+.login-brand h1 {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 700;
+  letter-spacing: var(--tracking-display);
+  color: var(--fg);
+  margin-bottom: var(--space-1);
+}
+
+.login-brand p {
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+/* ============================================================
+   表单
+   ============================================================ */
+.form-group {
+  margin-bottom: var(--space-5);
+}
+
+.form-group label {
+  display: block;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--fg);
+  margin-bottom: var(--space-2);
+}
+
+.form-input {
+  width: 100%;
+  height: 44px;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  color: var(--fg);
+  background: var(--bg);
+  transition: border-color var(--motion-fast) var(--ease-standard),
+              box-shadow var(--motion-fast) var(--ease-standard);
+  outline: none;
+}
+
+.form-input::placeholder {
+  color: var(--muted);
+  opacity: 0.6;
+}
+
+.form-input:focus {
+  border-color: var(--accent);
+  box-shadow: var(--focus-ring);
+}
+
+.form-input.error {
+  border-color: var(--danger);
+}
+
+.form-hint {
+  font-size: var(--text-xs);
+  color: var(--danger);
+  margin-top: var(--space-1);
+  display: none;
+}
+
+.form-hint.visible {
+  display: block;
+}
+
+.form-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-6);
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--fg-2);
+  cursor: pointer;
+}
+
+.checkbox-label input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.forgot-link {
+  font-size: var(--text-sm);
+  color: var(--accent);
+}
+
+/* ============================================================
+   按钮
+   ============================================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  padding: 0 var(--space-6);
+  border: none;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--motion-fast) var(--ease-standard),
+              transform var(--motion-fast) var(--ease-standard),
+              box-shadow var(--motion-fast) var(--ease-standard),
+              opacity var(--motion-fast) var(--ease-standard);
+  width: 100%;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--accent-on);
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+  box-shadow: 0 4px 14px rgba(82, 196, 26, 0.30);
+}
+
+.btn-primary:active {
+  background: var(--accent-active);
+}
+
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* ============================================================
+   加载状态
+   ============================================================ */
+.btn-loading {
+  position: relative;
+  color: transparent !important;
+  pointer-events: none;
+}
+
+.btn-loading::after {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ============================================================
+   分隔线
+   ============================================================ */
+.login-divider {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin: var(--space-6) 0;
+  color: var(--muted);
+  font-size: var(--text-xs);
+}
+
+.login-divider::before,
+.login-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* ============================================================
+   消息
+   ============================================================ */
+.login-error {
+  background: var(--surface-warm);
+  border: 1px solid color-mix(in oklab, var(--danger), white 80%);
+  border-radius: var(--radius-sm);
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--text-sm);
+  color: var(--danger);
+  margin-bottom: var(--space-5);
+  display: none;
+}
+
+.login-error.visible {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* ============================================================
+   页脚
+   ============================================================ */
+.login-footer {
+  text-align: center;
+  margin-top: var(--space-6);
+  font-size: var(--text-xs);
+  color: var(--muted);
+}
+
+.login-footer a {
+  color: var(--muted);
+}
+
+/* ============================================================
+   响应式
+   ============================================================ */
+@media (max-width: 480px) {
+  .login-card {
+    padding: var(--space-8) var(--space-5);
+    box-shadow: none;
+    border-radius: 0;
+  }
+  .login-page {
+    padding: var(--space-4);
+    background: var(--bg);
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="login-page">
+  <div class="login-card">
+    <div class="login-brand">
+      <div class="login-brand-icon">BM</div>
+      <h1>后台管理</h1>
+      <p>BM 身心普拉提工作室</p>
+    </div>
+
+    <div class="login-error" id="loginError">
+      <span>账号或密码错误，请重新输入</span>
+    </div>
+
+    <form id="loginForm" novalidate>
+      <div class="form-group">
+        <label for="username">账号</label>
+        <input
+          class="form-input"
+          type="text"
+          id="username"
+          placeholder="请输入管理员账号"
+          autocomplete="username"
+          required
+        />
+        <div class="form-hint" id="usernameHint">请输入账号</div>
+      </div>
+
+      <div class="form-group">
+        <label for="password">密码</label>
+        <input
+          class="form-input"
+          type="password"
+          id="password"
+          placeholder="请输入密码"
+          autocomplete="current-password"
+          required
+        />
+        <div class="form-hint" id="passwordHint">请输入密码</div>
+      </div>
+
+      <div class="form-row">
+        <label class="checkbox-label">
+          <input type="checkbox" checked /> 记住我
+        </label>
+        <a href="#" class="forgot-link" onclick="return false;">忘记密码？</a>
+      </div>
+
+      <button type="submit" class="btn btn-primary" id="loginBtn">登 录</button>
+    </form>
+
+    <div class="login-divider">演示模式</div>
+
+    <div class="login-footer">
+      <p>试用账号：<strong>admin</strong> / 任意密码即可登录</p>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var form = document.getElementById('loginForm');
+  var username = document.getElementById('username');
+  var password = document.getElementById('password');
+  var usernameHint = document.getElementById('usernameHint');
+  var passwordHint = document.getElementById('passwordHint');
+  var loginError = document.getElementById('loginError');
+  var loginBtn = document.getElementById('loginBtn');
+
+  function clearErrors() {
+    username.classList.remove('error');
+    password.classList.remove('error');
+    usernameHint.classList.remove('visible');
+    passwordHint.classList.remove('visible');
+    loginError.classList.remove('visible');
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    clearErrors();
+
+    var hasError = false;
+
+    if (!username.value.trim()) {
+      username.classList.add('error');
+      usernameHint.classList.add('visible');
+      hasError = true;
+    }
+
+    if (!password.value.trim()) {
+      password.classList.add('error');
+      passwordHint.classList.add('visible');
+      hasError = true;
+    }
+
+    if (hasError) return;
+
+    // Simulate login
+    loginBtn.disabled = true;
+    loginBtn.classList.add('btn-loading');
+    loginBtn.textContent = '登录中…';
+
+    setTimeout(function () {
+      // Demo: any password works, username must not be empty
+      if (username.value.trim().toLowerCase() === 'admin' || password.value.trim().length >= 1) {
+        // Success — redirect to dashboard
+        window.location.href = 'dashboard.html';
+      } else {
+        loginError.classList.add('visible');
+        loginBtn.disabled = false;
+        loginBtn.classList.remove('btn-loading');
+        loginBtn.textContent = '登 录';
+      }
+    }, 800);
+  });
+
+  // Clear errors on input
+  username.addEventListener('input', function () {
+    username.classList.remove('error');
+    usernameHint.classList.remove('visible');
+    loginError.classList.remove('visible');
+  });
+
+  password.addEventListener('input', function () {
+    password.classList.remove('error');
+    passwordHint.classList.remove('visible');
+    loginError.classList.remove('visible');
+  });
+
+  // Pre-fill demo account for convenience
+  username.value = 'admin';
+})();
+</script>
+
+</body>
+</html>

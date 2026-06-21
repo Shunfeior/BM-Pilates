@@ -1,0 +1,27 @@
+User-agent: *
+Allow: /
+
+# AI 爬虫友好策略
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: Bytespider
+Allow: /
+
+# 站点地图
+Sitemap: https://bm-pilates.com/sitemap-index.xml

@@ -1,0 +1,156 @@
+---
+/**
+ * HeroSection.astro — Hero 区
+ * 900px 高，全出血背景图 + 左栏 560px 文字列
+ * 大标题(80px) + 副标题 + 双 CTA + 5 个 FloatTag + "2000+会员" 社交证明
+ */
+
+import FloatTag from '../FloatTag.astro';
+
+// 5 个漂浮标签的定位数据
+const floatTags = [
+  { text: '北极星全体系认证', top: '18%', right: '8%' },
+  { text: '全曼丽丘进口器械', top: '35%', right: '20%' },
+  { text: '一对一私教', top: '52%', right: '6%' },
+  { text: '产后修复专项', top: '68%', right: '22%' },
+  { text: '核心床训练', top: '82%', right: '10%' },
+];
+---
+
+<section
+  class="relative flex h-[900px] w-full items-center overflow-hidden"
+  id="hero"
+>
+  <!-- 背景图（含视差） -->
+  <div
+    class="hero-bg absolute inset-0 bg-cover bg-center"
+    style="background-image: url('/images/hero/hero-bg.jpeg');"
+  >
+    <!-- 渐变遮罩 -->
+    <div class="absolute inset-0 bg-gradient-to-r from-black/60 via-black/30 to-transparent"></div>
+  </div>
+
+  <!-- 左栏文字内容 -->
+  <div class="relative z-10 mx-auto w-full max-w-[1440px] px-[80px]">
+    <div class="max-w-[560px] text-white">
+      <!-- 副标题 -->
+      <p class="mb-[24px] font-[var(--font-caption)] text-[14px] font-semibold uppercase tracking-[0.2em] text-[var(--primary)]">
+        BM 身心普拉提 · 深圳
+      </p>
+
+      <!-- 大标题 -->
+      <h1 class="font-[var(--font-primary)] text-[80px] font-bold leading-[1.1]">
+        身心的疗愈<br />从精准的<br />运动开始
+      </h1>
+
+      <!-- 副标题 -->
+      <p class="mt-[24px] max-w-[495px] text-[18px] leading-[1.8] text-white/90">
+        北极星认证教练团队 · 全曼丽丘进口器械 · 一对一私密训练空间。
+        专注体态矫正、产后修复和运动康复。
+      </p>
+
+      <!-- 双 CTA -->
+      <div class="mt-[40px] flex gap-[16px]">
+        <a
+          href="/courses"
+          class="rounded-[var(--radius-pill)] bg-[var(--primary)] px-[32px] py-[14px] font-[var(--font-secondary)] text-[16px] font-semibold text-[var(--primary-foreground)] transition-opacity hover:opacity-90"
+        >
+          预约体验课
+        </a>
+        <a
+          href="/qa"
+          class="rounded-[var(--radius-pill)] border-2 border-white/80 px-[32px] py-[14px] font-[var(--font-secondary)] text-[16px] font-semibold text-white transition-colors hover:bg-white hover:text-[var(--foreground)]"
+        >
+          了解更多
+        </a>
+      </div>
+
+      <!-- 社交证明 -->
+      <div class="mt-[40px] flex items-center gap-[12px]">
+        <!-- 头像组占位 -->
+        <div class="flex -space-x-3">
+          <div class="h-[36px] w-[36px] rounded-full border-2 border-white bg-[var(--secondary)]"></div>
+          <div class="h-[36px] w-[36px] rounded-full border-2 border-white bg-[var(--accent)]"></div>
+          <div class="h-[36px] w-[36px] rounded-full border-2 border-white bg-[var(--primary)]"></div>
+          <div class="h-[36px] w-[36px] rounded-full border-2 border-white bg-[var(--ring)]"></div>
+        </div>
+        <p class="font-[var(--font-secondary)] text-[14px] text-white/80">
+          <span class="font-bold text-white">2000+</span> 会员的信赖
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 漂浮标签 -->
+  <div class="pointer-events-none absolute inset-0 z-5">
+    {floatTags.map((tag) => (
+      <div
+        class="absolute float-tag"
+        style={`top: ${tag.top}; right: ${tag.right};`}
+      >
+        <FloatTag text={tag.text} />
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  /* 漂浮动画 */
+  @media (prefers-reduced-motion: no-preference) {
+    .float-tag {
+      animation: floatTag 4s ease-in-out infinite;
+    }
+    .float-tag:nth-child(2) { animation-delay: 0.5s; }
+    .float-tag:nth-child(3) { animation-delay: 1s; }
+    .float-tag:nth-child(4) { animation-delay: 1.5s; }
+    .float-tag:nth-child(5) { animation-delay: 2s; }
+  }
+
+  @keyframes floatTag {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+</style>
+
+<script>
+  /**
+   * Hero 视差效果 — 滚动时背景图微移
+   * 移动端降级
+   */
+  const initHeroParallax = () => {
+    const prefersReducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
+    const isMobile = window.innerWidth < 768;
+
+    if (prefersReducedMotion || isMobile) return;
+
+    const heroBg = document.querySelector<HTMLElement>('.hero-bg');
+    if (!heroBg) return;
+
+    let ticking = false;
+
+    const updateParallax = () => {
+      const scrolled = window.scrollY;
+      const heroHeight = 900;
+      if (scrolled < heroHeight) {
+        const offset = scrolled * 0.3;
+        heroBg.style.transform = `translateY(${offset}px)`;
+      }
+      ticking = false;
+    };
+
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        requestAnimationFrame(updateParallax);
+        ticking = true;
+      }
+    }, { passive: true });
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initHeroParallax);
+  } else {
+    initHeroParallax();
+  }
+</script>

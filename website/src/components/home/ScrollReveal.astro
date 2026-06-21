@@ -1,0 +1,92 @@
+---
+/**
+ * ScrollReveal.astro — 滚动渐入动画 wrapper
+ * 使用 IntersectionObserver，遵循 prefers-reduced-motion
+ * 接受 <slot />，包裹内容
+ */
+
+interface Props {
+  delay?: number; // 延迟 ms
+  direction?: 'up' | 'left' | 'right'; // 入场方向
+  threshold?: number; // 可见比例阈值 0-1
+  class?: string; // 附加 class
+}
+
+const {
+  delay = 0,
+  direction = 'up',
+  threshold = 0.15,
+  class: className = '',
+} = Astro.props;
+
+// 根据方向设置初始 transform
+const initialTransform = {
+  up: 'translateY(40px)',
+  left: 'translateX(-40px)',
+  right: 'translateX(40px)',
+}[direction];
+
+const elementId = `scroll-reveal-${Math.random().toString(36).substring(2, 9)}`;
+---
+
+<div
+  id={elementId}
+  class={`scroll-reveal ${className}`}
+  data-delay={delay}
+  data-threshold={threshold}
+  style={`opacity: 0; transform: ${initialTransform}; transition: opacity 0.7s ease, transform 0.7s ease; transition-delay: ${delay}ms;`}
+>
+  <slot />
+</div>
+
+<script>
+  /**
+   * ScrollReveal 交互逻辑
+   * 使用 IntersectionObserver 检测元素进入视口，触发渐入动画
+   * 遵循 prefers-reduced-motion
+   */
+  const initScrollReveal = () => {
+    const prefersReducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
+
+    const elements = document.querySelectorAll<HTMLElement>('.scroll-reveal');
+
+    if (prefersReducedMotion) {
+      // 如果用户偏好减少动画，直接显示所有元素
+      elements.forEach((el) => {
+        el.style.opacity = '1';
+        el.style.transform = 'none';
+      });
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const el = entry.target as HTMLElement;
+            el.style.opacity = '1';
+            el.style.transform = 'none';
+            observer.unobserve(el);
+          }
+        });
+      },
+      {
+        threshold: 0.15,
+        rootMargin: '0px 0px -50px 0px',
+      }
+    );
+
+    elements.forEach((el) => {
+      observer.observe(el);
+    });
+  };
+
+  // DOMContentLoaded 时初始化
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initScrollReveal);
+  } else {
+    initScrollReveal();
+  }
+</script>

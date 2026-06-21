@@ -1,0 +1,105 @@
+---
+/**
+ * Navbar.astro — 导航栏组件
+ * 支持两种变体：default（亮色背景）和 hero（透明背景+白色文字）
+ */
+
+import { siteConfig } from '../data/site-config';
+
+interface Props {
+  variant?: 'default' | 'hero';
+}
+
+const { variant = 'default' } = Astro.props;
+const { nav, siteName, contact } = siteConfig;
+
+// 根据 variant 决定样式
+const isHero = variant === 'hero';
+const navBg = isHero ? 'bg-transparent' : 'bg-[var(--background)]';
+const navText = isHero ? 'text-white' : 'text-[var(--foreground)]';
+const logoColor = isHero ? 'text-white' : 'text-[var(--foreground)]';
+const iconColor = isHero ? 'text-white' : 'text-[var(--foreground)]';
+const ctaVariant = isHero
+  ? 'bg-[var(--primary)] text-[var(--primary-foreground)]'
+  : 'bg-[var(--primary)] text-[var(--primary-foreground)]';
+---
+
+<nav
+  id="navbar"
+  class={`fixed top-0 left-0 z-50 w-full transition-all duration-300 ${navBg} ${navText}`}
+  data-variant={variant}
+>
+  <div class="mx-auto flex h-[72px] max-w-[1440px] items-center justify-between px-[80px]">
+    <!-- Logo -->
+    <a href="/" class={`font-[var(--font-primary)] text-[20px] font-bold ${logoColor}`}>
+      {siteName}
+    </a>
+
+    <!-- 导航项 -->
+    <ul class="flex items-center gap-[40px]">
+      {nav.map((item) => (
+        <li>
+          <a
+            href={item.href}
+            class={`font-[var(--font-secondary)] text-[14px] font-medium link-underline ${navText}`}
+          >
+            {item.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <!-- 右侧操作区 -->
+    <div class="flex items-center gap-[16px]">
+      <!-- 语言切换 -->
+      <button
+        class={`flex h-[36px] w-[36px] items-center justify-center rounded-[var(--radius-pill)] transition-colors hover:bg-black/10 ${iconColor}`}
+        aria-label="切换语言"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10" />
+          <line x1="2" y1="12" x2="22" y2="12" />
+          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+        </svg>
+      </button>
+
+      <!-- 主题切换 -->
+      <button
+        class={`flex h-[36px] w-[36px] items-center justify-center rounded-[var(--radius-pill)] transition-colors hover:bg-black/10 ${iconColor}`}
+        aria-label="切换主题"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+        </svg>
+      </button>
+
+      <!-- 联系我们按钮 -->
+      <a
+        href={`tel:${contact.phone}`}
+        class={`rounded-[var(--radius-pill)] px-[24px] py-[10px] font-[var(--font-secondary)] text-[14px] font-medium transition-opacity hover:opacity-90 ${ctaVariant}`}
+      >
+        联系我们
+      </a>
+    </div>
+  </div>
+</nav>
+
+<!-- 滚动时切换导航栏样式（仅 hero 变体） -->
+{isHero && (
+  <script>
+    const navbar = document.getElementById('navbar');
+    if (navbar) {
+      const handleScroll = () => {
+        if (window.scrollY > 100) {
+          navbar.classList.remove('bg-transparent', 'text-white');
+          navbar.classList.add('bg-[var(--background)]', 'text-[var(--foreground)]', 'shadow-md');
+        } else {
+          navbar.classList.add('bg-transparent', 'text-white');
+          navbar.classList.remove('bg-[var(--background)]', 'text-[var(--foreground)]', 'shadow-md');
+        }
+      };
+      window.addEventListener('scroll', handleScroll, { passive: true });
+      handleScroll();
+    }
+  </script>
+)}

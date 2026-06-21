@@ -1,0 +1,59 @@
+<!--
+  BM Pilates — Course Schema 模板
+  用途: 嵌入课程页面 <head>，标记为结构化课程
+  部署: 每种课程类型一条 Course Schema
+  注意: description 80-120 字，provider 引用 Organization
+-->
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "Course",
+    "name": "BM Pilates 私教体验课",
+    "description": "包含完整体态评估和30分钟核心床训练，让你在专业教练一对一的引导下，真实感受普拉提的魅力。适合初次接触普拉提、不确定是否适合长期训练的学员。",
+    "provider": {
+      "@type": "Organization",
+      "name": "BM Pilates",
+      "sameAs": "https://bm-pilates.com"
+    },
+    "offers": {
+      "@type": "Offer",
+      "category": "Paid"
+    },
+    "educationalCredentialAwarded": "无（体验课不颁发认证）",
+    "inLanguage": "zh-CN"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Course",
+    "name": "BM Pilates 一对一私教课",
+    "description": "标准时长55分钟的个性化训练课程，包含课前体态评估、45分钟一对一精准指导和课后反馈。由北极星认证普拉提导师根据学员身体状况和训练目标定制方案。",
+    "provider": {
+      "@type": "Organization",
+      "name": "BM Pilates",
+      "sameAs": "https://bm-pilates.com"
+    },
+    "offers": {
+      "@type": "Offer",
+      "category": "Paid"
+    },
+    "inLanguage": "zh-CN"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Course",
+    "name": "BM Pilates 小班课",
+    "description": "2-4人的精品小班课程，在统一训练主题下，每位学员获得个性化指导和纠正。适合已有基础、想规律训练、或喜欢小团体氛围的学员。建议与私教课搭配进行。",
+    "provider": {
+      "@type": "Organization",
+      "name": "BM Pilates",
+      "sameAs": "https://bm-pilates.com"
+    },
+    "offers": {
+      "@type": "Offer",
+      "category": "Paid"
+    },
+    "inLanguage": "zh-CN"
+  }
+]
+</script>

@@ -1,0 +1,66 @@
+---
+/**
+ * CoursesSection.astro — 精选课程区
+ * SectionLabel "OUR COURSES" + 左侧大卡(562px, featured) + 右侧双列小卡
+ * 从 courses.ts 取前 5 门课程（1 featured + 4 default）
+ */
+
+import SectionLabel from '../SectionLabel.astro';
+import CourseCard from '../CourseCard.astro';
+import ScrollReveal from './ScrollReveal.astro';
+import { courses } from '../../data/courses';
+
+// 取前 5 门课程：第 1 门作为 featured，其余 4 门作为 default
+const featuredCourse = courses[0];
+const regularCourses = courses.slice(1, 5);
+---
+
+<section class="w-full bg-[var(--background)] py-[100px]" id="courses">
+  <div class="mx-auto max-w-[1440px] px-[80px]">
+    <!-- 区块标题 -->
+    <ScrollReveal direction="up">
+      <div class="mb-[60px] flex items-end justify-between">
+        <div>
+          <div class="mb-[16px]">
+            <SectionLabel text="OUR COURSES" />
+          </div>
+          <h2 class="font-[var(--font-primary)] text-[48px] font-bold leading-tight text-[var(--foreground)]">
+            精选课程
+          </h2>
+          <p class="mt-[16px] max-w-[560px] text-[16px] leading-[1.8] text-[var(--muted-foreground)]">
+            从体态评估到产后修复，从核心训练到颅骶疗法。找到适合您身体需求的课程。
+          </p>
+        </div>
+        <a
+          href="/courses"
+          class="group flex items-center gap-[8px] font-[var(--font-secondary)] text-[16px] font-medium text-[var(--accent)] transition-opacity hover:opacity-80"
+        >
+          查看全部课程
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="transition-transform group-hover:translate-x-1">
+            <line x1="5" y1="12" x2="19" y2="12" />
+            <polyline points="12 5 19 12 12 19" />
+          </svg>
+        </a>
+      </div>
+    </ScrollReveal>
+
+    <!-- 课程卡片网格：左侧大卡 + 右侧双列 -->
+    <div class="flex gap-[24px]">
+      <!-- 左侧 Featured 大卡 -->
+      <ScrollReveal direction="left" class="flex-shrink-0">
+        <div class="w-[562px]">
+          <CourseCard course={featuredCourse} variant="featured" />
+        </div>
+      </ScrollReveal>
+
+      <!-- 右侧双列小卡 -->
+      <div class="flex flex-1 flex-wrap gap-[24px]">
+        {regularCourses.map((course, index) => (
+          <ScrollReveal direction="up" delay={index * 100}>
+            <CourseCard course={course} variant="default" />
+          </ScrollReveal>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

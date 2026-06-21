@@ -1,0 +1,130 @@
+%% BM Pilates — 类图（数据结构与接口）
+%% 来源：前端官网-架构设计.md §3.1
+
+classDiagram
+    class SiteConfig {
+        +string siteName
+        +string siteUrl
+        +string description
+        +ContactInfo contact
+        +NavItem[] nav
+        +SocialLink[] socials
+    }
+
+    class ContactInfo {
+        +string phone
+        +string wechatId
+        +string wechatQrCode
+        +string address
+        +string subway
+    }
+
+    class NavItem {
+        +string label
+        +string href
+        +boolean external
+    }
+
+    class SocialLink {
+        +string platform
+        +string label
+        +string url
+        +string icon
+    }
+
+    class Course {
+        +string id
+        +CourseType type
+        +string name
+        +number salePrice
+        +number regularPrice
+        +number durationMin
+        +string category
+        +string image
+        +string description
+        +string[] suitableFor
+    }
+
+    class QAItem {
+        +string id
+        +string question
+        +string answer
+        +string[] tags
+        +string anchor
+        +boolean featured
+    }
+
+    class QACategory {
+        +string id
+        +string label
+        +string slug
+        +number count
+    }
+
+    class Article {
+        +string slug
+        +string title
+        +string description
+        +string category
+        +string[] tags
+        +string datePublished
+        +string dateModified
+        +number wordCount
+        +string coverImage
+        +string excerpt
+        +ArticleTemplate template
+        +string reviewer
+        +string reviewerCredential
+    }
+
+    class ArticleContent {
+        +string slug
+        +string body
+        +ArticleToc[] headings
+    }
+
+    class ArticleToc {
+        +string id
+        +string text
+        +number level
+    }
+
+    class Instructor {
+        +string id
+        +string name
+        +string title
+        +string[] credentials
+        +string[] specialties
+        +string bio
+        +string image
+        +string imagePortrait
+    }
+
+    class Testimonial {
+        +string id
+        +string author
+        +string role
+        +string content
+        +number rating
+        +string date
+    }
+
+    class ArticleTemplate {
+        <<enumeration>>
+        TUTORIAL
+        COLUMN
+    }
+
+    class CourseType {
+        <<enumeration>>
+        TRIAL
+        FORMAL
+    }
+
+    SiteConfig --> ContactInfo
+    SiteConfig --> NavItem
+    SiteConfig --> SocialLink
+    Article --> ArticleTemplate
+    Course --> CourseType
+    QAItem --> QACategory : tags reference
+    Article --> ArticleContent : slug reference

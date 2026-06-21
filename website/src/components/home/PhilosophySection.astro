@@ -1,0 +1,61 @@
+---
+/**
+ * PhilosophySection.astro — 品牌宣言区
+ * #121212 深色全出血，白色文字
+ * SectionLabel "OUR PHILOSOPHY" + 60px 标题 + 680px 正文 + 英文引用
+ */
+
+import ScrollReveal from './ScrollReveal.astro';
+---
+
+<section class="w-full bg-[#121212] text-white py-[100px]" id="philosophy">
+  <div class="mx-auto max-w-[1440px] px-[80px]">
+    <div class="mx-auto max-w-[900px]">
+      <!-- 英文标签 -->
+      <ScrollReveal direction="up">
+        <div class="flex justify-center mb-[40px]">
+          <span class="font-[var(--font-caption)] text-[14px] font-semibold uppercase tracking-[0.3em] text-[var(--primary)]">
+            OUR PHILOSOPHY
+          </span>
+        </div>
+      </ScrollReveal>
+
+      <!-- 大标题 -->
+      <ScrollReveal direction="up" delay={100}>
+        <h2 class="text-center font-[var(--font-primary)] text-[60px] font-bold leading-[1.2]">
+          运动即疗愈
+        </h2>
+      </ScrollReveal>
+
+      <!-- 英文引用 -->
+      <ScrollReveal direction="up" delay={200}>
+        <p class="mt-[16px] text-center font-[var(--font-caption)] text-[20px] font-light italic text-white/60">
+          "Movement is medicine."
+        </p>
+      </ScrollReveal>
+
+      <!-- 正文 -->
+      <ScrollReveal direction="up" delay={300}>
+        <div class="mx-auto mt-[48px] max-w-[680px] text-center">
+          <p class="font-[var(--font-secondary)] text-[18px] leading-[1.8] text-white/85">
+            我们相信，真正的普拉提不只是运动，更是一种身体的重新教育。BM身心普拉提以北极星（Polestar Pilates）全体系认证为基石，将康复医学的评估思维融入每一次训练——不只教你怎么做，更让你理解为什么这样做。
+          </p>
+          <p class="mt-[24px] font-[var(--font-secondary)] text-[18px] leading-[1.8] text-white/85">
+            从深层核心激活到骨骼排列矫正，从产后修复到慢性疼痛管理，每一节课都是教练基于临床推理为您量身定制的康复方案。全曼丽丘进口器械的弹簧系统，让训练在安全的可控范围内精准地触达你的身体需求。
+          </p>
+        </div>
+      </ScrollReveal>
+
+      <!-- 分隔线装饰 -->
+      <ScrollReveal direction="up" delay={400}>
+        <div class="mt-[64px] flex items-center justify-center gap-[16px]">
+          <div class="h-[1px] w-[60px] bg-white/20"></div>
+          <span class="font-[var(--font-caption)] text-[12px] uppercase tracking-[0.3em] text-white/40">
+            BM Pilates
+          </span>
+          <div class="h-[1px] w-[60px] bg-white/20"></div>
+        </div>
+      </ScrollReveal>
+    </div>
+  </div>
+</section>

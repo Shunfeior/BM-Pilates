@@ -1,0 +1,546 @@
+---
+/**
+ * knowledge/[slug].astro — 知识库详情页
+ * getStaticPaths() 为 7 篇文章各生成静态页
+ * Article Header + Body + Footer + 相关文章 + CTA
+ * Article Schema + BreadcrumbList Schema 注入
+ */
+
+import { getCollection, render } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+import PageLayout from '../../layouts/PageLayout.astro';
+import TagChip from '../../components/TagChip.astro';
+import CTA from '../../components/CTA.astro';
+import BlogCard from '../../components/BlogCard.astro';
+import SectionLabel from '../../components/SectionLabel.astro';
+import { getArticleBySlug, getRelatedArticles } from '../../data/articles';
+import { knowledgeCategories } from '../../data/knowledge-categories';
+import { qaItems } from '../../data/qa';
+import { ArticleTemplate } from '../../types';
+import type { Article } from '../../types';
+
+// 为每篇文章生成静态路径
+export async function getStaticPaths() {
+  const articleEntries = await getCollection('articles');
+  return articleEntries.map((entry) => ({
+    params: { slug: entry.slug },
+    props: { entry },
+  }));
+}
+
+type Props = {
+  entry: CollectionEntry<'articles'>;
+};
+
+const { entry } = Astro.props as Props;
+const { Content, headings } = await render(entry);
+
+// 从 articles.ts 获取完整元数据
+const articleMeta = getArticleBySlug(entry.slug);
+
+// 如果 articles.ts 中没有，使用 content collection 的 frontmatter
+const article: Article = articleMeta || {
+  slug: entry.slug,
+  title: entry.data.title,
+  description: entry.data.description,
+  category: entry.data.category,
+  tags: [entry.data.category],
+  datePublished: '2026-06-10T08:00:00+08:00',
+  dateModified: '2026-06-10T08:00:00+08:00',
+  wordCount: 0,
+  coverImage: '/images/courses/core-activation.jpg',
+  excerpt: entry.data.description,
+  template: ArticleTemplate.TUTORIAL,
+  reviewer: entry.data.reviewer || 'BM身心普拉提导师团队',
+  reviewerCredential: entry.data.reviewerCredential || '北极星普拉提（Polestar Pilates）全体系认证',
+};
+
+// 获取分类信息
+const category = knowledgeCategories.find((c) => c.slug === article.category);
+
+// 格式化日期
+const formatDate = (dateStr: string): string => {
+  const date = new Date(dateStr);
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${year}年${month}月${day}日`;
+};
+
+const formattedDate = formatDate(article.datePublished);
+
+// 相关文章（同分类）
+const relatedArticles = getRelatedArticles(article.slug, 3);
+
+// 相关 Q&A（基于文章分类）
+const relatedQA = qaItems
+  .filter((qa) => qa.tags.includes(article.category))
+  .slice(0, 5);
+
+// Article Schema
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: article.title,
+  description: article.description,
+  datePublished: article.datePublished,
+  dateModified: article.dateModified,
+  author: {
+    '@type': 'Person',
+    name: 'BM身心普拉提导师团队',
+    url: 'https://bm-pilates.com',
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: 'BM身心普拉提',
+    url: 'https://bm-pilates.com',
+  },
+  reviewedBy: {
+    '@type': 'Person',
+    name: article.reviewer,
+    hasCredential: {
+      '@type': 'EducationalOccupationalCredential',
+      name: article.reviewerCredential,
+    },
+  },
+  mainEntityOfPage: {
+    '@type': 'WebPage',
+    '@id': `https://bm-pilates.com/knowledge/${article.slug}`,
+  },
+  wordCount: String(article.wordCount),
+  inLanguage: 'zh-CN',
+};
+
+// BreadcrumbList Schema
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: '首页',
+      item: 'https://bm-pilates.com',
+    },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: '知识库',
+      item: 'https://bm-pilates.com/knowledge',
+    },
+    {
+      '@type': 'ListItem',
+      position: 3,
+      name: category?.label || article.category,
+      item: `https://bm-pilates.com/knowledge?tag=${article.category}`,
+    },
+    {
+      '@type': 'ListItem',
+      position: 4,
+      name: article.title,
+      item: `https://bm-pilates.com/knowledge/${article.slug}`,
+    },
+  ],
+};
+
+const pageTitle = `${article.title} | BM身心普拉提`;
+const canonical = `https://bm-pilates.com/knowledge/${article.slug}`;
+const ogImage = article.coverImage;
+---
+
+<PageLayout
+  title={pageTitle}
+  description={article.description}
+  canonical={canonical}
+  ogImage={ogImage}
+  ogType="article"
+  publishedTime={article.datePublished}
+  modifiedTime={article.dateModified}
+  schema={[articleSchema, breadcrumbSchema]}
+>
+  <!-- Article Header (680px) -->
+  <article>
+    <header class="bg-[var(--background)] pt-[80px] pb-[40px]">
+      <div class="mx-auto max-w-[680px] px-[40px]">
+        <!-- 面包屑导航 -->
+        <nav class="flex flex-wrap items-center gap-[6px] font-[var(--font-caption)] text-[12px] text-[var(--muted-foreground)]" aria-label="面包屑导航">
+          <a href="/" class="transition-colors hover:text-[var(--accent)]">首页</a>
+          <span>/</span>
+          <a href="/knowledge" class="transition-colors hover:text-[var(--accent)]">知识库</a>
+          <span>/</span>
+          <a href={`/knowledge?tag=${article.category}`} class="transition-colors hover:text-[var(--accent)]">
+            {category?.label || article.category}
+          </a>
+          <span>/</span>
+          <span class="text-[var(--foreground)]">{article.title}</span>
+        </nav>
+
+        <!-- 分类 Tag -->
+        <div class="mt-[24px]">
+          <TagChip text={category?.label || article.category} active={true} />
+        </div>
+
+        <!-- 文章标题 -->
+        <h1 class="mt-[20px] font-[var(--font-primary)] text-[40px] font-bold leading-[1.3] text-[var(--foreground)]">
+          {article.title}
+        </h1>
+
+        <!-- Meta 信息 -->
+        <div class="mt-[20px] flex flex-wrap items-center gap-[16px] font-[var(--font-secondary)] text-[14px] text-[var(--muted-foreground)]">
+          <span class="flex items-center gap-[6px]">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+              <line x1="16" y1="2" x2="16" y2="6" />
+              <line x1="8" y1="2" x2="8" y2="6" />
+              <line x1="3" y1="10" x2="21" y2="10" />
+            </svg>
+            {formattedDate}
+          </span>
+          <span class="flex items-center gap-[6px]">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <polyline points="14 2 14 8 20 8" />
+            </svg>
+            {article.wordCount} 字
+          </span>
+          <span class="flex items-center gap-[6px]">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+              <circle cx="12" cy="7" r="4" />
+            </svg>
+            审阅：{article.reviewer}
+          </span>
+        </div>
+        <p class="mt-[8px] font-[var(--font-secondary)] text-[14px] text-[var(--muted-foreground)]">
+          {article.reviewerCredential}
+        </p>
+      </div>
+    </header>
+
+    <!-- 头图 -->
+    {article.coverImage && (
+      <div class="mx-auto max-w-[1120px] px-[80px]">
+        <div class="overflow-hidden rounded-[var(--radius-medium)]">
+          <img
+            src={article.coverImage}
+            alt={article.title}
+            class="h-[400px] w-full object-cover"
+            loading="eager"
+          />
+        </div>
+      </div>
+    )}
+
+    <!-- TOC (目录) -->
+    {headings.length > 0 && (
+      <div class="mx-auto max-w-[720px] px-[40px] mt-[40px]">
+        <div class="rounded-[var(--radius-medium)] border border-[var(--border)] bg-[var(--card)] p-[24px]">
+          <h2 class="font-[var(--font-caption)] text-[12px] font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">
+            目录
+          </h2>
+          <ul class="mt-[12px] space-y-[6px]">
+            {headings.map((h: { depth: number; slug: string; text: string }) => (
+              <li style={`padding-left: ${(h.depth - 2) * 16}px`}>
+                <a
+                  href={`#${h.slug}`}
+                  class="font-[var(--font-secondary)] text-[14px] text-[var(--foreground)] transition-colors hover:text-[var(--accent)]"
+                >
+                  {h.text}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    )}
+
+    <!-- Article Body (720px 居中) -->
+    <div class="mx-auto max-w-[720px] px-[40px] py-[48px]">
+      <div class="article-body font-[var(--font-secondary)] text-[17px] leading-[1.8] text-[var(--foreground)]">
+        <Content />
+      </div>
+    </div>
+
+    <!-- Article Footer -->
+    <footer class="mx-auto max-w-[720px] px-[40px] pb-[48px]">
+      <div class="border-t border-[var(--border)] pt-[32px]">
+        <!-- 返回知识库 + 分享 -->
+        <div class="flex items-center justify-between">
+          <a
+            href="/knowledge"
+            class="inline-flex items-center gap-[6px] font-[var(--font-secondary)] text-[14px] font-medium text-[var(--accent)] transition-opacity hover:opacity-80"
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="15 18 9 12 15 6" />
+            </svg>
+            返回知识库
+          </a>
+
+          <button
+            type="button"
+            id="share-btn"
+            class="inline-flex items-center gap-[6px] rounded-[var(--radius-pill)] border border-[var(--border)] px-[16px] py-[8px] font-[var(--font-secondary)] text-[14px] font-medium text-[var(--foreground)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="18" cy="5" r="3" />
+              <circle cx="6" cy="12" r="3" />
+              <circle cx="18" cy="19" r="3" />
+              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+            </svg>
+            分享文章
+          </button>
+        </div>
+
+        <!-- 标签列表 -->
+        <div class="mt-[24px]">
+          <span class="font-[var(--font-caption)] text-[12px] font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">
+            标签
+          </span>
+          <div class="mt-[8px] flex flex-wrap gap-[8px]">
+            {article.tags.map((tag) => {
+              const cat = knowledgeCategories.find((c) => c.slug === tag);
+              return <TagChip text={cat?.label || tag} />;
+            })}
+          </div>
+        </div>
+      </div>
+    </footer>
+  </article>
+
+  <!-- 相关 Q&A (内链网络) -->
+  {relatedQA.length > 0 && (
+    <section class="bg-[var(--secondary)] py-[48px]">
+      <div class="mx-auto max-w-[720px] px-[40px]">
+        <SectionLabel text="RELATED Q&A" />
+        <h2 class="mt-[12px] font-[var(--font-primary)] text-[28px] font-bold text-[var(--foreground)]">
+          您可能还想了解
+        </h2>
+        <ul class="mt-[20px] space-y-[12px]">
+          {relatedQA.map((qa) => (
+            <li>
+              <a
+                href={`/qa#${qa.anchor}`}
+                class="inline-flex items-center gap-[8px] font-[var(--font-secondary)] text-[16px] text-[var(--foreground)] transition-colors hover:text-[var(--accent)]"
+              >
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="flex-shrink-0 text-[var(--accent)]">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+                  <line x1="12" y1="17" x2="12.01" y2="17" />
+                </svg>
+                {qa.question}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <!-- 相关文章 -->
+  {relatedArticles.length > 0 && (
+    <section class="bg-[var(--background)] py-[80px]">
+      <div class="mx-auto max-w-[1120px] px-[80px]">
+        <SectionLabel text="RELATED ARTICLES" />
+        <h2 class="mt-[12px] font-[var(--font-primary)] text-[36px] font-bold text-[var(--foreground)]">
+          相关文章
+        </h2>
+        <div class="mt-[32px] flex flex-wrap justify-center gap-[24px]">
+          {relatedArticles.map((rel) => (
+            <BlogCard article={rel} />
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- 文章底部 CTA -->
+  <div class="mx-auto max-w-[1120px] px-[80px] pb-[80px]">
+    <CTA variant="articleEnd" />
+  </div>
+</PageLayout>
+
+<style>
+  /* Article Body 排版样式 */
+  .article-body :global(h1) {
+    font-family: var(--font-primary);
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin-top: 40px;
+    margin-bottom: 16px;
+    color: var(--foreground);
+  }
+  .article-body :global(h2) {
+    font-family: var(--font-primary);
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin-top: 36px;
+    margin-bottom: 16px;
+    color: var(--foreground);
+  }
+  .article-body :global(h3) {
+    font-family: var(--font-primary);
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.4;
+    margin-top: 28px;
+    margin-bottom: 12px;
+    color: var(--foreground);
+  }
+  .article-body :global(h4) {
+    font-family: var(--font-primary);
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.4;
+    margin-top: 24px;
+    margin-bottom: 10px;
+    color: var(--foreground);
+  }
+  .article-body :global(p) {
+    margin-top: 12px;
+    margin-bottom: 12px;
+  }
+  .article-body :global(ul) {
+    margin-top: 12px;
+    margin-bottom: 12px;
+    padding-left: 24px;
+    list-style-type: disc;
+  }
+  .article-body :global(ol) {
+    margin-top: 12px;
+    margin-bottom: 12px;
+    padding-left: 24px;
+    list-style-type: decimal;
+  }
+  .article-body :global(li) {
+    margin-top: 6px;
+    margin-bottom: 6px;
+  }
+  .article-body :global(blockquote) {
+    margin-top: 16px;
+    margin-bottom: 16px;
+    padding: 16px 20px;
+    border-left: 4px solid var(--accent);
+    background: var(--secondary);
+    border-radius: 0 var(--radius-medium) var(--radius-medium) 0;
+    color: var(--muted-foreground);
+    font-style: italic;
+  }
+  .article-body :global(blockquote p) {
+    margin: 0;
+  }
+  .article-body :global(strong) {
+    font-weight: 700;
+    color: var(--foreground);
+  }
+  .article-body :global(em) {
+    font-style: italic;
+  }
+  .article-body :global(a) {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: opacity 0.2s;
+  }
+  .article-body :global(a:hover) {
+    opacity: 0.8;
+  }
+  .article-body :global(table) {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 16px;
+    margin-bottom: 16px;
+    font-size: 15px;
+  }
+  .article-body :global(th) {
+    padding: 12px 16px;
+    text-align: left;
+    border-bottom: 2px solid var(--border);
+    font-weight: 600;
+    color: var(--foreground);
+  }
+  .article-body :global(td) {
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--border);
+    color: var(--foreground);
+  }
+  .article-body :global(code) {
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: var(--secondary);
+    font-size: 15px;
+    font-family: 'Geist', monospace;
+  }
+  .article-body :global(pre) {
+    padding: 16px 20px;
+    border-radius: var(--radius-medium);
+    background: var(--dark-section, #121212);
+    color: #e8ede4;
+    overflow-x: auto;
+    margin-top: 16px;
+    margin-bottom: 16px;
+  }
+  .article-body :global(pre code) {
+    padding: 0;
+    background: none;
+    color: inherit;
+  }
+  .article-body :global(hr) {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 32px 0;
+  }
+  .article-body :global(img) {
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--radius-medium);
+    margin: 16px 0;
+  }
+</style>
+
+<script>
+  // 分享按钮 — 复制链接
+  const shareBtn = document.getElementById('share-btn');
+  if (shareBtn) {
+    shareBtn.addEventListener('click', async () => {
+      const url = window.location.href;
+      try {
+        await navigator.clipboard.writeText(url);
+        // 成功反馈
+        const originalHTML = shareBtn.innerHTML;
+        shareBtn.innerHTML = `
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+            <polyline points="22 4 12 14.01 9 11.01" />
+          </svg>
+          链接已复制
+        `;
+        shareBtn.classList.add('text-[var(--accent)]', 'border-[var(--accent)]');
+        setTimeout(() => {
+          shareBtn.innerHTML = originalHTML;
+          shareBtn.classList.remove('text-[var(--accent)]', 'border-[var(--accent)]');
+        }, 2000);
+      } catch (err) {
+        // Fallback: 使用旧 API
+        const textArea = document.createElement('textarea');
+        textArea.value = url;
+        document.body.appendChild(textArea);
+        textArea.select();
+        try {
+          document.execCommand('copy');
+          const originalHTML = shareBtn.innerHTML;
+          shareBtn.innerHTML = '链接已复制';
+          setTimeout(() => {
+            shareBtn.innerHTML = originalHTML;
+          }, 2000);
+        } catch (e) {
+          // 最终 fallback：提示手动复制
+          window.prompt('请复制此链接:', url);
+        }
+        document.body.removeChild(textArea);
+      }
+    });
+  }
+</script>

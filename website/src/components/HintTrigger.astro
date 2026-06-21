@@ -1,0 +1,40 @@
+---
+/**
+ * HintTrigger.astro — 提示触发器
+ * 22×22px 圆形 `?` icon，hover 时显示提示文案
+ */
+
+interface Props {
+  text: string;
+}
+
+const { text } = Astro.props;
+---
+
+<span class="hint-trigger group relative inline-flex">
+  <span
+    class="flex h-[22px] w-[22px] cursor-help items-center justify-center rounded-full border border-[var(--muted-foreground)] font-[var(--font-caption)] text-[12px] font-medium text-[var(--muted-foreground)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+    role="button"
+    tabindex="0"
+    aria-label={text}
+  >
+    ?
+  </span>
+  <!-- Tooltip -->
+  <span class="hint-tooltip pointer-events-none absolute bottom-full left-1/2 z-50 mb-[8px] w-[200px] -translate-x-1/2 rounded-[var(--radius-medium)] bg-[var(--foreground)] p-[10px] text-[12px] leading-[1.5] text-[var(--background)] shadow-lg">
+    {text}
+    <span
+      class="absolute left-1/2 top-full -translate-x-1/2 border-4 border-transparent border-t-[var(--foreground)]"
+    ></span>
+  </span>
+</span>
+
+<style>
+  .hint-tooltip {
+    display: none;
+  }
+  .hint-trigger:hover .hint-tooltip,
+  .hint-trigger:focus-within .hint-tooltip {
+    display: block;
+  }
+</style>

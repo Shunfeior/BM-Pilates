@@ -1,0 +1,62 @@
+---
+/**
+ * CultureSection.astro — 文化影响区
+ * 500px 高，背景图 + 半透明叠加层 + 居中文字
+ */
+
+import ScrollReveal from './ScrollReveal.astro';
+---
+
+<section
+  class="relative flex h-[500px] w-full items-center justify-center overflow-hidden"
+  id="culture"
+>
+  <!-- 背景图 -->
+  <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('/images/culture/culture-bg.png');">
+  </div>
+
+  <!-- 半透明叠加层 -->
+  <div class="absolute inset-0 bg-[var(--foreground)]/70"></div>
+
+  <!-- 居中内容 -->
+  <div class="relative z-10 mx-auto max-w-[800px] px-[80px] text-center text-white">
+    <ScrollReveal direction="up">
+      <div class="mb-[24px] flex justify-center">
+        <span class="font-[var(--font-caption)] text-[14px] font-semibold uppercase tracking-[0.3em] text-[var(--primary)]">
+          OUR CULTURE
+        </span>
+      </div>
+    </ScrollReveal>
+
+    <ScrollReveal direction="up" delay={100}>
+      <h2 class="font-[var(--font-primary)] text-[48px] font-bold leading-tight">
+        精准 · 安全 · 个性化
+      </h2>
+    </ScrollReveal>
+
+    <ScrollReveal direction="up" delay={200}>
+      <p class="mx-auto mt-[24px] max-w-[680px] font-[var(--font-secondary)] text-[18px] leading-[1.8] text-white/85">
+        BM身心普拉提不只是一家工作室，更是一种生活态度。我们相信精准的训练胜过盲目的出汗，安全的方案胜过冒险的挑战，个性化的方案胜过千篇一律的模板。每一位走进 BM 的学员，都会获得基于自身身体状况量身定制的训练方案。
+      </p>
+    </ScrollReveal>
+
+    <ScrollReveal direction="up" delay={300}>
+      <div class="mt-[40px] flex items-center justify-center gap-[48px]">
+        <div class="text-center">
+          <div class="font-[var(--font-secondary)] text-[36px] font-bold text-[var(--primary)]">2000+</div>
+          <div class="mt-[4px] font-[var(--font-caption)] text-[12px] uppercase tracking-wider text-white/60">会员信赖</div>
+        </div>
+        <div class="h-[40px] w-[1px] bg-white/20"></div>
+        <div class="text-center">
+          <div class="font-[var(--font-secondary)] text-[36px] font-bold text-[var(--primary)]">600h+</div>
+          <div class="mt-[4px] font-[var(--font-caption)] text-[12px] uppercase tracking-wider text-white/60">认证培训</div>
+        </div>
+        <div class="h-[40px] w-[1px] bg-white/20"></div>
+        <div class="text-center">
+          <div class="font-[var(--font-secondary)] text-[36px] font-bold text-[var(--primary)]">100%</div>
+          <div class="mt-[4px] font-[var(--font-caption)] text-[12px] uppercase tracking-wider text-white/60">北极星认证</div>
+        </div>
+      </div>
+    </ScrollReveal>
+  </div>
+</section>

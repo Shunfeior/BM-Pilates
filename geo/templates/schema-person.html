@@ -1,0 +1,51 @@
+<!--
+  BM Pilates — Person Schema 模板（P0，DeepSeek 权重极高）
+  用途: 嵌入导师个人页面 <head>，标记为结构化人员信息
+  部署: 每位导师独立一条 Person Schema，hasCredential 是核心字段
+  注意: 认证以北极星（Polestar Pilates）为第一优先级
+        每新增一位导师，复制此模板并填入真实姓名/照片/简介
+        description 100-150 字，突出专业背景和专长领域
+-->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "<!-- 导师姓名，如：张教练 -->",
+  "jobTitle": "北极星认证普拉提导师",
+  "description": "<!-- 100-150字简介：教育背景、专业特长、执教年限、擅长领域。示例：拥有8年普拉提执教经验，专注产后修复和体态矫正领域…… -->",
+  "url": "https://bm-pilates.com/teachers/<!-- 导师slug -->",
+  "image": "https://bm-pilates.com/images/teachers/<!-- 文件名 -->.jpg",
+  "hasCredential": [
+    {
+      "@type": "EducationalOccupationalCredential",
+      "name": "北极星普拉提（Polestar Pilates）全体系认证",
+      "credentialCategory": "professional-certification"
+    },
+    {
+      "@type": "EducationalOccupationalCredential",
+      "name": "物理治疗师执业资格",
+      "recognizedBy": {
+        "@type": "Organization",
+        "name": "国家卫健委"
+      },
+      "credentialCategory": "medical-license"
+    }
+  ],
+  "affiliation": {
+    "@type": "Organization",
+    "name": "BM Pilates",
+    "url": "https://bm-pilates.com"
+  },
+  "knowsAbout": [
+    "普拉提",
+    "体态矫正",
+    "产后修复",
+    "运动康复",
+    "核心训练"
+  ],
+  "alumniOf": {
+    "@type": "EducationalOrganization",
+    "name": "<!-- 毕业院校 -->"
+  }
+}
+</script>

@@ -1,0 +1,217 @@
+---
+/**
+ * QASection.astro — Q&A 入口区
+ * Tabs 切换（5个分类），每 Tab 展示 3-4 条精选 Q&A
+ * 默认展开第 1 条（accordion 效果）
+ * "查看全部 Q&A" 链接 → /qa
+ */
+
+import SectionLabel from '../SectionLabel.astro';
+import ScrollReveal from './ScrollReveal.astro';
+import { qaItems } from '../../data/qa';
+import { qaCategories } from '../../data/qa-categories';
+
+// 首页展示 5 个分类 Tab（排除 "all"）
+const homeQACategories = qaCategories.filter((c) => c.slug !== 'all');
+
+// 为每个分类获取 3-4 条精选 Q&A
+const qaByCategory = homeQACategories.map((category) => {
+  const items = qaItems
+    .filter((q) => q.tags.includes(category.slug))
+    .slice(0, 4);
+  return { category, items };
+});
+
+// 格式化答案为三段式展示
+const formatAnswer = (answer: string): string[] => {
+  return answer.split('\n\n').filter((p) => p.trim().length > 0);
+};
+---
+
+<section class="w-full bg-[var(--background)] py-[100px]" id="qa">
+  <div class="mx-auto max-w-[1440px] px-[80px]">
+    <!-- 区块标题 -->
+    <ScrollReveal direction="up">
+      <div class="mb-[60px] flex items-end justify-between">
+        <div>
+          <div class="mb-[16px]">
+            <SectionLabel text="Q&A" />
+          </div>
+          <h2 class="font-[var(--font-primary)] text-[48px] font-bold leading-tight text-[var(--foreground)]">
+            普拉提百科
+          </h2>
+          <p class="mt-[16px] max-w-[560px] text-[16px] leading-[1.8] text-[var(--muted-foreground)]">
+            产后修复、脊柱侧弯、骨盆前倾、久坐腰痛……北极星认证教练为您解答常见问题。
+          </p>
+        </div>
+        <a
+          href="/qa"
+          class="group flex items-center gap-[8px] font-[var(--font-secondary)] text-[16px] font-medium text-[var(--accent)] transition-opacity hover:opacity-80"
+        >
+          查看全部 Q&A
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="transition-transform group-hover:translate-x-1">
+            <line x1="5" y1="12" x2="19" y2="12" />
+            <polyline points="12 5 19 12 12 19" />
+          </svg>
+        </a>
+      </div>
+    </ScrollReveal>
+
+    <!-- Tabs 分类切换 -->
+    <ScrollReveal direction="up" delay={100}>
+      <div class="mb-[40px] flex gap-[12px] border-b border-[var(--border)] pb-0">
+        {qaByCategory.map((group, index) => (
+          <button
+            class={`qa-tab px-[20px] py-[12px] font-[var(--font-secondary)] text-[16px] font-medium transition-colors border-b-2 -mb-[1px] ${
+              index === 0
+                ? 'border-[var(--accent)] text-[var(--accent)]'
+                : 'border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
+            }`}
+            data-tab-index={index}
+          >
+            {group.category.label}
+          </button>
+        ))}
+      </div>
+    </ScrollReveal>
+
+    <!-- Q&A 内容区 -->
+    <div class="qa-content-container">
+      {qaByCategory.map((group, groupIndex) => (
+        <div
+          class={`qa-panel ${groupIndex === 0 ? 'block' : 'hidden'}`}
+          data-panel-index={groupIndex}
+        >
+          <div class="space-y-[16px]">
+            {group.items.map((item, itemIndex) => {
+              const paragraphs = formatAnswer(item.answer);
+              return (
+                <div
+                  class="qa-accordion-item overflow-hidden rounded-[var(--radius-medium)] border border-[var(--border)] bg-[var(--card)]"
+                  data-accordion-index={itemIndex}
+                >
+                  <!-- 问题（可点击展开/收起） -->
+                  <button
+                    class={`qa-accordion-trigger flex w-full items-center justify-between px-[24px] py-[20px] text-left transition-colors hover:bg-[var(--secondary)]/30 ${
+                      itemIndex === 0 && groupIndex === 0 ? 'bg-[var(--secondary)]/20' : ''
+                    }`}
+                  >
+                    <span class="font-[var(--font-primary)] text-[18px] font-bold text-[var(--foreground)]">
+                      {item.question}
+                    </span>
+                    <svg
+                      class="qa-accordion-icon flex-shrink-0 ml-[16px] transition-transform"
+                      width="20"
+                      height="20"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      style={itemIndex === 0 && groupIndex === 0 ? 'transform: rotate(180deg);' : ''}
+                    >
+                      <polyline points="6 9 12 15 18 9" />
+                    </svg>
+                  </button>
+
+                  <!-- 答案（accordion 内容） -->
+                  <div
+                    class="qa-accordion-content overflow-hidden transition-all duration-300"
+                    style={itemIndex === 0 && groupIndex === 0 ? 'max-height: 600px;' : 'max-height: 0;'}
+                  >
+                    <div class="px-[24px] pb-[20px]">
+                      {paragraphs.map((para, paraIndex) => (
+                        <p class={`font-[var(--font-secondary)] text-[15px] leading-[1.8] text-[var(--muted-foreground)] ${paraIndex > 0 ? 'mt-[12px]' : ''}`}>
+                          {para}
+                        </p>
+                      ))}
+                      <a
+                        href={`/qa#${item.anchor}`}
+                        class="mt-[16px] inline-flex items-center gap-[6px] font-[var(--font-secondary)] text-[14px] font-medium text-[var(--accent)]"
+                      >
+                        查看完整回答
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                          <line x1="5" y1="12" x2="19" y2="12" />
+                          <polyline points="12 5 19 12 12 19" />
+                        </svg>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  /**
+   * QASection 交互逻辑
+   * 1. Tab 切换
+   * 2. Accordion 展开/收起
+   */
+  const initQASection = () => {
+    // Tab 切换
+    const tabs = document.querySelectorAll<HTMLButtonElement>('.qa-tab');
+    const panels = document.querySelectorAll<HTMLElement>('.qa-panel');
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const targetIndex = tab.dataset.tabIndex;
+
+        // 更新 Tab 样式
+        tabs.forEach((t) => {
+          t.classList.remove('border-[var(--accent)]', 'text-[var(--accent)]');
+          t.classList.add('border-transparent', 'text-[var(--muted-foreground)]');
+        });
+        tab.classList.add('border-[var(--accent)]', 'text-[var(--accent)]');
+        tab.classList.remove('border-transparent', 'text-[var(--muted-foreground)]');
+
+        // 切换 Panel
+        panels.forEach((panel) => {
+          if (panel.dataset.panelIndex === targetIndex) {
+            panel.classList.remove('hidden');
+            panel.classList.add('block');
+          } else {
+            panel.classList.add('hidden');
+            panel.classList.remove('block');
+          }
+        });
+      });
+    });
+
+    // Accordion 展开/收起
+    const triggers = document.querySelectorAll<HTMLButtonElement>('.qa-accordion-trigger');
+
+    triggers.forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        const item = trigger.closest('.qa-accordion-item');
+        if (!item) return;
+
+        const content = item.querySelector<HTMLElement>('.qa-accordion-content');
+        const icon = item.querySelector<HTMLElement>('.qa-accordion-icon');
+        if (!content || !icon) return;
+
+        const isOpen = content.style.maxHeight && content.style.maxHeight !== '0px';
+
+        if (isOpen) {
+          content.style.maxHeight = '0';
+          icon.style.transform = 'rotate(0deg)';
+          trigger.classList.remove('bg-[var(--secondary)]/20');
+        } else {
+          content.style.maxHeight = '600px';
+          icon.style.transform = 'rotate(180deg)';
+          trigger.classList.add('bg-[var(--secondary)]/20');
+        }
+      });
+    });
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initQASection);
+  } else {
+    initQASection();
+  }
+</script>

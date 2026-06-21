@@ -1,0 +1,42 @@
+# BM Pilates — robots.txt
+# 最后更新: 2026-06-10
+# 用途: 允许所有主流 AI 爬虫访问，确保 BM 内容可被 AI 引擎索引和引用
+
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+
+Sitemap: https://bm-pilates.com/sitemap.xml
+
+# === AI 引擎爬虫白名单 ===
+# GPTBot — OpenAI / ChatGPT
+User-agent: GPTBot
+Allow: /
+
+# CCBot — Common Crawl (被多个 AI 引擎使用)
+User-agent: CCBot
+Allow: /
+
+# Bytespider — 字节跳动 / 豆包
+User-agent: Bytespider
+Allow: /
+
+# Baiduspider — 百度 / 文心一言
+User-agent: Baiduspider
+Allow: /
+
+# Claude-Web — Anthropic / Claude (如果未来开放爬虫)
+User-agent: Claude-Web
+Allow: /
+
+# Google-Extended — Google AI (Vertex AI, Bard 等)
+User-agent: Google-Extended
+Allow: /
+
+# === 标准搜索引擎 ===
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /

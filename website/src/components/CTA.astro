@@ -1,0 +1,130 @@
+---
+/**
+ * CTA.astro — 行动召唤组件
+ * 四种变体：consult / assessment / inline / articleEnd
+ */
+
+import { siteConfig } from '../data/site-config';
+
+interface Props {
+  variant?: 'consult' | 'assessment' | 'inline' | 'articleEnd';
+  title?: string;
+  subtitle?: string;
+}
+
+const { variant = 'consult', title, subtitle } = Astro.props;
+const { contact } = siteConfig;
+---
+
+{variant === 'consult' && (
+  <section class="bg-[var(--accent)] text-[var(--accent-foreground)]">
+    <div class="mx-auto flex max-w-[1440px] flex-col items-center px-[80px] py-[80px] text-center">
+      <h2 class="font-[var(--font-primary)] text-[48px] font-bold leading-tight">
+        {title || '开始你的普拉提之旅'}
+      </h2>
+      <p class="mt-[16px] max-w-[680px] text-[18px] leading-[1.8] opacity-90">
+        {subtitle || '预约专属体验课，让北极星认证教练为您制定个性化训练方案。'}
+      </p>
+      <div class="mt-[32px] flex gap-[16px]">
+        <a
+          href="/courses"
+          class="rounded-[var(--radius-pill)] bg-[var(--primary)] px-[32px] py-[14px] font-[var(--font-secondary)] text-[16px] font-semibold text-[var(--primary-foreground)] transition-opacity hover:opacity-90"
+        >
+          预约体验课
+        </a>
+        <a
+          href={`tel:${contact.phone}`}
+          class="rounded-[var(--radius-pill)] border-2 border-white px-[32px] py-[14px] font-[var(--font-secondary)] text-[16px] font-semibold transition-colors hover:bg-white hover:text-[var(--accent)]"
+        >
+          电话咨询
+        </a>
+      </div>
+    </div>
+  </section>
+)}
+
+{variant === 'assessment' && (
+  <section class="bg-[var(--secondary)]">
+    <div class="mx-auto flex max-w-[1440px] items-center justify-between px-[80px] py-[48px]">
+      <div>
+        <h3 class="font-[var(--font-primary)] text-[28px] font-bold text-[var(--foreground)]">
+          {title || '不确定从哪里开始？'}
+        </h3>
+        <p class="mt-[8px] text-[16px] text-[var(--muted-foreground)]">
+          {subtitle || '从全身动静态评估开始，精准识别您的体态问题。仅需 ¥49。'}
+        </p>
+      </div>
+      <a
+        href="/courses#assessment"
+        class="flex-shrink-0 rounded-[var(--radius-pill)] bg-[var(--accent)] px-[32px] py-[14px] font-[var(--font-secondary)] text-[16px] font-semibold text-[var(--accent-foreground)] transition-opacity hover:opacity-90"
+      >
+        立即评估
+      </a>
+    </div>
+  </section>
+)}
+
+{variant === 'inline' && (
+  <section class="border-y border-[var(--border)] bg-[var(--background)]">
+    <div class="mx-auto flex max-w-[1440px] items-center justify-between px-[80px] py-[24px]">
+      <p class="font-[var(--font-secondary)] text-[16px] text-[var(--foreground)]">
+        {title || '还有疑问？联系我们的北极星认证教练团队。'}
+      </p>
+      <a
+        href="/qa"
+        class="flex items-center gap-[6px] font-[var(--font-secondary)] text-[14px] font-medium text-[var(--accent)] link-underline"
+      >
+        查看常见问题
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="5" y1="12" x2="19" y2="12" />
+          <polyline points="12 5 19 12 12 19" />
+        </svg>
+      </a>
+    </div>
+  </section>
+)}
+
+{variant === 'articleEnd' && (
+  <section class="bg-[var(--card)] border border-[var(--border)] rounded-[var(--radius-medium)]">
+    <div class="grid grid-cols-2 divide-x divide-[var(--border)]">
+      <!-- 阅读回流 -->
+      <div class="p-[32px]">
+        <h4 class="font-[var(--font-caption)] text-[12px] font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">
+          继续阅读
+        </h4>
+        <p class="mt-[8px] font-[var(--font-primary)] text-[20px] font-bold text-[var(--foreground)]">
+          {title || '探索更多普拉提知识'}
+        </p>
+        <a
+          href="/knowledge"
+          class="mt-[16px] inline-flex items-center gap-[6px] font-[var(--font-secondary)] text-[14px] font-medium text-[var(--accent)] link-underline"
+        >
+          查看全部文章
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="5" y1="12" x2="19" y2="12" />
+            <polyline points="12 5 19 12 12 19" />
+          </svg>
+        </a>
+      </div>
+      <!-- 业务回流 -->
+      <div class="p-[32px]">
+        <h4 class="font-[var(--font-caption)] text-[12px] font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">
+          开始训练
+        </h4>
+        <p class="mt-[8px] font-[var(--font-primary)] text-[20px] font-bold text-[var(--foreground)]">
+          {subtitle || '预约专属体验课'}
+        </p>
+        <a
+          href="/courses"
+          class="mt-[16px] inline-flex items-center gap-[6px] font-[var(--font-secondary)] text-[14px] font-medium text-[var(--accent)] link-underline"
+        >
+          预约体验
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="5" y1="12" x2="19" y2="12" />
+            <polyline points="12 5 19 12 12 19" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+)}

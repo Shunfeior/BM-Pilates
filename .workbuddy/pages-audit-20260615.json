@@ -1,0 +1,2468 @@
+{
+  "meta": {
+    "source": "ardot_batch_read",
+    "totalPages": 16,
+    "totalNodes": 182,
+    "issuesFound": 12,
+    "analysisDate": "2026-06-15",
+    "issueSeverity": {
+      "HIGH": 4,
+      "MEDIUM": 8
+    }
+  },
+  "pageSummaries": [
+    {
+      "pageIndex": 0,
+      "pageName": "Main",
+      "pageId": "2:194",
+      "pageWidth": 1200,
+      "pageHeight": 900,
+      "pageLayoutMode": "VERTICAL",
+      "topBar": {
+        "exists": true,
+        "height": 56,
+        "hasFills": true,
+        "hasStrokes": true
+      },
+      "breadcrumb": null,
+      "contentArea": {
+        "exists": true,
+        "width": 1200,
+        "height": 844,
+        "layoutMode": "VERTICAL"
+      },
+      "contentChildren": [
+        {
+          "name": "Filter Bar",
+          "id": "2:201",
+          "type": "FRAME",
+          "layoutMode": "HORIZONTAL",
+          "layoutAlign": "STRETCH",
+          "layoutGrow": 0,
+          "width": 1136,
+          "height": 32,
+          "itemSpacing": 12,
+          "hasFills": false,
+          "hasStrokes": false,
+          "childrenTruncated": true,
+          "childrenCount": 0,
+          "primaryAxisAlignItems": "MIN",
+          "text": ""
+        },
+        {
+          "name": "Data Table",
+          "id": "2:213",
+          "type": "FRAME",
+          "layoutMode": "VERTICAL",
+          "layoutAlign": "STRETCH",
+          "layoutGrow": 0,
+          "width": 1136,
+          "height": 200,
+          "itemSpacing": 0,
+          "hasFills": true,
+          "hasStrokes": true,
+          "childrenTruncated": true,
+          "childrenCount": 0,
+          "primaryAxisAlignItems": "MIN",
+          "text": ""
+        },
+        {
+          "name": "Pagination",
+          "id": "2:249",
+          "type": "FRAME",
+          "layoutMode": "HORIZONTAL",
+          "layoutAlign": "STRETCH",
+          "layoutGrow": 0,
+          "width": 1136,
+          "height": 56,
+          "itemSpacing": 8,
+          "hasFills": false,
+          "hasStrokes": false,
+          "childrenTruncated": true,
+          "childrenCount": 0,
+          "primaryAxisAlignItems": "CENTER",
+          "text": ""
+        }
+      ],
+      "tables": [
+        {
+          "startIndex": 1,
+          "hasHeader": false,
+          "rowCount": 0,
+          "totalHeight": 256,
+          "nodes": [
+            {
+              "name": "Data Table",
+              "id": "2:213",
+              "width": 1136,
+              "height": 200,
+              "hasFills": true,
+              "hasStrokes": true
+            },
+            {
+              "name": "Pagination",
+              "id": "2:249",
+              "width": 1136,
+              "height": 56,
+              "hasFills": false,
+              "hasStrokes": false
+            }
+          ]
+        }
+      ],
+      "forms": [],
+      "contentChildrenWidths": [
+        1136
+      ]
+    },
+    {
+      "pageIndex": 1,
+      "pageName": "Main",
+      "pageId": "2:293",
+      "pageWidth": 1200,
+      "pageHeight": 900,
+      "pageLayoutMode": "VERTICAL",
+      "topBar": {
+        "exists": true,
+        "height": 56,
+        "hasFills": true,
+        "hasStrokes": true
+      },
+      "breadcrumb": null,
+      "contentArea": {
+        "exists": true,
+        "width": 1200,
+        "height": 844,
+        "layoutMode": "VERTICAL"
+      },
+      "contentChildren": [
+        {
+          "name": "Section Title",
+          "id": "2:300",
+          "type": "FRAME",
+          "layoutMode": "HORIZONTAL",
+          "layoutAlign": "STRETCH",
+          "layoutGrow": 0,
+          "width": 1136,
+          "height": 24,
+          "itemSpacing": 0,
+          "hasFills": false,
+          "hasStrokes": false,
+          "childrenTruncated": true,
+          "childrenCount": 0,
+          "primaryAxisAlignItems": "SPACE_BETWEEN",
+          "text": ""
+        },
+        {
+          "name": "Tag Filters",
+          "id": "2:303",
+          "type": "FRAME",
+          "layoutMode": "HORIZONTAL",
+          "layoutAlign": "STRETCH",
+          "layoutGrow": 0,
+          "width": 1136,
+          "height": 30,
+          "itemSpacing": 8,
+          "hasFills": false,
+          "hasStrokes": false,
+          "childrenTruncated": true,
+          "childrenCount": 0,
+          "primaryAxisAlignItems": "MIN",
+          "text": ""
+        },
+        {
+          "name": "QA Table",
+          "id": "2:317",
+          "type": "FRAME",
+          "layoutMode": "VERTICAL",
+          "layoutAlign": "STRETCH",
+          "layoutGrow": 0,
+          "width": 1136,
+          "height": 136,
+          "itemSpacing": 0,
+          "hasFills": true,
+          "hasStrokes": true,
+          "childrenTruncated": true,
+          "childrenCount": 0,
+          "primaryAxisAlignItems": "MIN",
+          "text": ""
+        }
+      ],
+      "tables": [
+        {
+          "startIndex": 2,
+          "hasHeader": false,
+          "rowCount": 0,
+          "totalHeight": 136,
+          "nodes": [
+            {
+              "name": "QA Table",
+              "id": "2:317",
+              "width": 1136,
+              "height": 136,
+              "hasFills": true,
+              "hasStrokes": true
+            }
+          ]
+        }
+      ],
+      "forms": [],
+      "contentChildrenWidths": [
+        1136
+      ]
+    },
+    {
+      "pageIndex": 2,
+      "pageName": "Main",
+      "pageId": "3:36",
+      "pageWidth": 1200,
+      "pageHeight": 900,
+      "pageLayoutMode": "VERTICAL",
+      "topBar": {
+        "exists": true,
+        "height": 52,
+        "hasFills": true,
+        "hasStrokes": true
+      },
+      "breadcrumb": {
+        "exists": true,
+        "text": "内容管理 / 知识库"
+      },
+      "contentArea": {
+        "exists": true,
+        "width": 1200,
+        "height": 831,
+        "layoutMode": "VERTICAL"
+      },
+      "contentChildren": [
+        {
+          "name": "Title",
+          "id": "3:73",
+          "type": "TEXT",
+          "layoutMode": "?",
+          "layoutAlign": "AUTO",
+          "layoutGrow": 0,
+          "width": 100,
+          "height": 24,
+          "itemSpacing": 0,
+          "hasFills": true,
+          "hasStrokes": false,
+          "childrenTruncated": false,
+          "childrenCount": 0,
+          "primaryAxisAlignItems": "?",
+          "text": "知识库管理"
+        },
+        {
+          "name": "Filter Bar",
+          "id": "3:74",
+          "type": "FRAME",
+          "layoutMode": "HORIZONTAL",
+          "layoutAlign": "STRETCH",
+          "layoutGrow": 0,
+          "width": 1144,
+          "height": 36,
+          "itemSpacing": 8,
+          "hasFills": false,
+          "hasStrokes": false,
+          "childrenTruncated": true,
+          "childrenCount": 0,
+          "primaryAxisAlignItems": "MIN",
+          "text": ""
+        },
+        {
+          "name": "Table Header",
+          "id": "3:89",
+          "type": "FRAME",
+          "layoutMode": "HORIZONTAL",
+          "layoutAlign": "STRETCH",
+          "layoutGrow": 0,
+          "width": 1144,
+          "height": 36,
+          "itemSpacing": 0,
+          "hasFills": true,
+          "hasStrokes": false,
+          "childrenTruncated": true,
+          "childrenCount": 0,
+          "primaryAxisAlignItems": "MIN",
+          "text": ""
+        },
+        {
+          "name": "Row-1",
+          "id": "3:100",
+          "type": "FRAME",
+          "layoutMode": "HORIZONTAL",
+          "layoutAlign": "STRETCH",
+          "layoutGrow": 0,
+          "width": 1144,
+          "height": 44,
+          "itemSpacing": 0,
+          "hasFills": false,
+          "hasStrokes": true,
+          "childrenTruncated": true,
+          "childrenCount": 0,
+          "primaryAxisAlignItems": "MIN",
+          "text": ""
+        },
+        {
+          "name": "Row-2",
+          "id": "3:113",
+          "type": "FRAME",
+          "layoutMode": "HORIZONTAL",
+          "layoutAlign": "STRETCH",
+          "layoutGrow": 0,
+          "width": 1144,
+          "height": 44,
+          "itemSpacing": 0,
+          "hasFills": false,
+          "hasStrokes": true,
+          "childrenTruncated": true,
+          "childrenCount": 0,
+          "primaryAxisAlignItems": "MIN",
+          "text": ""
+        },
+        {
+          "name": "Row-3",
+          "id": "3:126",
+          "type": "FRAME",
+          "layoutMode": "HORIZONTAL",
+          "layoutAlign": "STRETCH",
+          "layoutGrow": 0,
+          "width": 1144,
+          "height": 44,
+          "itemSpacing": 0,
+          "hasFills": false,
+          "hasStrokes": true,
+          "childrenTruncated": true,
+          "childrenCount": 0,
+          "primaryAxisAlignItems": "MIN",
+          "text": ""
+        },
+        {
+          "name": "Row-4",
+          "id": "3:127",
+          "type": "FRAME",
+          "layoutMode": "HORIZONTAL",
+          "layoutAlign": "STRETCH",
+          "layoutGrow": 0,
+          "width": 1144,
+          "height": 44,
+          "itemSpacing": 0,
+          "hasFills": false,
+          "hasStrokes": true,
+          "childrenTruncated": true,
+          "childrenCount": 0,
+          "primaryAxisAlignItems": "MIN",
+          "text": ""
+        },
+        {
+          "name": "Pagination",
+          "id": "3:128",
+          "type": "FRAME",
+          "layoutMode": "HORIZONTAL",
+          "layoutAlign": "STRETCH",
+          "layoutGrow": 0,
+          "width": 1144,
+          "height": 40,
+          "itemSpacing": 4,
+          "hasFills": false,
+          "hasStrokes": false,
+          "childrenTruncated": true,
+          "childrenCount": 0,
+          "primaryAxisAlignItems": "CENTER",
+          "text": ""
+        }
+      ],
+      "tables": [
+        {
+          "startIndex": 2,
+          "hasHeader": true,
+          "rowCount": 4,
+          "totalHeight": 252,
+          "nodes": [
+            {
+              "name": "Table Header",
+              "id": "3:89",
+              "width": 1144,
+              "height": 36,
+              "hasFills": true,
+              "hasStrokes": false
+            },
+            {
+              "name": "Row-1",
+              "id": "3:100",
+              "width": 1144,
+              "height": 44,
+              "hasFills": false,
+              "hasStrokes": true
+            },
+            {
+              "name": "Row-2",
+              "id": "3:113",
+              "width": 1144,
+              "height": 44,
+              "hasFills": false,
+              "hasStrokes": true
+            },
+            {
+              "name": "Row-3",
+              "id": "3:126",
+              "width": 1144,
+              "height": 44,
+              "hasFills": false,
+              "hasStrokes": true
+            },
+            {
+              "name": "Row-4",
+              "id": "3:127",
+              "width": 1144,
+              "height": 44,
+              "hasFills": false,
+              "hasStrokes": true
+            },
+            {
+              "name": "Pagination",
+              "id": "3:128",
+              "width": 1144,
+              "height": 40,
+              "hasFills": false,
+              "hasStrokes": false
+            }
+          ]
+        }
+      ],
+      "forms": [],
+      "contentChildrenWidths": [
+        1144,
+        100
+      ]
+    },
+    {
+      "pageIndex": 3,
+      "pageName": "Main",
+      "pageId": "3:178",
+      "pageWidth": 1200,
+      "pageHeight": 900,
+      "pageLayoutMode": "VERTICAL",
+      "topBar": {
+        "exists": true,
+        "height": 52,
+        "hasFills": true,
+        "hasStrokes": true
+      },
+      "breadcrumb": {
+        "exists": true,
+        "text": "内容管理 / 导师团队"
+      },
+      "contentArea": {
+        "exists": true,
+        "width": 1200,
+        "height": 831,
+        "layoutMode": "VERTICAL"
+      },
+      "contentChildren": [
+        {
+          "name": "Title",
+          "id": "3:182",
+          "type": "TEXT",
+          "layoutMode": "?",
+          "layoutAlign": "AUTO",
+          "layoutGrow": 0,
+          "width": 80,
+          "height": 24,
+          "itemSpacing": 0,
+          "hasFills": true,
+          "hasStrokes": false,
+          "childrenTruncated": false,
+          "childrenCount": 0,
+          "primaryAxisAlignItems": "?",
+          "text": "导师管理"
+        },
+        {
+          "name": "Action Bar",
+          "id": "4:45",
+          "type": "FRAME",
+          "layoutMode": "HORIZONTAL",
+          "layoutAlign": "STRETCH",
+          "layoutGrow": 0,
+          "width": 1144,
+          "height": 36,
+          "itemSpacing": 0,
+          "hasFills": false,
+          "hasStrokes": false,
+          "childrenTruncated": true,
+          "childrenCount": 0,
+          "primaryAxisAlignItems": "SPACE_BETWEEN",
+          "text": ""
+        },
+        {
+          "name": "Card Grid",
+          "id": "3:183",
+          "type": "FRAME",
+          "layoutMode": "HORIZONTAL",
+          "layoutAlign": "STRETCH",
+          "layoutGrow": 0,
+          "width": 1144,
+          "height": 200,
+          "itemSpacing": 20,
+          "hasFills": false,
+          "hasStrokes": false,
+          "childrenTruncated": true,
+          "childrenCount": 0,
+          "primaryAxisAlignItems": "MIN",
+          "text": ""
+        }
+      ],
+      "tables": [],
+      "forms": [],
+      "contentChildrenWidths": [
+        80,
+        1144
+      ]
+    },
+    {
+      "pageIndex": 4,
+      "pageName": "Main",
+      "pageId": "3:230",
+      "pageWidth": 1200,
+      "pageHeight": 900,
+      "pageLayoutMode": "VERTICAL",
+      "topBar": {
+        "exists": true,
+        "height": 52,
+        "hasFills": true,
+        "hasStrokes": true
+      },
+      "breadcrumb": {
+        "exists": true,
+        "text": "内容管理 / 客户见证"
+      },
+      "contentArea": {
+        "exists": true,
+        "width": 1200,
+        "height": 831,
+        "layoutMode": "VERTICAL"
+      },
+      "contentChildren": [
+        {
+          "name": "Title",
+          "id": "3:234",
+          "type": "TEXT",
+          "layoutMode": "?",
+          "layoutAlign": "AUTO",
+          "layoutGrow": 0,
+          "width": 80,
+          "height": 24,
+          "itemSpacing": 0,
+          "hasFills": true,
+          "hasStrokes": false,
+          "childrenTruncated": false,
+          "childrenCount": 0,
+          "primaryAxisAlignItems": "?",
+          "text": "客户见证"
+        },
+        {
+          "name": "Testimonial Row",
+          "id": "3:235",
+          "type": "FRAME",
+          "layoutMode": "HORIZONTAL",
+          "layoutAlign": "STRETCH",
+          "layoutGrow": 0,
+          "width": 1144,
+          "height": 80,
+          "itemSpacing": 16,
+          "hasFills": true,
+          "hasStrokes": true,
+          "childrenTruncated": true,
+          "childrenCount": 0,
+          "primaryAxisAlignItems": "MIN",
+          "text": ""
+        },
+        {
+          "name": "Testimonial Row",
+          "id": "3:241",
+          "type": "FRAME",
+          "layoutMode": "HORIZONTAL",
+          "layoutAlign": "STRETCH",
+          "layoutGrow": 0,
+          "width": 1144,
+          "height": 80,
+          "itemSpacing": 16,
+          "hasFills": true,
+          "hasStrokes": true,
+          "childrenTruncated": true,
+          "childrenCount": 0,
+          "primaryAxisAlignItems": "MIN",
+          "text": ""
+        },
+        {
+          "name": "Testimonial Row",
+          "id": "4:25",
+          "type": "FRAME",
+          "layoutMode": "HORIZONTAL",
+          "layoutAlign": "STRETCH",
+          "layoutGrow": 0,
+          "width": 1144,
+          "height": 80,
+          "itemSpacing": 16,
+          "hasFills": true,
+          "hasStrokes": true,
+          "childrenTruncated": true,
+          "childrenCount": 0,
+          "primaryAxisAlignItems": "MIN",
+          "text": ""
+        },
+        {
+          "name": "Testimonial Row",
+          "id": "4:32",
+          "type": "FRAME",
+          "layoutMode": "HORIZONTAL",
+          "layoutAlign": "STRETCH",
+          "layoutGrow": 0,
+          "width": 1144,
+          "height": 80,
+          "itemSpacing": 16,
+          "hasFills": true,
+          "hasStrokes": true,
+          "childrenTruncated": true,
+          "childrenCount": 0,
+          "primaryAxisAlignItems": "MIN",
+          "text": ""
+        },
+        {
+          "name": "Pagination",
+          "id": "4:39",
+          "type": "FRAME",
+          "layoutMode": "HORIZONTAL",
+          "layoutAlign": "STRETCH",
+          "layoutGrow": 0,
+          "width": 1144,
+          "height": 40,
+          "itemSpacing": 4,
+          "hasFills": false,
+          "hasStrokes": false,
+          "childrenTruncated": true,
+          "childrenCount": 0,
+          "primaryAxisAlignItems": "CENTER",
+          "text": ""
+        }
+      ],
+      "tables": [],
+      "forms": [],
+      "contentChildrenWidths": [
+        80,
+        1144
+      ]
+    },
+    {
+      "pageIndex": 5,
+      "pageName": "Main",
+      "pageId": "3:283",
+      "pageWidth": 1200,
+      "pageHeight": 900,
+      "pageLayoutMode": "VERTICAL",
+      "topBar": {
+        "exists": true,
+        "height": 52,
+        "hasFills": true,
+        "hasStrokes": true
+      },
+      "breadcrumb": {
+        "exists": true,
+        "text": "页面配置 / 首页"
+      },
+      "contentArea": {
+        "exists": true,
+        "width": 1200,
+        "height": 831,
+        "layoutMode": "VERTICAL"
+      },
+      "contentChildren": [
+        {
+          "name": "Title",
+          "id": "3:287",
+          "type": "TEXT",
+          "layoutMode": "?",
+          "layoutAlign": "AUTO",
+          "layoutGrow": 0,
+          "width": 120,
+          "height": 24,
+          "itemSpacing": 0,
+          "hasFills": true,
+          "hasStrokes": false,
+          "childrenTruncated": false,
+          "childrenCount": 0,
+          "primaryAxisAlignItems": "?",
+          "text": "首页模块配置"
+        },
+        {
+          "name": "Subtitle",
+          "id": "3:288",
+          "type": "TEXT",
+          "layoutMode": "?",
+          "layoutAlign": "AUTO",
+          "layoutGrow": 0,
+          "width": 234,
+          "height": 16,
+          "itemSpacing": 0,
+          "hasFills": true,
+          "hasStrokes": false,
+          "childrenTruncated": false,
+          "childrenCount": 0,
+          "primaryAxisAlignItems": "?",
+          "text": "开启或关闭首页展示模块，拖拽调整顺序"
+        },
+        {
+          "name": "Toggle Row",
+          "id": "3:289",
+          "type": "FRAME",
+          "layoutMode": "HORIZONTAL",
+          "layoutAlign": "STRETCH",
+          "layoutGrow": 0,
+          "width": 1144,
+          "height": 52,
+          "itemSpacing": 0,
+          "hasFills": true,
+          "hasStrokes": true,
+          "childrenTruncated": true,
+          "childrenCount": 0,
+          "primaryAxisAlignItems": "SPACE_BETWEEN",
+          "text": ""
+        },
+        {
+          "name": "Toggle Row",
+          "id": "3:294",
+          "type": "FRAME",
+          "layoutMode": "HORIZONTAL",
+          "layoutAlign": "STRETCH",
+          "layoutGrow": 0,
+          "width": 1144,
+          "height": 52,
+          "itemSpacing": 0,
+          "hasFills": true,
+          "hasStrokes": true,
+          "childrenTruncated": true,
+          "childrenCount": 0,
+          "primaryAxisAlignItems": "SPACE_BETWEEN",
+          "text": ""
+        },
+        {
+          "name": "Toggle Row",
+          "id": "3:299",
+          "type": "FRAME",
+          "layoutMode": "HORIZONTAL",
+          "layoutAlign": "STRETCH",
+          "layoutGrow": 0,
+          "width": 1144,
+          "height": 52,
+          "itemSpacing": 0,
+          "hasFills": true,
+          "hasStrokes": true,
+          "childrenTruncated": true,
+          "childrenCount": 0,
+          "primaryAxisAlignItems": "SPACE_BETWEEN",
+          "text": ""
+        },
+        {
+          "name": "Toggle Row",
+          "id": "4:93",
+          "type": "FRAME",
+          "layoutMode": "HORIZONTAL",
+          "layoutAlign": "STRETCH",
+          "layoutGrow": 0,
+          "width": 1144,
+          "height": 52,
+          "itemSpacing": 0,
+          "hasFills": true,
+          "hasStrokes": true,
+          "childrenTruncated": true,
+          "childrenCount": 0,
+          "primaryAxisAlignItems": "SPACE_BETWEEN",
+          "text": ""
+        },
+        {
+          "name": "Toggle Row",
+          "id": "4:98",
+          "type": "FRAME",
+          "layoutMode": "HORIZONTAL",
+          "layoutAlign": "STRETCH",
+          "layoutGrow": 0,
+          "width": 1144,
+          "height": 52,
+          "itemSpacing": 0,
+          "hasFills": true,
+          "hasStrokes": true,
+          "childrenTruncated": true,
+          "childrenCount": 0,
+          "primaryAxisAlignItems": "SPACE_BETWEEN",
+          "text": ""
+        },
+        {
+          "name": "Toggle Row",
+          "id": "4:103",
+          "type": "FRAME",
+          "layoutMode": "HORIZONTAL",
+          "layoutAlign": "STRETCH",
+          "layoutGrow": 0,
+          "width": 1144,
+          "height": 52,
+          "itemSpacing": 0,
+          "hasFills": true,
+          "hasStrokes": true,
+          "childrenTruncated": true,
+          "childrenCount": 0,
+          "primaryAxisAlignItems": "SPACE_BETWEEN",
+          "text": ""
+        },
+        {
+          "name": "Toggle Row",
+          "id": "4:108",
+          "type": "FRAME",
+          "layoutMode": "HORIZONTAL",
+          "layoutAlign": "STRETCH",
+          "layoutGrow": 0,
+          "width": 1144,
+          "height": 52,
+          "itemSpacing": 0,
+          "hasFills": true,
+          "hasStrokes": true,
+          "childrenTruncated": true,
+          "childrenCount": 0,
+          "primaryAxisAlignItems": "SPACE_BETWEEN",
+          "text": ""
+        },
+        {
+          "name": "Save Bar",
+          "id": "4:113",
+          "type": "FRAME",
+          "layoutMode": "HORIZONTAL",
+          "layoutAlign": "STRETCH",
+          "layoutGrow": 0,
+          "width": 1144,
+          "height": 40,
+          "itemSpacing": 0,
+          "hasFills": false,
+          "hasStrokes": false,
+          "childrenTruncated": true,
+          "childrenCount": 0,
+          "primaryAxisAlignItems": "MAX",
+          "text": ""
+        }
+      ],
+      "tables": [],
+      "forms": [
+        {
+          "name": "Toggle Row",
+          "id": "3:289",
+          "type": "Toggle Row",
+          "width": 1144,
+          "height": 52,
+          "layoutMode": "HORIZONTAL",
+          "itemSpacing": 0,
+          "hasFills": true,
+          "hasStrokes": true
+        },
+        {
+          "name": "Toggle Row",
+          "id": "3:294",
+          "type": "Toggle Row",
+          "width": 1144,
+          "height": 52,
+          "layoutMode": "HORIZONTAL",
+          "itemSpacing": 0,
+          "hasFills": true,
+          "hasStrokes": true
+        },
+        {
+          "name": "Toggle Row",
+          "id": "3:299",
+          "type": "Toggle Row",
+          "width": 1144,
+          "height": 52,
+          "layoutMode": "HORIZONTAL",
+          "itemSpacing": 0,
+          "hasFills": true,
+          "hasStrokes": true
+        },
+        {
+          "name": "Toggle Row",
+          "id": "4:93",
+          "type": "Toggle Row",
+          "width": 1144,
+          "height": 52,
+          "layoutMode": "HORIZONTAL",
+          "itemSpacing": 0,
+          "hasFills": true,
+          "hasStrokes": true
+        },
+        {
+          "name": "Toggle Row",
+          "id": "4:98",
+          "type": "Toggle Row",
+          "width": 1144,
+          "height": 52,
+          "layoutMode": "HORIZONTAL",
+          "itemSpacing": 0,
+          "hasFills": true,
+          "hasStrokes": true
+        },
+        {
+          "name": "Toggle Row",
+          "id": "4:103",
+          "type": "Toggle Row",
+          "width": 1144,
+          "height": 52,
+          "layoutMode": "HORIZONTAL",
+          "itemSpacing": 0,
+          "hasFills": true,
+          "hasStrokes": true
+        },
+        {
+          "name": "Toggle Row",
+          "id": "4:108",
+          "type": "Toggle Row",
+          "width": 1144,
+          "height": 52,
+          "layoutMode": "HORIZONTAL",
+          "itemSpacing": 0,
+          "hasFills": true,
+          "hasStrokes": true
+        },
+        {
+          "name": "Save Bar",
+          "id": "4:113",
+          "type": "Save Bar",
+          "width": 1144,
+          "height": 40,
+          "layoutMode": "HORIZONTAL",
+          "itemSpacing": 0,
+          "hasFills": false,
+          "hasStrokes": false
+        }
+      ],
+      "contentChildrenWidths": [
+        120,
+        234,
+        1144
+      ]
+    },
+    {
+      "pageIndex": 6,
+      "pageName": "Main",
+      "pageId": "3:338",
+      "pageWidth": 1200,
+      "pageHeight": 900,
+      "pageLayoutMode": "VERTICAL",
+      "topBar": {
+        "exists": true,
+        "height": 52,
+        "hasFills": true,
+        "hasStrokes": true
+      },
+      "breadcrumb": {
+        "exists": true,
+        "text": "页面配置 / 导航栏"
+      },
+      "contentArea": {
+        "exists": true,
+        "width": 1200,
+        "height": 831,
+        "layoutMode": "VERTICAL"
+      },
+      "contentChildren": [
+        {
+          "name": "Title",
+          "id": "3:342",
+          "type": "TEXT",
+          "layoutMode": "?",
+          "layoutAlign": "AUTO",
+          "layoutGrow": 0,
+          "width": 100,
+          "height": 24,
+          "itemSpacing": 0,
+          "hasFills": true,
+          "hasStrokes": false,
+          "childrenTruncated": false,
+          "childrenCount": 0,
+          "primaryAxisAlignItems": "?",
+          "text": "导航栏配置"
+        },
+        {
+          "name": "Nav Item",
+          "id": "3:343",
+          "type": "FRAME",
+          "layoutMode": "HORIZONTAL",
+          "layoutAlign": "STRETCH",
+          "layoutGrow": 0,
+          "width": 1144,
+          "height": 48,
+          "itemSpacing": 0,
+          "hasFills": true,
+          "hasStrokes": true,
+          "childrenTruncated": true,
+          "childrenCount": 0,
+          "primaryAxisAlignItems": "SPACE_BETWEEN",
+          "text": ""
+        },
+        {
+          "name": "Nav Item",
+          "id": "3:346",
+          "type": "FRAME",
+          "layoutMode": "HORIZONTAL",
+          "layoutAlign": "STRETCH",
+          "layoutGrow": 0,
+          "width": 1144,
+          "height": 48,
+          "itemSpacing": 0,
+          "hasFills": true,
+          "hasStrokes": true,
+          "childrenTruncated": true,
+          "childrenCount": 0,
+          "primaryAxisAlignItems": "SPACE_BETWEEN",
+          "text": ""
+        },
+        {
+          "name": "Nav Item",
+          "id": "3:349",
+          "type": "FRAME",
+          "layoutMode": "HORIZONTAL",
+          "layoutAlign": "STRETCH",
+          "layoutGrow": 0,
+          "width": 1144,
+          "height": 48,
+          "itemSpacing": 0,
+          "hasFills": true,
+          "hasStrokes": true,
+          "childrenTruncated": true,
+          "childrenCount": 0,
+          "primaryAxisAlignItems": "SPACE_BETWEEN",
+          "text": ""
+        },
+        {
+          "name": "Nav Item",
+          "id": "3:352",
+          "type": "FRAME",
+          "layoutMode": "HORIZONTAL",
+          "layoutAlign": "STRETCH",
+          "layoutGrow": 0,
+          "width": 1144,
+          "height": 48,
+          "itemSpacing": 0,
+          "hasFills": true,
+          "hasStrokes": true,
+          "childrenTruncated": true,
+          "childrenCount": 0,
+          "primaryAxisAlignItems": "SPACE_BETWEEN",
+          "text": ""
+        },
+        {
+          "name": "Section Title",
+          "id": "4:175",
+          "type": "TEXT",
+          "layoutMode": "?",
+          "layoutAlign": "AUTO",
+          "layoutGrow": 0,
+          "width": 101,
+          "height": 19,
+          "itemSpacing": 0,
+          "hasFills": true,
+          "hasStrokes": false,
+          "childrenTruncated": false,
+          "childrenCount": 0,
+          "primaryAxisAlignItems": "?",
+          "text": "CTA 按钮配置"
+        },
+        {
+          "name": "Field Group",
+          "id": "4:176",
+          "type": "FRAME",
+          "layoutMode": "VERTICAL",
+          "layoutAlign": "STRETCH",
+          "layoutGrow": 0,
+          "width": 1144,
+          "height": 85,
+          "itemSpacing": 6,
+          "hasFills": true,
+          "hasStrokes": true,
+          "childrenTruncated": true,
+          "childrenCount": 0,
+          "primaryAxisAlignItems": "MIN",
+          "text": ""
+        },
+        {
+          "name": "Field Group",
+          "id": "4:180",
+          "type": "FRAME",
+          "layoutMode": "VERTICAL",
+          "layoutAlign": "STRETCH",
+          "layoutGrow": 0,
+          "width": 1144,
+          "height": 85,
+          "itemSpacing": 6,
+          "hasFills": true,
+          "hasStrokes": true,
+          "childrenTruncated": true,
+          "childrenCount": 0,
+          "primaryAxisAlignItems": "MIN",
+          "text": ""
+        },
+        {
+          "name": "Section Title",
+          "id": "4:184",
+          "type": "TEXT",
+          "layoutMode": "?",
+          "layoutAlign": "AUTO",
+          "layoutGrow": 0,
+          "width": 64,
+          "height": 19,
+          "itemSpacing": 0,
+          "hasFills": true,
+          "hasStrokes": false,
+          "childrenTruncated": false,
+          "childrenCount": 0,
+          "primaryAxisAlignItems": "?",
+          "text": "页脚配置"
+        },
+        {
+          "name": "Field Group",
+          "id": "4:185",
+          "type": "FRAME",
+          "layoutMode": "VERTICAL",
+          "layoutAlign": "STRETCH",
+          "layoutGrow": 0,
+          "width": 1144,
+          "height": 85,
+          "itemSpacing": 6,
+          "hasFills": true,
+          "hasStrokes": true,
+          "childrenTruncated": true,
+          "childrenCount": 0,
+          "primaryAxisAlignItems": "MIN",
+          "text": ""
+        },
+        {
+          "name": "Save Bar",
+          "id": "4:189",
+          "type": "FRAME",
+          "layoutMode": "HORIZONTAL",
+          "layoutAlign": "STRETCH",
+          "layoutGrow": 0,
+          "width": 1144,
+          "height": 40,
+          "itemSpacing": 0,
+          "hasFills": false,
+          "hasStrokes": false,
+          "childrenTruncated": true,
+          "childrenCount": 0,
+          "primaryAxisAlignItems": "MAX",
+          "text": ""
+        }
+      ],
+      "tables": [],
+      "forms": [
+        {
+          "name": "Field Group",
+          "id": "4:176",
+          "type": "Field Group",
+          "width": 1144,
+          "height": 85,
+          "layoutMode": "VERTICAL",
+          "itemSpacing": 6,
+          "hasFills": true,
+          "hasStrokes": true
+        },
+        {
+          "name": "Field Group",
+          "id": "4:180",
+          "type": "Field Group",
+          "width": 1144,
+          "height": 85,
+          "layoutMode": "VERTICAL",
+          "itemSpacing": 6,
+          "hasFills": true,
+          "hasStrokes": true
+        },
+        {
+          "name": "Field Group",
+          "id": "4:185",
+          "type": "Field Group",
+          "width": 1144,
+          "height": 85,
+          "layoutMode": "VERTICAL",
+          "itemSpacing": 6,
+          "hasFills": true,
+          "hasStrokes": true
+        },
+        {
+          "name": "Save Bar",
+          "id": "4:189",
+          "type": "Save Bar",
+          "width": 1144,
+          "height": 40,
+          "layoutMode": "HORIZONTAL",
+          "itemSpacing": 0,
+          "hasFills": false,
+          "hasStrokes": false
+        }
+      ],
+      "contentChildrenWidths": [
+        1144,
+        64,
+        100,
+        101
+      ]
+    },
+    {
+      "pageIndex": 7,
+      "pageName": "_pg",
+      "pageId": "2:346",
+      "pageWidth": 1440,
+      "pageHeight": 900,
+      "pageLayoutMode": "HORIZONTAL",
+      "topBar": null,
+      "breadcrumb": null,
+      "contentArea": null,
+      "contentChildren": [
+        {
+          "name": "Sidebar",
+          "id": "2:347",
+          "type": "FRAME",
+          "layoutMode": "VERTICAL",
+          "layoutAlign": "AUTO",
+          "layoutGrow": 0,
+          "width": 240,
+          "height": 900,
+          "itemSpacing": 0,
+          "hasFills": true,
+          "hasStrokes": false,
+          "childrenTruncated": false,
+          "childrenCount": 5,
+          "primaryAxisAlignItems": "MIN",
+          "text": ""
+        },
+        {
+          "name": "Main",
+          "id": "2:348",
+          "type": "FRAME",
+          "layoutMode": "VERTICAL",
+          "layoutAlign": "AUTO",
+          "layoutGrow": 1,
+          "width": 1200,
+          "height": 900,
+          "itemSpacing": 0,
+          "hasFills": true,
+          "hasStrokes": false,
+          "childrenTruncated": false,
+          "childrenCount": 2,
+          "primaryAxisAlignItems": "MIN",
+          "text": ""
+        }
+      ],
+      "tables": [],
+      "forms": [],
+      "contentChildrenWidths": [
+        240,
+        1200
+      ]
+    },
+    {
+      "pageIndex": 8,
+      "pageName": "Main",
+      "pageId": "3:389",
+      "pageWidth": 1200,
+      "pageHeight": 900,
+      "pageLayoutMode": "VERTICAL",
+      "topBar": {
+        "exists": true,
+        "height": 52,
+        "hasFills": true,
+        "hasStrokes": true
+      },
+      "breadcrumb": {
+        "exists": true,
+        "text": "审核中心 / Q&A审核"
+      },
+      "contentArea": {
+        "exists": true,
+        "width": 1200,
+        "height": 831,
+        "layoutMode": "VERTICAL"
+      },
+      "contentChildren": [
+        {
+          "name": "Title",
+          "id": "3:393",
+          "type": "TEXT",
+          "layoutMode": "?",
+          "layoutAlign": "AUTO",
+          "layoutGrow": 0,
+          "width": 128,
+          "height": 24,
+          "itemSpacing": 0,
+          "hasFills": true,
+          "hasStrokes": false,
+          "childrenTruncated": false,
+          "childrenCount": 0,
+          "primaryAxisAlignItems": "?",
+          "text": "Q&A 审核队列"
+        },
+        {
+          "name": "Filter Bar",
+          "id": "3:394",
+          "type": "FRAME",
+          "layoutMode": "HORIZONTAL",
+          "layoutAlign": "STRETCH",
+          "layoutGrow": 0,
+          "width": 1144,
+          "height": 36,
+          "itemSpacing": 8,
+          "hasFills": false,
+          "hasStrokes": false,
+          "childrenTruncated": true,
+          "childrenCount": 0,
+          "primaryAxisAlignItems": "MIN",
+          "text": ""
+        },
+        {
+          "name": "Review Item",
+          "id": "3:399",
+          "type": "FRAME",
+          "layoutMode": "HORIZONTAL",
+          "layoutAlign": "STRETCH",
+          "layoutGrow": 0,
+          "width": 1144,
+          "height": 72,
+          "itemSpacing": 16,
+          "hasFills": true,
+          "hasStrokes": true,
+          "childrenTruncated": true,
+          "childrenCount": 0,
+          "primaryAxisAlignItems": "MIN",
+          "text": ""
+        },
+        {
+          "name": "Review Item",
+          "id": "4:57",
+          "type": "FRAME",
+          "layoutMode": "HORIZONTAL",
+          "layoutAlign": "STRETCH",
+          "layoutGrow": 0,
+          "width": 1144,
+          "height": 72,
+          "itemSpacing": 16,
+          "hasFills": true,
+          "hasStrokes": true,
+          "childrenTruncated": true,
+          "childrenCount": 0,
+          "primaryAxisAlignItems": "MIN",
+          "text": ""
+        },
+        {
+          "name": "Review Item",
+          "id": "4:66",
+          "type": "FRAME",
+          "layoutMode": "HORIZONTAL",
+          "layoutAlign": "STRETCH",
+          "layoutGrow": 0,
+          "width": 1144,
+          "height": 72,
+          "itemSpacing": 16,
+          "hasFills": true,
+          "hasStrokes": true,
+          "childrenTruncated": true,
+          "childrenCount": 0,
+          "primaryAxisAlignItems": "MIN",
+          "text": ""
+        }
+      ],
+      "tables": [],
+      "forms": [],
+      "contentChildrenWidths": [
+        128,
+        1144
+      ]
+    },
+    {
+      "pageIndex": 9,
+      "pageName": "Main",
+      "pageId": "3:442",
+      "pageWidth": 1200,
+      "pageHeight": 900,
+      "pageLayoutMode": "VERTICAL",
+      "topBar": {
+        "exists": true,
+        "height": 52,
+        "hasFills": true,
+        "hasStrokes": true
+      },
+      "breadcrumb": {
+        "exists": true,
+        "text": "审核中心 / 翻译审核"
+      },
+      "contentArea": {
+        "exists": true,
+        "width": 1200,
+        "height": 831,
+        "layoutMode": "VERTICAL"
+      },
+      "contentChildren": [
+        {
+          "name": "Title",
+          "id": "3:446",
+          "type": "TEXT",
+          "layoutMode": "?",
+          "layoutAlign": "AUTO",
+          "layoutGrow": 0,
+          "width": 80,
+          "height": 24,
+          "itemSpacing": 0,
+          "hasFills": true,
+          "hasStrokes": false,
+          "childrenTruncated": false,
+          "childrenCount": 0,
+          "primaryAxisAlignItems": "?",
+          "text": "翻译审核"
+        },
+        {
+          "name": "Translation Row",
+          "id": "3:447",
+          "type": "FRAME",
+          "layoutMode": "HORIZONTAL",
+          "layoutAlign": "STRETCH",
+          "layoutGrow": 0,
+          "width": 1144,
+          "height": 100,
+          "itemSpacing": 0,
+          "hasFills": true,
+          "hasStrokes": true,
+          "childrenTruncated": true,
+          "childrenCount": 0,
+          "primaryAxisAlignItems": "MIN",
+          "text": ""
+        },
+        {
+          "name": "Translation Row",
+          "id": "4:81",
+          "type": "FRAME",
+          "layoutMode": "HORIZONTAL",
+          "layoutAlign": "STRETCH",
+          "layoutGrow": 0,
+          "width": 1144,
+          "height": 100,
+          "itemSpacing": 0,
+          "hasFills": true,
+          "hasStrokes": true,
+          "childrenTruncated": true,
+          "childrenCount": 0,
+          "primaryAxisAlignItems": "MIN",
+          "text": ""
+        }
+      ],
+      "tables": [],
+      "forms": [],
+      "contentChildrenWidths": [
+        80,
+        1144
+      ]
+    },
+    {
+      "pageIndex": 10,
+      "pageName": "Main",
+      "pageId": "2:401",
+      "pageWidth": 1200,
+      "pageHeight": 900,
+      "pageLayoutMode": "VERTICAL",
+      "topBar": {
+        "exists": true,
+        "height": 56,
+        "hasFills": true,
+        "hasStrokes": true
+      },
+      "breadcrumb": null,
+      "contentArea": {
+        "exists": true,
+        "width": 1200,
+        "height": 844,
+        "layoutMode": "VERTICAL"
+      },
+      "contentChildren": [
+        {
+          "name": "Title",
+          "id": "2:405",
+          "type": "TEXT",
+          "layoutMode": "?",
+          "layoutAlign": "STRETCH",
+          "layoutGrow": 0,
+          "width": 1144,
+          "height": 24,
+          "itemSpacing": 0,
+          "hasFills": true,
+          "hasStrokes": false,
+          "childrenTruncated": false,
+          "childrenCount": 0,
+          "primaryAxisAlignItems": "?",
+          "text": "发布中心"
+        },
+        {
+          "name": "Cards",
+          "id": "2:406",
+          "type": "FRAME",
+          "layoutMode": "HORIZONTAL",
+          "layoutAlign": "STRETCH",
+          "layoutGrow": 0,
+          "width": 1144,
+          "height": 88,
+          "itemSpacing": 16,
+          "hasFills": false,
+          "hasStrokes": false,
+          "childrenTruncated": true,
+          "childrenCount": 0,
+          "primaryAxisAlignItems": "MIN",
+          "text": ""
+        },
+        {
+          "name": "Build Queue",
+          "id": "2:413",
+          "type": "FRAME",
+          "layoutMode": "VERTICAL",
+          "layoutAlign": "STRETCH",
+          "layoutGrow": 0,
+          "width": 1144,
+          "height": 127,
+          "itemSpacing": 12,
+          "hasFills": true,
+          "hasStrokes": true,
+          "childrenTruncated": true,
+          "childrenCount": 0,
+          "primaryAxisAlignItems": "MIN",
+          "text": ""
+        },
+        {
+          "name": "Deploy History",
+          "id": "4:158",
+          "type": "FRAME",
+          "layoutMode": "VERTICAL",
+          "layoutAlign": "STRETCH",
+          "layoutGrow": 0,
+          "width": 1144,
+          "height": 175,
+          "itemSpacing": 12,
+          "hasFills": true,
+          "hasStrokes": true,
+          "childrenTruncated": true,
+          "childrenCount": 0,
+          "primaryAxisAlignItems": "MIN",
+          "text": ""
+        }
+      ],
+      "tables": [],
+      "forms": [],
+      "contentChildrenWidths": [
+        1144
+      ]
+    },
+    {
+      "pageIndex": 11,
+      "pageName": "Main",
+      "pageId": "3:487",
+      "pageWidth": 1200,
+      "pageHeight": 900,
+      "pageLayoutMode": "VERTICAL",
+      "topBar": {
+        "exists": true,
+        "height": 52,
+        "hasFills": true,
+        "hasStrokes": true
+      },
+      "breadcrumb": {
+        "exists": true,
+        "text": "系统设置 / 站点设置"
+      },
+      "contentArea": {
+        "exists": true,
+        "width": 1200,
+        "height": 831,
+        "layoutMode": "VERTICAL"
+      },
+      "contentChildren": [
+        {
+          "name": "Title",
+          "id": "3:491",
+          "type": "TEXT",
+          "layoutMode": "?",
+          "layoutAlign": "AUTO",
+          "layoutGrow": 0,
+          "width": 80,
+          "height": 24,
+          "itemSpacing": 0,
+          "hasFills": true,
+          "hasStrokes": false,
+          "childrenTruncated": false,
+          "childrenCount": 0,
+          "primaryAxisAlignItems": "?",
+          "text": "站点设置"
+        },
+        {
+          "name": "Field Group",
+          "id": "3:492",
+          "type": "FRAME",
+          "layoutMode": "VERTICAL",
+          "layoutAlign": "STRETCH",
+          "layoutGrow": 0,
+          "width": 1144,
+          "height": 117,
+          "itemSpacing": 6,
+          "hasFills": true,
+          "hasStrokes": true,
+          "childrenTruncated": true,
+          "childrenCount": 0,
+          "primaryAxisAlignItems": "MIN",
+          "text": ""
+        },
+        {
+          "name": "Field Group",
+          "id": "3:496",
+          "type": "FRAME",
+          "layoutMode": "VERTICAL",
+          "layoutAlign": "STRETCH",
+          "layoutGrow": 0,
+          "width": 1144,
+          "height": 117,
+          "itemSpacing": 6,
+          "hasFills": true,
+          "hasStrokes": true,
+          "childrenTruncated": true,
+          "childrenCount": 0,
+          "primaryAxisAlignItems": "MIN",
+          "text": ""
+        },
+        {
+          "name": "Field Group",
+          "id": "4:139",
+          "type": "FRAME",
+          "layoutMode": "VERTICAL",
+          "layoutAlign": "STRETCH",
+          "layoutGrow": 0,
+          "width": 1144,
+          "height": 85,
+          "itemSpacing": 6,
+          "hasFills": true,
+          "hasStrokes": true,
+          "childrenTruncated": true,
+          "childrenCount": 0,
+          "primaryAxisAlignItems": "MIN",
+          "text": ""
+        },
+        {
+          "name": "Field Group",
+          "id": "4:143",
+          "type": "FRAME",
+          "layoutMode": "VERTICAL",
+          "layoutAlign": "STRETCH",
+          "layoutGrow": 0,
+          "width": 1144,
+          "height": 85,
+          "itemSpacing": 6,
+          "hasFills": true,
+          "hasStrokes": true,
+          "childrenTruncated": true,
+          "childrenCount": 0,
+          "primaryAxisAlignItems": "MIN",
+          "text": ""
+        },
+        {
+          "name": "Field Group",
+          "id": "4:147",
+          "type": "FRAME",
+          "layoutMode": "VERTICAL",
+          "layoutAlign": "STRETCH",
+          "layoutGrow": 0,
+          "width": 1144,
+          "height": 85,
+          "itemSpacing": 6,
+          "hasFills": true,
+          "hasStrokes": true,
+          "childrenTruncated": true,
+          "childrenCount": 0,
+          "primaryAxisAlignItems": "MIN",
+          "text": ""
+        },
+        {
+          "name": "Field Group",
+          "id": "4:151",
+          "type": "FRAME",
+          "layoutMode": "VERTICAL",
+          "layoutAlign": "STRETCH",
+          "layoutGrow": 0,
+          "width": 1144,
+          "height": 85,
+          "itemSpacing": 6,
+          "hasFills": true,
+          "hasStrokes": true,
+          "childrenTruncated": true,
+          "childrenCount": 0,
+          "primaryAxisAlignItems": "MIN",
+          "text": ""
+        },
+        {
+          "name": "Save Bar",
+          "id": "4:155",
+          "type": "FRAME",
+          "layoutMode": "HORIZONTAL",
+          "layoutAlign": "STRETCH",
+          "layoutGrow": 0,
+          "width": 1144,
+          "height": 40,
+          "itemSpacing": 0,
+          "hasFills": false,
+          "hasStrokes": false,
+          "childrenTruncated": true,
+          "childrenCount": 0,
+          "primaryAxisAlignItems": "MAX",
+          "text": ""
+        }
+      ],
+      "tables": [],
+      "forms": [
+        {
+          "name": "Field Group",
+          "id": "3:492",
+          "type": "Field Group",
+          "width": 1144,
+          "height": 117,
+          "layoutMode": "VERTICAL",
+          "itemSpacing": 6,
+          "hasFills": true,
+          "hasStrokes": true
+        },
+        {
+          "name": "Field Group",
+          "id": "3:496",
+          "type": "Field Group",
+          "width": 1144,
+          "height": 117,
+          "layoutMode": "VERTICAL",
+          "itemSpacing": 6,
+          "hasFills": true,
+          "hasStrokes": true
+        },
+        {
+          "name": "Field Group",
+          "id": "4:139",
+          "type": "Field Group",
+          "width": 1144,
+          "height": 85,
+          "layoutMode": "VERTICAL",
+          "itemSpacing": 6,
+          "hasFills": true,
+          "hasStrokes": true
+        },
+        {
+          "name": "Field Group",
+          "id": "4:143",
+          "type": "Field Group",
+          "width": 1144,
+          "height": 85,
+          "layoutMode": "VERTICAL",
+          "itemSpacing": 6,
+          "hasFills": true,
+          "hasStrokes": true
+        },
+        {
+          "name": "Field Group",
+          "id": "4:147",
+          "type": "Field Group",
+          "width": 1144,
+          "height": 85,
+          "layoutMode": "VERTICAL",
+          "itemSpacing": 6,
+          "hasFills": true,
+          "hasStrokes": true
+        },
+        {
+          "name": "Field Group",
+          "id": "4:151",
+          "type": "Field Group",
+          "width": 1144,
+          "height": 85,
+          "layoutMode": "VERTICAL",
+          "itemSpacing": 6,
+          "hasFills": true,
+          "hasStrokes": true
+        },
+        {
+          "name": "Save Bar",
+          "id": "4:155",
+          "type": "Save Bar",
+          "width": 1144,
+          "height": 40,
+          "layoutMode": "HORIZONTAL",
+          "itemSpacing": 0,
+          "hasFills": false,
+          "hasStrokes": false
+        }
+      ],
+      "contentChildrenWidths": [
+        80,
+        1144
+      ]
+    },
+    {
+      "pageIndex": 12,
+      "pageName": "Main",
+      "pageId": "3:534",
+      "pageWidth": 1200,
+      "pageHeight": 900,
+      "pageLayoutMode": "VERTICAL",
+      "topBar": {
+        "exists": true,
+        "height": 52,
+        "hasFills": true,
+        "hasStrokes": true
+      },
+      "breadcrumb": {
+        "exists": true,
+        "text": "系统设置 / SEO与GEO"
+      },
+      "contentArea": {
+        "exists": true,
+        "width": 1200,
+        "height": 831,
+        "layoutMode": "VERTICAL"
+      },
+      "contentChildren": [
+        {
+          "name": "Title",
+          "id": "3:538",
+          "type": "TEXT",
+          "layoutMode": "?",
+          "layoutAlign": "AUTO",
+          "layoutGrow": 0,
+          "width": 145,
+          "height": 24,
+          "itemSpacing": 0,
+          "hasFills": true,
+          "hasStrokes": false,
+          "childrenTruncated": false,
+          "childrenCount": 0,
+          "primaryAxisAlignItems": "?",
+          "text": "SEO / GEO 设置"
+        },
+        {
+          "name": "Toggle Row",
+          "id": "3:539",
+          "type": "FRAME",
+          "layoutMode": "HORIZONTAL",
+          "layoutAlign": "STRETCH",
+          "layoutGrow": 0,
+          "width": 1144,
+          "height": 52,
+          "itemSpacing": 0,
+          "hasFills": true,
+          "hasStrokes": true,
+          "childrenTruncated": true,
+          "childrenCount": 0,
+          "primaryAxisAlignItems": "SPACE_BETWEEN",
+          "text": ""
+        },
+        {
+          "name": "Toggle Row",
+          "id": "4:116",
+          "type": "FRAME",
+          "layoutMode": "HORIZONTAL",
+          "layoutAlign": "STRETCH",
+          "layoutGrow": 0,
+          "width": 1144,
+          "height": 52,
+          "itemSpacing": 0,
+          "hasFills": true,
+          "hasStrokes": true,
+          "childrenTruncated": true,
+          "childrenCount": 0,
+          "primaryAxisAlignItems": "SPACE_BETWEEN",
+          "text": ""
+        },
+        {
+          "name": "Toggle Row",
+          "id": "4:121",
+          "type": "FRAME",
+          "layoutMode": "HORIZONTAL",
+          "layoutAlign": "STRETCH",
+          "layoutGrow": 0,
+          "width": 1144,
+          "height": 52,
+          "itemSpacing": 0,
+          "hasFills": true,
+          "hasStrokes": true,
+          "childrenTruncated": true,
+          "childrenCount": 0,
+          "primaryAxisAlignItems": "SPACE_BETWEEN",
+          "text": ""
+        },
+        {
+          "name": "Toggle Row",
+          "id": "4:126",
+          "type": "FRAME",
+          "layoutMode": "HORIZONTAL",
+          "layoutAlign": "STRETCH",
+          "layoutGrow": 0,
+          "width": 1144,
+          "height": 52,
+          "itemSpacing": 0,
+          "hasFills": true,
+          "hasStrokes": true,
+          "childrenTruncated": true,
+          "childrenCount": 0,
+          "primaryAxisAlignItems": "SPACE_BETWEEN",
+          "text": ""
+        },
+        {
+          "name": "Toggle Row",
+          "id": "4:131",
+          "type": "FRAME",
+          "layoutMode": "HORIZONTAL",
+          "layoutAlign": "STRETCH",
+          "layoutGrow": 0,
+          "width": 1144,
+          "height": 52,
+          "itemSpacing": 0,
+          "hasFills": true,
+          "hasStrokes": true,
+          "childrenTruncated": true,
+          "childrenCount": 0,
+          "primaryAxisAlignItems": "SPACE_BETWEEN",
+          "text": ""
+        },
+        {
+          "name": "Save Bar",
+          "id": "4:136",
+          "type": "FRAME",
+          "layoutMode": "HORIZONTAL",
+          "layoutAlign": "STRETCH",
+          "layoutGrow": 0,
+          "width": 1144,
+          "height": 40,
+          "itemSpacing": 0,
+          "hasFills": false,
+          "hasStrokes": false,
+          "childrenTruncated": true,
+          "childrenCount": 0,
+          "primaryAxisAlignItems": "MAX",
+          "text": ""
+        }
+      ],
+      "tables": [],
+      "forms": [
+        {
+          "name": "Toggle Row",
+          "id": "3:539",
+          "type": "Toggle Row",
+          "width": 1144,
+          "height": 52,
+          "layoutMode": "HORIZONTAL",
+          "itemSpacing": 0,
+          "hasFills": true,
+          "hasStrokes": true
+        },
+        {
+          "name": "Toggle Row",
+          "id": "4:116",
+          "type": "Toggle Row",
+          "width": 1144,
+          "height": 52,
+          "layoutMode": "HORIZONTAL",
+          "itemSpacing": 0,
+          "hasFills": true,
+          "hasStrokes": true
+        },
+        {
+          "name": "Toggle Row",
+          "id": "4:121",
+          "type": "Toggle Row",
+          "width": 1144,
+          "height": 52,
+          "layoutMode": "HORIZONTAL",
+          "itemSpacing": 0,
+          "hasFills": true,
+          "hasStrokes": true
+        },
+        {
+          "name": "Toggle Row",
+          "id": "4:126",
+          "type": "Toggle Row",
+          "width": 1144,
+          "height": 52,
+          "layoutMode": "HORIZONTAL",
+          "itemSpacing": 0,
+          "hasFills": true,
+          "hasStrokes": true
+        },
+        {
+          "name": "Toggle Row",
+          "id": "4:131",
+          "type": "Toggle Row",
+          "width": 1144,
+          "height": 52,
+          "layoutMode": "HORIZONTAL",
+          "itemSpacing": 0,
+          "hasFills": true,
+          "hasStrokes": true
+        },
+        {
+          "name": "Save Bar",
+          "id": "4:136",
+          "type": "Save Bar",
+          "width": 1144,
+          "height": 40,
+          "layoutMode": "HORIZONTAL",
+          "itemSpacing": 0,
+          "hasFills": false,
+          "hasStrokes": false
+        }
+      ],
+      "contentChildrenWidths": [
+        1144,
+        145
+      ]
+    },
+    {
+      "pageIndex": 13,
+      "pageName": "Sidebar",
+      "pageId": "2:400",
+      "pageWidth": 240,
+      "pageHeight": 900,
+      "pageLayoutMode": "VERTICAL",
+      "topBar": null,
+      "breadcrumb": null,
+      "contentArea": null,
+      "contentChildren": [
+        {
+          "name": "Sidebar Logo",
+          "id": "3:1",
+          "type": "FRAME",
+          "layoutMode": "HORIZONTAL",
+          "layoutAlign": "STRETCH",
+          "layoutGrow": 0,
+          "width": 240,
+          "height": 56,
+          "itemSpacing": 10,
+          "hasFills": false,
+          "hasStrokes": false,
+          "childrenTruncated": false,
+          "childrenCount": 2,
+          "primaryAxisAlignItems": "MIN",
+          "text": ""
+        },
+        {
+          "name": "Divider",
+          "id": "3:4",
+          "type": "FRAME",
+          "layoutMode": "NONE",
+          "layoutAlign": "STRETCH",
+          "layoutGrow": 0,
+          "width": 240,
+          "height": 1,
+          "itemSpacing": 0,
+          "hasFills": true,
+          "hasStrokes": false,
+          "childrenTruncated": false,
+          "childrenCount": 0,
+          "primaryAxisAlignItems": "MIN",
+          "text": ""
+        },
+        {
+          "name": "User Section",
+          "id": "3:31",
+          "type": "FRAME",
+          "layoutMode": "HORIZONTAL",
+          "layoutAlign": "STRETCH",
+          "layoutGrow": 0,
+          "width": 240,
+          "height": 56,
+          "itemSpacing": 10,
+          "hasFills": false,
+          "hasStrokes": false,
+          "childrenTruncated": false,
+          "childrenCount": 2,
+          "primaryAxisAlignItems": "MIN",
+          "text": ""
+        },
+        {
+          "name": "Nav Section",
+          "id": "4:957",
+          "type": "FRAME",
+          "layoutMode": "VERTICAL",
+          "layoutAlign": "STRETCH",
+          "layoutGrow": 0,
+          "width": 240,
+          "height": 776,
+          "itemSpacing": 2,
+          "hasFills": false,
+          "hasStrokes": false,
+          "childrenTruncated": false,
+          "childrenCount": 19,
+          "primaryAxisAlignItems": "MIN",
+          "text": ""
+        }
+      ],
+      "tables": [],
+      "forms": [],
+      "contentChildrenWidths": [
+        240
+      ]
+    },
+    {
+      "pageIndex": 14,
+      "pageName": "Course-Editor",
+      "pageId": "7:1",
+      "pageWidth": 1440,
+      "pageHeight": 900,
+      "pageLayoutMode": "HORIZONTAL",
+      "topBar": null,
+      "breadcrumb": null,
+      "contentArea": null,
+      "contentChildren": [
+        {
+          "name": "Sidebar",
+          "id": "7:2",
+          "type": "FRAME",
+          "layoutMode": "VERTICAL",
+          "layoutAlign": "STRETCH",
+          "layoutGrow": 0,
+          "width": 240,
+          "height": 900,
+          "itemSpacing": 0,
+          "hasFills": true,
+          "hasStrokes": false,
+          "childrenTruncated": false,
+          "childrenCount": 5,
+          "primaryAxisAlignItems": "MIN",
+          "text": ""
+        },
+        {
+          "name": "Main",
+          "id": "7:3",
+          "type": "FRAME",
+          "layoutMode": "VERTICAL",
+          "layoutAlign": "STRETCH",
+          "layoutGrow": 1,
+          "width": 1200,
+          "height": 900,
+          "itemSpacing": 0,
+          "hasFills": true,
+          "hasStrokes": false,
+          "childrenTruncated": false,
+          "childrenCount": 2,
+          "primaryAxisAlignItems": "MIN",
+          "text": ""
+        }
+      ],
+      "tables": [],
+      "forms": [],
+      "contentChildrenWidths": [
+        240,
+        1200
+      ]
+    },
+    {
+      "pageIndex": 15,
+      "pageName": "QA-Editor",
+      "pageId": "7:201",
+      "pageWidth": 1440,
+      "pageHeight": 900,
+      "pageLayoutMode": "HORIZONTAL",
+      "topBar": null,
+      "breadcrumb": null,
+      "contentArea": null,
+      "contentChildren": [
+        {
+          "name": "Sidebar",
+          "id": "7:202",
+          "type": "FRAME",
+          "layoutMode": "VERTICAL",
+          "layoutAlign": "STRETCH",
+          "layoutGrow": 0,
+          "width": 240,
+          "height": 900,
+          "itemSpacing": 0,
+          "hasFills": true,
+          "hasStrokes": false,
+          "childrenTruncated": false,
+          "childrenCount": 5,
+          "primaryAxisAlignItems": "MIN",
+          "text": ""
+        },
+        {
+          "name": "Main",
+          "id": "7:203",
+          "type": "FRAME",
+          "layoutMode": "VERTICAL",
+          "layoutAlign": "STRETCH",
+          "layoutGrow": 1,
+          "width": 1200,
+          "height": 900,
+          "itemSpacing": 0,
+          "hasFills": true,
+          "hasStrokes": false,
+          "childrenTruncated": false,
+          "childrenCount": 2,
+          "primaryAxisAlignItems": "MIN",
+          "text": ""
+        }
+      ],
+      "tables": [],
+      "forms": [],
+      "contentChildrenWidths": [
+        240,
+        1200
+      ]
+    }
+  ],
+  "issues": [
+    {
+      "severity": "HIGH",
+      "type": "FIELD_GROUP_HEIGHT_INCONSISTENCY",
+      "page": 11,
+      "pageName": "Main",
+      "detail": "Heights: [85, 117] | Values: [117, 117, 85, 85, 85, 85]"
+    },
+    {
+      "severity": "HIGH",
+      "type": "TOP_BAR_HEIGHT_INCONSISTENCY",
+      "detail": "Page 0: h=56 (2:195) | Page 1: h=56 (2:294) | Page 2: h=52 (3:70) | Page 3: h=52 (3:179) | Page 4: h=52 (3:231) | Page 5: h=52 (3:284) | Page 6: h=52 (3:339) | Page 7: h=56 (2:349) | Page 8: h=52 (3:390) | Page 9: h=52 (3:443) | Page 10: h=56 (2:402) | Page 11: h=52 (3:488) | Page 12: h=52 (3:535) | Page 14: h=56 (7:9) | Page 15: h=56 (7:209)",
+      "page": "ALL",
+      "pageName": "Cross-page"
+    },
+    {
+      "severity": "HIGH",
+      "type": "CONTENT_WIDTH_INCONSISTENCY",
+      "component": "Filter Bar",
+      "detail": "Page 0: w=1136 | Page 2: w=1144 | Page 8: w=1144",
+      "page": "ALL",
+      "pageName": "Cross-page"
+    },
+    {
+      "severity": "HIGH",
+      "type": "CONTENT_WIDTH_INCONSISTENCY",
+      "component": "Pagination",
+      "detail": "Page 0: w=1136 | Page 2: w=1144 | Page 4: w=1144",
+      "page": "ALL",
+      "pageName": "Cross-page"
+    },
+    {
+      "severity": "MEDIUM",
+      "type": "MISSING_FILL_OR_STROKE",
+      "page": 0,
+      "pageName": "Main",
+      "node": "Pagination(2:249)",
+      "detail": "Expected fills=True strokes=False, got fills=False strokes=False"
+    },
+    {
+      "severity": "MEDIUM",
+      "type": "TABLE_MISSING_PAGINATION",
+      "page": 1,
+      "pageName": "Main",
+      "detail": "Table present but no Pagination component found"
+    },
+    {
+      "severity": "MEDIUM",
+      "type": "MISSING_FILL_OR_STROKE",
+      "page": 11,
+      "pageName": "Main",
+      "node": "Save Bar(4:155)",
+      "detail": "Expected fills=True strokes=False, got fills=False strokes=False"
+    },
+    {
+      "severity": "MEDIUM",
+      "type": "MISSING_FILL_OR_STROKE",
+      "page": 12,
+      "pageName": "Main",
+      "node": "Save Bar(4:136)",
+      "detail": "Expected fills=True strokes=False, got fills=False strokes=False"
+    },
+    {
+      "severity": "MEDIUM",
+      "type": "MISSING_FILL_OR_STROKE",
+      "page": 2,
+      "pageName": "Main",
+      "node": "Pagination(3:128)",
+      "detail": "Expected fills=True strokes=False, got fills=False strokes=False"
+    },
+    {
+      "severity": "MEDIUM",
+      "type": "MISSING_FILL_OR_STROKE",
+      "page": 4,
+      "pageName": "Main",
+      "node": "Pagination(4:39)",
+      "detail": "Expected fills=True strokes=False, got fills=False strokes=False"
+    },
+    {
+      "severity": "MEDIUM",
+      "type": "MISSING_FILL_OR_STROKE",
+      "page": 5,
+      "pageName": "Main",
+      "node": "Save Bar(4:113)",
+      "detail": "Expected fills=True strokes=False, got fills=False strokes=False"
+    },
+    {
+      "severity": "MEDIUM",
+      "type": "MISSING_FILL_OR_STROKE",
+      "page": 6,
+      "pageName": "Main",
+      "node": "Save Bar(4:189)",
+      "detail": "Expected fills=True strokes=False, got fills=False strokes=False"
+    }
+  ],
+  "heightDistribution": {
+    "900": 22,
+    "52": 21,
+    "36": 17,
+    "56": 15,
+    "40": 14,
+    "24": 13,
+    "17": 12,
+    "831": 9,
+    "85": 7,
+    "844": 6,
+    "44": 4,
+    "80": 4,
+    "48": 4,
+    "1": 4,
+    "776": 4,
+    "11": 4,
+    "16": 3,
+    "72": 3,
+    "32": 2,
+    "200": 2,
+    "19": 2,
+    "100": 2,
+    "117": 2,
+    "30": 1,
+    "136": 1,
+    "88": 1,
+    "127": 1,
+    "175": 1,
+    "28": 1
+  },
+  "crossPageAnalysis": {
+    "topBarHeights": {
+      "0": {
+        "height": 56,
+        "id": "2:195"
+      },
+      "1": {
+        "height": 56,
+        "id": "2:294"
+      },
+      "2": {
+        "height": 52,
+        "id": "3:70"
+      },
+      "3": {
+        "height": 52,
+        "id": "3:179"
+      },
+      "4": {
+        "height": 52,
+        "id": "3:231"
+      },
+      "5": {
+        "height": 52,
+        "id": "3:284"
+      },
+      "6": {
+        "height": 52,
+        "id": "3:339"
+      },
+      "7": {
+        "height": 56,
+        "id": "2:349"
+      },
+      "8": {
+        "height": 52,
+        "id": "3:390"
+      },
+      "9": {
+        "height": 52,
+        "id": "3:443"
+      },
+      "10": {
+        "height": 56,
+        "id": "2:402"
+      },
+      "11": {
+        "height": 52,
+        "id": "3:488"
+      },
+      "12": {
+        "height": 52,
+        "id": "3:535"
+      },
+      "14": {
+        "height": 56,
+        "id": "7:9"
+      },
+      "15": {
+        "height": 56,
+        "id": "7:209"
+      }
+    },
+    "pageWidthSummary": {
+      "Page0": {
+        "Filter Bar": 1136,
+        "Data Table": 1136,
+        "Pagination": 1136
+      },
+      "Page1": {
+        "Section Title": 1136,
+        "Tag Filters": 1136,
+        "QA Table": 1136
+      },
+      "Page2": {
+        "Filter Bar": 1144,
+        "Table Header": 1144,
+        "Row-1": 1144,
+        "Row-2": 1144,
+        "Row-3": 1144,
+        "Row-4": 1144,
+        "Pagination": 1144
+      },
+      "Page3": {
+        "Action Bar": 1144,
+        "Card Grid": 1144
+      },
+      "Page4": {
+        "Testimonial Row": 1144,
+        "Pagination": 1144
+      },
+      "Page5": {
+        "Toggle Row": 1144,
+        "Save Bar": 1144
+      },
+      "Page6": {
+        "Nav Item": 1144,
+        "Field Group": 1144,
+        "Save Bar": 1144
+      },
+      "Page8": {
+        "Filter Bar": 1144,
+        "Review Item": 1144
+      },
+      "Page9": {
+        "Translation Row": 1144
+      },
+      "Page10": {
+        "Cards": 1144,
+        "Build Queue": 1144,
+        "Deploy History": 1144
+      },
+      "Page11": {
+        "Field Group": 1144,
+        "Save Bar": 1144
+      },
+      "Page12": {
+        "Toggle Row": 1144,
+        "Save Bar": 1144
+      }
+    }
+  }
+}

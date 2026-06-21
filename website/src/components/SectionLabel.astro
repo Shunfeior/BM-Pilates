@@ -1,0 +1,16 @@
+---
+/**
+ * SectionLabel.astro — 英文区块标签
+ * 小字号、大写、letter-spacing，如 "OUR PHILOSOPHY"
+ */
+
+interface Props {
+  text: string;
+}
+
+const { text } = Astro.props;
+---
+
+<span class="inline-block font-[var(--font-caption)] text-[14px] font-semibold uppercase tracking-[0.2em] text-[var(--muted-foreground)]">
+  {text}
+</span>

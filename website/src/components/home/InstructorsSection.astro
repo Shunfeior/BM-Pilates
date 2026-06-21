@@ -1,0 +1,85 @@
+---
+/**
+ * InstructorsSection.astro — 导师团队区
+ * 640px 高，3 位导师照片横排
+ * hover: scale(1.05) + grayscale fade + underline reveal
+ */
+
+import SectionLabel from '../SectionLabel.astro';
+import ScrollReveal from './ScrollReveal.astro';
+import { instructors } from '../../data/instructors';
+---
+
+<section class="w-full bg-[var(--background)] py-[100px]" id="instructors">
+  <div class="mx-auto max-w-[1440px] px-[80px]">
+    <!-- 区块标题 -->
+    <ScrollReveal direction="up">
+      <div class="mb-[60px] text-center">
+        <div class="mb-[16px]">
+          <SectionLabel text="OUR INSTRUCTORS" />
+        </div>
+        <h2 class="font-[var(--font-primary)] text-[48px] font-bold leading-tight text-[var(--foreground)]">
+          北极星认证导师团队
+        </h2>
+        <p class="mx-auto mt-[16px] max-w-[680px] text-[16px] leading-[1.8] text-[var(--muted-foreground)]">
+          全部持有北极星普拉提（Polestar Pilates）全体系认证，培训时长超过 600 小时。以康复医学为底色，从理解身体开始教学。
+        </p>
+      </div>
+    </ScrollReveal>
+
+    <!-- 导师照片横排 -->
+    <div class="grid grid-cols-3 gap-[32px]">
+      {instructors.map((instructor, index) => (
+        <ScrollReveal direction="up" delay={index * 150}>
+          <div class="instructor-card group relative h-[640px] overflow-hidden rounded-[var(--radius-medium)]">
+            <!-- 导师照片 -->
+            <img
+              src={instructor.imagePortrait}
+              alt={instructor.name}
+              class="h-full w-full object-cover transition-all duration-700 grayscale group-hover:grayscale-0 group-hover:scale-105"
+              loading="lazy"
+            />
+
+            <!-- 渐变遮罩 -->
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent transition-opacity duration-500"></div>
+
+            <!-- 认证标签 -->
+            <div class="absolute right-[20px] top-[20px] rounded-[var(--radius-pill)] bg-[var(--accent)]/90 px-[12px] py-[6px] backdrop-blur-sm">
+              <span class="font-[var(--font-caption)] text-[12px] font-semibold text-white">
+                Polestar 认证
+              </span>
+            </div>
+
+            <!-- 底部信息 -->
+            <div class="absolute bottom-0 left-0 right-0 p-[32px] text-white">
+              <!-- 姓名（含 underline reveal） -->
+              <h3 class="relative inline-block font-[var(--font-primary)] text-[28px] font-bold">
+                {instructor.name}
+                <span class="absolute bottom-0 left-0 h-[2px] w-0 bg-[var(--primary)] transition-all duration-500 group-hover:w-full"></span>
+              </h3>
+
+              <!-- 职位 -->
+              <p class="mt-[8px] font-[var(--font-secondary)] text-[16px] text-white/80">
+                {instructor.title}
+              </p>
+
+              <!-- 擅长领域 -->
+              <div class="mt-[16px] flex flex-wrap gap-[8px] opacity-0 transition-opacity delay-200 duration-500 group-hover:opacity-100">
+                {instructor.specialties.slice(0, 3).map((specialty) => (
+                  <span class="rounded-[var(--radius-pill)] border border-white/30 px-[10px] py-[4px] font-[var(--font-caption)] text-[11px] text-white/70">
+                    {specialty}
+                  </span>
+                ))}
+              </div>
+
+              <!-- 简介摘要 -->
+              <p class="mt-[16px] line-clamp-2 font-[var(--font-secondary)] text-[14px] leading-[1.6] text-white/60 opacity-0 transition-opacity delay-300 duration-500 group-hover:opacity-100">
+                {instructor.bio}
+              </p>
+            </div>
+          </div>
+        </ScrollReveal>
+      ))}
+    </div>
+  </div>
+</section>

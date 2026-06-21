@@ -1,0 +1,229 @@
+/* ============================================
+ * BM身心普拉提官网 — 全局样式
+ * 设计 Token 系统（Light/Dark）+ Tailwind + 字体
+ * ============================================ */
+
+/* Tailwind CSS 4.x */
+@import "tailwindcss";
+
+/* ============================================
+ * 设计 Token — Light Mode（v1 启用）
+ * ============================================ */
+:root {
+  /* 颜色 — 品牌三阶绿色体系 */
+  --background: #F5F3EE;
+  --foreground: #1B3A28;
+  --primary: #9bce76;
+  --primary-foreground: #FFFFFF;
+  --accent: #4A8C5E;
+  --accent-foreground: #FFFFFF;
+  --secondary: #C8DBBC;
+  --secondary-foreground: #1B3A28;
+  --muted-foreground: #4A6B52;
+  --card: #FFFFFF;
+  --border: #D4DCD0;
+  --ring: #2D5E3A;
+  --input: #D4DCD0;
+  --popover: #FFFFFF;
+
+  /* 语义色 */
+  --color-error: #E5DCDA;
+  --color-error-foreground: #8C1C00;
+  --color-success: #DFE6E1;
+  --color-success-foreground: #004D1A;
+  --color-warning: #E9E3D8;
+  --color-warning-foreground: #804200;
+  --destructive: #D93C15;
+
+  /* 深色区块（品牌宣言区全出血） */
+  --dark-section: #121212;
+
+  /* 字体 */
+  --font-primary: 'Noto Serif SC', serif;
+  --font-secondary: 'Inter', sans-serif;
+  --font-caption: 'Geist', sans-serif;
+
+  /* 字号 */
+  --font-size-2xs: 11px;
+  --font-size-xs: 12px;
+  --font-size-sm: 14px;
+  --font-size-base: 16px;
+  --font-size-body-lg: 18px;
+  --font-size-md: 20px;
+  --font-size-lg: 24px;
+  --font-size-xl: 28px;
+  --font-size-display: 32px;
+  --font-size-h4: 36px;
+  --font-size-h3: 48px;
+  --font-size-h2: 60px;
+  --font-size-h1: 80px;
+
+  /* 间距 */
+  --spacing-xs: 8px;
+  --spacing-sm: 16px;
+  --spacing-md: 24px;
+  --spacing-lg: 48px;
+  --spacing-xl: 80px;
+  --spacing-2xl: 100px;
+
+  /* 圆角 */
+  --radius-none: 0;
+  --radius-medium: 16px;
+  --radius-pill: 999px;
+
+  /* 容器宽度 */
+  --container-desktop: 1440px;
+}
+
+/* ============================================
+ * Dark Mode Token（v1 预留，不启用）
+ * ============================================ */
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) {
+    --background: #1A2A1E;
+    --foreground: #E8EDE4;
+    --primary: #4A8C5E;
+    --primary-foreground: #FFFFFF;
+    --accent: #9bce76;
+    --accent-foreground: #1B3A28;
+    --secondary: #2D4A37;
+    --secondary-foreground: #E8EDE4;
+    --muted-foreground: #A8BCB0;
+    --card: #243528;
+    --border: #3A5040;
+    --ring: #9bce76;
+    --input: #3A5040;
+    --popover: #243528;
+  }
+}
+
+/* ============================================
+ * 基础 Reset
+ * ============================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-secondary);
+  font-size: var(--font-size-base);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+  border: none;
+  background: none;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+/* ============================================
+ * 选中文本样式
+ * ============================================ */
+::selection {
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+}
+
+/* ============================================
+ * 滚动条样式
+ * ============================================ */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: var(--radius-pill);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted-foreground);
+}
+
+/* ============================================
+ * 动画降级 — prefers-reduced-motion
+ * ============================================ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ============================================
+ * 滚动渐入动画（由 IntersectionObserver 触发）
+ * ============================================ */
+@media (prefers-reduced-motion: no-preference) {
+  .scroll-reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .scroll-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================================
+ * 链接 hover 下划线动画
+ * ============================================ */
+@media (prefers-reduced-motion: no-preference) {
+  .link-underline {
+    position: relative;
+  }
+
+  .link-underline::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 0;
+    height: 1px;
+    background-color: currentColor;
+    transition: width 0.3s ease;
+  }
+
+  .link-underline:hover::after {
+    width: 100%;
+  }
+}

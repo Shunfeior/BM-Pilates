@@ -1,0 +1,55 @@
+---
+/**
+ * PageLayout.astro — 标准页面布局
+ * 继承 BaseLayout，包含 Navbar + <slot/> + Footer
+ */
+
+import BaseLayout from './BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+
+interface SchemaData {
+  [key: string]: unknown;
+}
+
+interface Props {
+  title: string;
+  description?: string;
+  ogImage?: string;
+  canonical?: string;
+  ogType?: string;
+  schema?: SchemaData[];
+  navbarVariant?: 'default' | 'hero';
+  publishedTime?: string;
+  modifiedTime?: string;
+}
+
+const {
+  title,
+  description,
+  ogImage,
+  canonical,
+  ogType,
+  schema = [],
+  navbarVariant = 'default',
+  publishedTime,
+  modifiedTime,
+} = Astro.props;
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  ogImage={ogImage}
+  canonical={canonical}
+  ogType={ogType}
+  schema={schema}
+  publishedTime={publishedTime}
+  modifiedTime={modifiedTime}
+>
+  <Navbar variant={navbarVariant} />
+  <main>
+    <slot />
+  </main>
+  <Footer />
+</BaseLayout>

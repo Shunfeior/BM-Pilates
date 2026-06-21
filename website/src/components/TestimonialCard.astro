@@ -1,0 +1,60 @@
+---
+/**
+ * TestimonialCard.astro — 客户证言卡片
+ * 280×280px，包含引号装饰/证言文字/作者/角色/星级评分
+ */
+
+import type { Testimonial } from '../types';
+
+interface Props {
+  testimonial: Testimonial;
+}
+
+const { testimonial } = Astro.props;
+
+// 生成星级
+const stars = Array.from({ length: 5 }, (_, i) => i < testimonial.rating);
+---
+
+<article
+  class="flex w-[280px] h-[280px] flex-col rounded-[var(--radius-medium)] bg-[var(--card)] border border-[var(--border)] p-[24px]"
+>
+  <!-- 引号装饰 -->
+  <div class="mb-[12px] font-[var(--font-primary)] text-[40px] leading-none text-[var(--secondary)]">
+    "
+  </div>
+
+  <!-- 证言文字 -->
+  <p class="flex-1 overflow-hidden text-[14px] leading-[1.7] text-[var(--foreground)] line-clamp-5">
+    {testimonial.content}
+  </p>
+
+  <!-- 底部信息 -->
+  <div class="mt-[16px] border-t border-[var(--border)] pt-[12px]">
+    <!-- 星级评分 -->
+    <div class="mb-[8px] flex gap-[2px]">
+      {stars.map((filled) => (
+        <svg
+          width="14"
+          height="14"
+          viewBox="0 0 24 24"
+          fill={filled ? 'var(--primary)' : 'none'}
+          stroke="var(--primary)"
+          stroke-width="2"
+        >
+          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+        </svg>
+      ))}
+    </div>
+
+    <!-- 作者和角色 -->
+    <div class="flex items-center justify-between">
+      <span class="font-[var(--font-secondary)] text-[14px] font-semibold text-[var(--foreground)]">
+        {testimonial.author}
+      </span>
+      <span class="rounded-[var(--radius-pill)] bg-[var(--secondary)] px-[8px] py-[2px] font-[var(--font-caption)] text-[11px] text-[var(--secondary-foreground)]">
+        {testimonial.role}
+      </span>
+    </div>
+  </div>
+</article>

@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CourseCard 改造对比</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #f5f5f5;
+    font-family: 'Inter', system-ui, sans-serif;
+    padding: 40px;
+  }
+  h1 { font-size: 24px; margin-bottom: 8px; color: #1a1a1a; }
+  .subtitle { font-size: 14px; color: #666; margin-bottom: 32px; }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    max-width: 900px;
+  }
+  .column h2 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #e0e0e0;
+    color: #333;
+  }
+  .column:first-child h2 { border-color: #e57373; }
+  .column:last-child h2 { border-color: #4CAF50; }
+
+  /* == OLD CARD == */
+  .card-old {
+    width: 340px;
+    background: #fff;
+    overflow: hidden;
+    font-family: 'Inter', system-ui, sans-serif;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .card-old .img {
+    height: 200px;
+    background: linear-gradient(135deg, #C8DBBC 0%, #4A8C5E 100%);
+  }
+  .card-old .body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .card-old .tag {
+    display: inline-block;
+    background: #f0f0f0;
+    color: #666;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 500;
+  }
+  .card-old .title {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: #1a1a1a;
+    line-height: 1.3;
+  }
+  .card-old .info {
+    display: flex;
+    gap: 16px;
+    font-size: 12px;
+    color: #999;
+  }
+  .card-old .price-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .card-old .price {
+    font-size: 22px;
+    font-weight: 700;
+    color: #1a1a1a;
+  }
+  .card-old .price-orig {
+    font-size: 12px;
+    color: #999;
+    text-decoration: line-through;
+  }
+  /* == NEW CARD == */
+  .card-new {
+    width: 340px;
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+  .card-new .img {
+    height: 240px;
+    background: linear-gradient(135deg, #D4E5CB 0%, #5BA371 100%);
+    border-radius: 12px 12px 0 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .card-new .img::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 12px 12px 0 0;
+    background: linear-gradient(180deg, transparent 50%, rgba(0,0,0,0.08) 100%);
+  }
+  .card-new .img-label {
+    font-family: 'Noto Serif SC', serif;
+    color: rgba(255,255,255,0.9);
+    font-size: 14px;
+    letter-spacing: 2px;
+    z-index: 1;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.1);
+  }
+  .card-new .body {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .card-new .tag {
+    display: inline-block;
+    background: rgba(91, 163, 113, 0.1);
+    color: #5BA371;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+  }
+  .card-new .title {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 22px;
+    font-weight: 900;
+    color: #1a1a1a;
+    line-height: 1.4;
+  }
+  .card-new .info {
+    display: flex;
+    gap: 8px;
+    font-size: 13px;
+    color: #888;
+  }
+  .card-new .info .sep { color: #ccc; }
+  .card-new .price-row {
+    display: flex;
+    gap: 12px;
+    align-items: baseline;
+  }
+  .card-new .price {
+    font-size: 28px;
+    font-weight: 800;
+    color: #1a1a1a;
+    letter-spacing: -1px;
+  }
+  .card-new .price .symbol {
+    font-size: 16px;
+    font-weight: 600;
+  }
+  .card-new .price-orig {
+    font-size: 13px;
+    color: #bbb;
+    text-decoration: line-through;
+  }
+  .card-new .divider {
+    height: 1px;
+    background: #f0f0f0;
+    margin: 4px 0;
+  }
+
+  /* Instance section */
+  .instance-section {
+    margin-top: 48px;
+    max-width: 1100px;
+  }
+  .instance-section h2 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #4CAF50;
+    color: #333;
+  }
+  .instance-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .instance-grid .card-new .body .tag { background: rgba(91, 163, 113, 0.1); }
+
+  /* Tag colors variation for instances */
+  .card-new.instance-1 .tag { background: rgba(230, 126, 34, 0.1); color: #E67E22; }
+  .card-new.instance-2 .tag { background: rgba(52, 152, 219, 0.1); color: #3498DB; }
+</style>
+</head>
+<body>
+  <h1>🔄 CourseCard 改造对比</h1>
+  <p class="subtitle">参照 BODY&MIND 品牌风格 → 更简洁、更留白、更高级</p>
+
+  <div class="grid">
+    <div class="column">
+      <h2>改造前</h2>
+      <div class="card-old">
+        <div class="img"></div>
+        <div class="body">
+          <span class="tag">体验课</span>
+          <div class="title">全身动静态评估</div>
+          <div class="info">
+            <span>20分钟/节</span>
+            <span>定制</span>
+          </div>
+          <div class="price-row">
+            <span class="price">¥49</span>
+            <span class="price-orig">¥169</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="column">
+      <h2>改造后</h2>
+      <div class="card-new">
+        <div class="img">
+          <span class="img-label">BODY & MIND</span>
+        </div>
+        <div class="body">
+          <span class="tag">体验课</span>
+          <div class="title">全身动静态评估</div>
+          <div class="info">
+            <span>20分钟/节</span>
+            <span class="sep">·</span>
+            <span>定制</span>
+          </div>
+          <div class="divider"></div>
+          <div class="price-row">
+            <span class="price"><span class="symbol">¥</span>49</span>
+            <span class="price-orig">¥169</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="instance-section">
+    <h2>📦 实例展示 — 3个不同课程卡片实例</h2>
+    <div class="instance-grid">
+      <div class="card-new instance-1">
+        <div class="img"></div>
+        <div class="body">
+          <span class="tag">体态普拉提</span>
+          <div class="title">体态塑形</div>
+          <div class="info">
+            <span>60分钟/节</span>
+            <span class="sep">·</span>
+            <span>1对1</span>
+          </div>
+          <div class="divider"></div>
+          <div class="price-row">
+            <span class="price"><span class="symbol">¥</span>399</span>
+            <span class="price-orig">¥899</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-new instance-2">
+        <div class="img"></div>
+        <div class="body">
+          <span class="tag">孕产修复</span>
+          <div class="title">产后修复私教</div>
+          <div class="info">
+            <span>45分钟/节</span>
+            <span class="sep">·</span>
+            <span>定制</span>
+          </div>
+          <div class="divider"></div>
+          <div class="price-row">
+            <span class="price"><span class="symbol">¥</span>299</span>
+            <span class="price-orig">¥699</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-new">
+        <div class="img"></div>
+        <div class="body">
+          <span class="tag">专业认证</span>
+          <div class="title">普拉提教练认证</div>
+          <div class="info">
+            <span>6个月</span>
+            <span class="sep">·</span>
+            <span>线上+线下</span>
+          </div>
+          <div class="divider"></div>
+          <div class="price-row">
+            <span class="price"><span class="symbol">¥</span>9,800</span>
+            <span class="price-orig">¥15,800</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top: 40px; padding: 20px; background: #fff; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); max-width: 900px;">
+    <h3 style="margin-bottom: 12px; font-size: 14px; color: #333;">📋 修改清单</h3>
+    <ul style="list-style: none; font-size: 13px; line-height: 1.8; color: #555;">
+      <li>✅ 卡片圆角: 0 → <strong>12px</strong></li>
+      <li>✅ 阴影: 无 → <strong>柔和阴影</strong> (0 8px 24px rgba(0,0,0,0.08))</li>
+      <li>✅ 图片高度: 200px → <strong>240px</strong>，渐变更柔和自然</li>
+      <li>✅ 内容区域 padding: 20px → <strong>24px</strong>，gap: 12px → <strong>16px</strong></li>
+      <li>✅ 标题字体: $font-size-xl → <strong>$font-size-2xl</strong>，加 line-height: 1.4</li>
+      <li>✅ 信息行增加分隔符 "·"，间距更清晰</li>
+      <li>✅ 封面底部增加了微渐变 overlay，更有层次</li>
+      <li>✅ 所有 9 个实例同步更新 padding/gap 属性</li>
+      <li>✅ 实例文字各自保留，不会因为调整父组件而统一</li>
+    </ul>
+  </div>
+</body>
+</html>

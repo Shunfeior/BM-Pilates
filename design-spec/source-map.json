@@ -1,0 +1,490 @@
+{
+  "meta": {
+    "project": "BM-Pilates",
+    "version": "v1.0",
+    "generated": "2026-06-21",
+    "description": "Locked design source inventory and frame classification map for extraction filtering"
+  },
+  "frontend": {
+    "source": {
+      "file": "design/BM-Pilates-Design-v1.3.pen",
+      "status": "active",
+      "confirmed": true,
+      "top_level_frames": 44,
+      "note": "唯一前台设计权威源。用户亲手修改过的准确参考。"
+    },
+    "archived": {
+      "v1.4": {
+        "file": "archive/BM-Pilates-Design-v1.4.pen",
+        "status": "archived",
+        "frame_count": 46,
+        "note": "非权威源。内容更少（v1.3 有 44 个顶层 frame，但涵盖完整页面和组件；v1.4 有 46 个但分类不同，缺少关键内容）。不可作提取依据。"
+      }
+    },
+    "frames": [
+      {
+        "index": 0,
+        "id": "HpFb1",
+        "name": "lunaris: design system components / Dark",
+        "type": "frame",
+        "classification": "component-library",
+        "children_count": 102,
+        "note": "Dark theme component library - reference only, not page extraction"
+      },
+      {
+        "index": 1,
+        "id": "P9v3c2",
+        "name": "lunaris: design system components / Ligth",
+        "type": "frame",
+        "classification": "component-library",
+        "children_count": 103,
+        "note": "Light theme component library - reference only, not page extraction"
+      },
+      {
+        "index": 2,
+        "id": "Jd7rF",
+        "name": "首页",
+        "type": "frame",
+        "classification": "page-design",
+        "children_count": 9
+      },
+      {
+        "index": 3,
+        "id": "RV5lNK",
+        "name": "课程体系-v2",
+        "type": "frame",
+        "classification": "page-design",
+        "children_count": 5
+      },
+      {
+        "index": 4,
+        "id": "RX8vmM",
+        "name": "课程体系-v2-正式课切换态",
+        "type": "frame",
+        "classification": "standalone-component",
+        "children_count": 3
+      },
+      {
+        "index": 5,
+        "id": "xMcp0T",
+        "name": "Q&A-常见问题全展开",
+        "type": "frame",
+        "classification": "interaction-state",
+        "children_count": 2
+      },
+      {
+        "index": 6,
+        "id": "cUr9r9",
+        "name": "Q&A-身体问题全展开",
+        "type": "frame",
+        "classification": "interaction-state",
+        "children_count": 2
+      },
+      {
+        "index": 7,
+        "id": "ZXr5sL",
+        "name": "Q&A-专业认证全展开",
+        "type": "frame",
+        "classification": "interaction-state",
+        "children_count": 2
+      },
+      {
+        "index": 8,
+        "id": "hzNbxF",
+        "name": "Q&A-训练效果全展开",
+        "type": "frame",
+        "classification": "interaction-state",
+        "children_count": 2
+      },
+      {
+        "index": 9,
+        "id": "rSPvGh",
+        "name": "Q&A-课程选择全展开",
+        "type": "frame",
+        "classification": "interaction-state",
+        "children_count": 2
+      },
+      {
+        "index": 10,
+        "id": "YDYOEt",
+        "name": "Q&A-v2",
+        "type": "frame",
+        "classification": "page-design",
+        "children_count": 7
+      },
+      {
+        "index": 11,
+        "id": "PQ1wac",
+        "name": "Q&A-v2-空状态",
+        "type": "frame",
+        "classification": "page-design",
+        "children_count": 7
+      },
+      {
+        "index": 12,
+        "id": "pg90603467",
+        "name": "BM Components",
+        "type": "frame",
+        "classification": "component-library",
+        "children_count": 5,
+        "note": "BM brand components - reference only, not page extraction"
+      },
+      {
+        "index": 13,
+        "id": "UZ1SR",
+        "name": "FAQ hint states",
+        "type": "frame",
+        "classification": "interaction-state",
+        "children_count": 2
+      },
+      {
+        "index": 14,
+        "id": "qjUuK",
+        "name": "Q&A-v2 交互状态补充",
+        "type": "frame",
+        "classification": "interaction-state",
+        "children_count": 7
+      },
+      {
+        "index": 15,
+        "id": "PlFdm",
+        "name": "Q&A-v2 全量展开状态",
+        "type": "frame",
+        "classification": "interaction-state",
+        "children_count": 48,
+        "note": "⚠️ 64条 Q&A 数据源 - 提取内容数据，非视觉规格"
+      },
+      {
+        "index": 16,
+        "id": "Q8ZzJC",
+        "name": "知识库-列表",
+        "type": "frame",
+        "classification": "page-design",
+        "children_count": 8
+      },
+      {
+        "index": 17,
+        "id": "WJ8N0g",
+        "name": "知识库-详情",
+        "type": "frame",
+        "classification": "page-design",
+        "children_count": 7
+      },
+      {
+        "index": 18,
+        "id": "tGjBB",
+        "name": "Component/Footer/Default",
+        "type": "frame",
+        "classification": "standalone-component",
+        "children_count": 2
+      },
+      {
+        "index": 19,
+        "id": "l0iVdj",
+        "name": "Component/CTA/Consult",
+        "type": "frame",
+        "classification": "standalone-component",
+        "children_count": 3
+      },
+      {
+        "index": 20,
+        "id": "uJQZw",
+        "name": "Component/CTA/Assessment",
+        "type": "frame",
+        "classification": "standalone-component",
+        "children_count": 3
+      },
+      {
+        "index": 21,
+        "id": "bNpH1",
+        "name": "Component/TagChip/Active",
+        "type": "frame",
+        "classification": "standalone-component",
+        "children_count": 1
+      },
+      {
+        "index": 22,
+        "id": "X9ZpdB",
+        "name": "Component/TagChip/Default",
+        "type": "frame",
+        "classification": "standalone-component",
+        "children_count": 1
+      },
+      {
+        "index": 23,
+        "id": "xP9T0",
+        "name": "Component/HintTrigger",
+        "type": "frame",
+        "classification": "standalone-component",
+        "children_count": 1
+      },
+      {
+        "index": 24,
+        "id": "CLhaa",
+        "name": "Component/CTA/Inline",
+        "type": "frame",
+        "classification": "standalone-component",
+        "children_count": 2
+      },
+      {
+        "index": 25,
+        "id": "PUxV6",
+        "name": "Component/CTA/ArticleEnd",
+        "type": "frame",
+        "classification": "standalone-component",
+        "children_count": 3
+      },
+      {
+        "index": 26,
+        "id": "oizx0",
+        "name": "课程与知识库-整改注释",
+        "type": "frame",
+        "classification": "annotation",
+        "children_count": 6,
+        "note": "Flex Layout annotation nodes - FILTER OUT from extraction"
+      },
+      {
+        "index": 27,
+        "id": "g0CMT0",
+        "name": "CourseCard 交互状态",
+        "type": "frame",
+        "classification": "interaction-state",
+        "children_count": 3
+      },
+      {
+        "index": 28,
+        "id": "uVigPJ",
+        "name": "BlogCard 交互状态",
+        "type": "frame",
+        "classification": "interaction-state",
+        "children_count": 3
+      },
+      {
+        "index": 29,
+        "id": "FeByEk",
+        "name": "Pagination 交互状态",
+        "type": "frame",
+        "classification": "interaction-state",
+        "children_count": 3
+      },
+      {
+        "index": 30,
+        "id": "fBnS83",
+        "name": "QA Accordion 交互状态",
+        "type": "frame",
+        "classification": "interaction-state",
+        "children_count": 3
+      },
+      {
+        "index": 31,
+        "id": "MNhG7K",
+        "name": "课程骨架屏",
+        "type": "frame",
+        "classification": "interaction-state",
+        "children_count": 4
+      },
+      {
+        "index": 32,
+        "id": "G685eS",
+        "name": "知识库骨架屏",
+        "type": "frame",
+        "classification": "interaction-state",
+        "children_count": 3
+      },
+      {
+        "index": 33,
+        "id": "NTkQhz",
+        "name": "文章详情骨架屏",
+        "type": "frame",
+        "classification": "interaction-state",
+        "children_count": 3
+      },
+      {
+        "index": 34,
+        "id": "C1e1WK",
+        "name": "Q&A 骨架屏",
+        "type": "frame",
+        "classification": "interaction-state",
+        "children_count": 5
+      },
+      {
+        "index": 35,
+        "id": "vjfpz",
+        "name": "Navbar Link 交互状态",
+        "type": "frame",
+        "classification": "interaction-state",
+        "children_count": 3
+      },
+      {
+        "index": 36,
+        "id": "M9MOiP",
+        "name": "CTA 按钮交互状态",
+        "type": "frame",
+        "classification": "interaction-state",
+        "children_count": 3
+      },
+      {
+        "index": 37,
+        "id": "1lHckf",
+        "name": "404页面",
+        "type": "frame",
+        "classification": "page-design",
+        "children_count": 4
+      },
+      {
+        "index": 38,
+        "id": "xHc1A4",
+        "name": "全局Toast通知",
+        "type": "frame",
+        "classification": "interaction-state",
+        "children_count": 4
+      },
+      {
+        "index": 39,
+        "id": "CqPGEp",
+        "name": "EasterEgg彩蛋",
+        "type": "frame",
+        "classification": "interaction-state",
+        "children_count": 4
+      },
+      {
+        "index": 40,
+        "id": "qRcMy",
+        "name": "(unnamed)",
+        "type": "icon",
+        "classification": "annotation",
+        "children_count": 0,
+        "note": "Stray Lucide quote icon at (5036,4209) - leftover artifact"
+      },
+      {
+        "index": 41,
+        "id": "k23hm",
+        "name": "Frame 1",
+        "type": "frame",
+        "classification": "annotation",
+        "children_count": 6,
+        "note": "sec-1~6 old content outline draft - not a designed page"
+      },
+      {
+        "index": 42,
+        "id": "xEgs79",
+        "name": "证言组2",
+        "type": "frame",
+        "classification": "standalone-component",
+        "children_count": 3
+      },
+      {
+        "index": 43,
+        "id": "WuaIFN",
+        "name": "证言组3",
+        "type": "frame",
+        "classification": "standalone-component",
+        "children_count": 3
+      }
+    ],
+    "mobile": {
+      "status": "frozen",
+      "note": "移动端视觉草稿 frame 已从 .pen 删除。当前 .pen 不含任何移动端设计。等待 Open Design 交付移动端设计稿。禁止从桌面版推断移动端视觉。"
+    }
+  },
+  "backend": {
+    "source": {
+      "directory": "design/admin-prototype-v1/",
+      "status": "active",
+      "file_count": 16,
+      "files": [
+        "login.html",
+        "dashboard.html",
+        "courses.html",
+        "qa.html",
+        "knowledge.html",
+        "instructors.html",
+        "testimonials.html",
+        "homepage-config.html",
+        "navigation.html",
+        "media.html",
+        "qa-review.html",
+        "publish.html",
+        "site-settings.html",
+        "seo-geo.html",
+        "history.html",
+        "index.html"
+      ],
+      "note": "唯一后台视觉源。Open Design 生成。16 个 HTML 文件包含完整 CSS Token 和内联样式。"
+    }
+  },
+  "code_assets": {
+    "retain": [
+      "website/astro.config.mjs",
+      "website/tsconfig.json",
+      "website/package.json",
+      "website/public/",
+      "website/src/styles/global.css",
+      "website/src/types/index.ts",
+      "website/src/layouts/",
+      "website/src/pages/",
+      "website/src/content/",
+      "website/src/components/",
+      "website/src/data/",
+      "website/scripts/"
+    ],
+    "retain_note": "保留 Astro 项目骨架、类型定义、全局样式骨架、目录结构。代码将在后续 Phase 中重写。",
+    "deprecate": [
+      "website/src/components/**/*.astro",
+      "website/src/data/*.ts",
+      "website/src/pages/*.astro",
+      "website/src/pages/**/*.astro",
+      "website/src/layouts/BaseLayout.astro",
+      "website/src/layouts/PageLayout.astro"
+    ],
+    "deprecate_note": "所有 AI 手搓的组件、数据文件、页面均废弃。标记为 deprecated 不删除。Phase 3 完成后清理。"
+  },
+  "design_assets": {
+    "p9v3c2_node_json": {
+      "file": "design/p9v3c2_node.json",
+      "status": "reference",
+      "size_KB": 271,
+      "node_count": 592,
+      "component_count": 102,
+      "note": "组件字典参考。仅包含 lunaris Light 组件库的节点导出，不含任何页面布局。不能替代完整 .pen 提取。"
+    },
+    "code_scripts": {
+      "directory": "code/",
+      "status": "reference",
+      "note": "Python 脚本证明 .pen 是纯 JSON，json.load() 可直接解析。find_node() 函数模式可复用于提取脚本。不需要 fallback 方案。"
+    }
+  },
+  "qa_data_source": {
+    "primary_frame": {
+      "id": "PlFdm",
+      "name": "Q&A-v2 全量展开状态",
+      "classification": "interaction-state",
+      "children_count": 48,
+      "note": "包含完整 64 条 Q&A 的三段式答案。位于交互状态补充画板，不在主页面中。"
+    },
+    "verified_count": "64",
+    "cross_reference_frames": [
+      {
+        "id": "xMcp0T",
+        "name": "Q&A-常见问题全展开"
+      },
+      {
+        "id": "cUr9r9",
+        "name": "Q&A-身体问题全展开"
+      },
+      {
+        "id": "ZXr5sL",
+        "name": "Q&A-专业认证全展开"
+      },
+      {
+        "id": "hzNbxF",
+        "name": "Q&A-训练效果全展开"
+      },
+      {
+        "id": "rSPvGh",
+        "name": "Q&A-课程选择全展开"
+      }
+    ],
+    "note": "全量展开状态画板包含完整 QA 文本；5 个分类展开页用于交叉校验分类标签。首页 QA 入口和 Q&A 主页面仅含部分精简条目。提取脚本必须从全量展开状态画板提取。"
+  }
+}

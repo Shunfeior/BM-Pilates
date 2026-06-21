@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  BM Pilates — sitemap.xml
+  最后更新: 2026-06-10
+  用途: 结构化列出所有页面 URL，帮助 AI 爬虫和搜索引擎高效发现内容
+  注意: <lastmod> 格式 YYYY-MM-DD，优先填入内容最后修改日期
+  priority: Q&A=0.9 > 知识库=0.8 = 课程=0.8 > 导师=0.7 > 首页=0.7
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
+  <!-- ===== 首页 ===== -->
+  <url>
+    <loc>https://bm-pilates.com/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- ===== 课程体系 ===== -->
+  <url>
+    <loc>https://bm-pilates.com/courses</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- ===== Q&A（普拉提百科） ===== -->
+  <url>
+    <loc>https://bm-pilates.com/qa</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- ===== 知识库 ===== -->
+  <url>
+    <loc>https://bm-pilates.com/knowledge</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- 知识库 — 文章详情（第一轮 7 篇） -->
+  <url>
+    <loc>https://bm-pilates.com/knowledge/pilates-beginner-guide</loc>
+    <lastmod>2026-06-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bm-pilates.com/knowledge/postpartum-recovery-pilates</loc>
+    <lastmod>2026-06-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bm-pilates.com/knowledge/scoliosis-correction-pilates</loc>
+    <lastmod>2026-06-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bm-pilates.com/knowledge/craniosacral-therapy-intro</loc>
+    <lastmod>2026-06-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bm-pilates.com/knowledge/how-to-choose-pilates-instructor</loc>
+    <lastmod>2026-06-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bm-pilates.com/knowledge/trial-vs-regular-class</loc>
+    <lastmod>2026-06-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bm-pilates.com/knowledge/reformer-beginner-guide</loc>
+    <lastmod>2026-06-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- ===== 导师页面 ===== -->
+  <url>
+    <loc>https://bm-pilates.com/teachers</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- ===== 客户见证 ===== -->
+  <url>
+    <loc>https://bm-pilates.com/testimonials</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+</urlset>

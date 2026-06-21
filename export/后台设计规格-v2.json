@@ -1,0 +1,298 @@
+{
+  "_meta": {
+    "file": "BM-Pilates-Admin-Panel-v1.0",
+    "fileId": "693563167835846",
+    "url": "https://ardot.tencent.com/file/693563167835846",
+    "exported": "2026-06-16T10:12:00+08:00",
+    "totalPages": 69,
+    "artboardSize": { "width": 1440, "height": 900 }
+  },
+  "designSystem": {
+    "colors": {
+      "bgPage": "#FAFAF9",
+      "bgSidebar": "#1C1917",
+      "bgWhite": "#FFFFFF",
+      "textPrimary": "#0C0A09",
+      "textSecondary": "#64748B",
+      "textDisabled": "#A8A29E",
+      "textOnDark": "#FFFFFF",
+      "border": "#D6D3D1",
+      "accent": "#A16207",
+      "accentGreen": "#4A8C5E",
+      "backdrop": "rgba(0, 0, 0, 0.4)",
+      "tableRowBg": "#FFFFFF"
+    },
+    "typography": {
+      "fontFamily": "Inter",
+      "sizes": {
+        "xs": 12,
+        "sm": 13,
+        "md": 14,
+        "lg": 16,
+        "xl": 20,
+        "xxl": 24
+      },
+      "weights": {
+        "regular": "400",
+        "medium": "500",
+        "semiBold": "600",
+        "bold": "700"
+      },
+      "lineHeight": "AUTO"
+    },
+    "spacing": {
+      "xs": 4,
+      "sm": 8,
+      "md": 16,
+      "lg": 24,
+      "xl": 32,
+      "xxl": 48
+    },
+    "layout": {
+      "sidebarWidth": 240,
+      "contentWidth": 1144,
+      "contentPadding": 28,
+      "drawerPanelWidth": 720,
+      "modalWidth": 440,
+      "modalWidthLarge": 560,
+      "pickerWidth": 640,
+      "pickerHeight": 480,
+      "topBarHeight": 56
+    }
+  },
+  "navigation": {
+    "items": [
+      { "key": "overview", "label": "总览", "route": "/admin", "icon": true },
+      { "key": "content", "label": "内容管理", "route": "/admin/content", "icon": true, "expandable": true, "children": [
+        { "key": "content-courses", "label": "课程管理", "route": "/admin/content/courses" },
+        { "key": "content-qa", "label": "Q&A 管理", "route": "/admin/content/qa" },
+        { "key": "content-knowledge", "label": "知识库管理", "route": "/admin/content/knowledge" },
+        { "key": "content-instructors", "label": "导师管理", "route": "/admin/content/instructors" },
+        { "key": "content-testimonials", "label": "客户见证", "route": "/admin/content/testimonials" }
+      ]},
+      { "key": "pages", "label": "页面配置", "route": "/admin/pages", "icon": true, "expandable": true, "children": [
+        { "key": "pages-homepage", "label": "首页配置", "route": "/admin/pages/homepage" },
+        { "key": "pages-navigation", "label": "导航配置", "route": "/admin/pages/navigation" }
+      ]},
+      { "key": "media", "label": "媒体库", "route": "/admin/media", "icon": true },
+      { "key": "review", "label": "审核中心", "route": "/admin/review", "icon": true, "expandable": true, "children": [
+        { "key": "review-qa", "label": "Q&A 审核", "route": "/admin/review/qa" },
+        { "key": "review-translations", "label": "翻译审核", "route": "/admin/review/translations" }
+      ]},
+      { "key": "publish", "label": "发布中心", "route": "/admin/publish", "icon": true },
+      { "key": "settings", "label": "系统设置", "route": "/admin/settings", "icon": true, "expandable": true, "children": [
+        { "key": "settings-site", "label": "站点设置", "route": "/admin/settings/site" },
+        { "key": "settings-seo", "label": "SEO & GEO", "route": "/admin/settings/seo" }
+      ]},
+      { "key": "history", "label": "版本历史", "route": "/admin/history", "icon": true }
+    ],
+    "activeState": {
+      "topLevel": { "fill": "#44403C", "icon": "#A16207", "text": "#FFFFFF", "weight": "Medium" },
+      "subItem": { "fill": "#45403C", "text": "#FFFFFF", "weight": "Medium" },
+      "inactive": { "fill": "[]", "icon": "#646F8B", "text": "#A8A29E", "weight": "Regular" }
+    }
+  },
+  "components": {
+    "sidebar": {
+      "id": "shared",
+      "width": 240,
+      "structure": ["Logo Bar(56px)", "Divider(1px)", "Spacer(11px)", "User Section(56px)", "Nav Section(fill)"],
+      "nav": {
+        "sectionGap": "0px",
+        "itemHeight": 36,
+        "itemPadding": "16px",
+        "subItemIndent": "32px",
+        "activeFill": "#44403C",
+        "hoverFill": "#292524"
+      }
+    },
+    "topBar": {
+      "height": 56,
+      "padding": "0 16px",
+      "fill": "#FFFFFF",
+      "border": "#D6D3D1",
+      "components": ["Breadcrumb(left)", "Spacer", "Actions(right)"]
+    },
+    "buttons": {
+      "primary": { "fill": "#A16207", "text": "#FFFFFF", "padding": "8 16", "fontSize": 13, "weight": "Medium" },
+      "secondary": { "stroke": "#D6D3D1", "text": "#0C0A09", "padding": "8 16", "fontSize": 13, "weight": "Regular" },
+      "danger": { "fill": "#DC2626", "text": "#FFFFFF", "padding": "8 16", "fontSize": 13, "weight": "Medium" }
+    },
+    "modal": {
+      "backdrop": "rgba(0, 0, 0, 0.4)",
+      "cardWidth": 440,
+      "cardPadding": 32,
+      "cardGap": 20,
+      "titleFont": { "size": 18, "weight": "Bold" },
+      "descFont": { "size": 14, "weight": "Regular", "color": "#64748B" },
+      "buttonRow": { "justify": "MAX", "gap": 12 }
+    },
+    "drawer": {
+      "panelWidth": 720,
+      "panelX": 480,
+      "panelFill": "#FFFFFF",
+      "panelPadding": 32,
+      "headerGap": 20,
+      "fieldGap": 6,
+      "inputHeight": 36,
+      "textareaHeight": 100,
+      "fieldLabel": { "fontSize": 13, "weight": "Medium", "color": "#0C0A09" },
+      "inputBorder": "#D6D3D1"
+    },
+    "table": {
+      "headerFill": "#FAFAF9",
+      "rowFill": "#FFFFFF",
+      "borderColor": "#D6D3D1",
+      "cellPadding": "12 16",
+      "headerFont": { "size": 12, "weight": "Medium", "color": "#64748B" },
+      "cellFont": { "size": 13, "weight": "Regular", "color": "#0C0A09" }
+    },
+    "badge": {
+      "sizes": { "sm": "6px", "md": "8px" },
+      "colors": {
+        "published": { "fill": "#DCFCE7", "text": "#166534" },
+        "draft": { "fill": "#FEF9C3", "text": "#854D0E" },
+        "qa": { "fill": "#DBEAFE", "text": "#1E40AF" },
+        "article": { "fill": "#F3E8FF", "text": "#6B21A8" }
+      }
+    },
+    "toggle": {
+      "on": { "fill": "#A16207", "knob": "#FFFFFF" },
+      "off": { "fill": "#D6D3D1", "knob": "#FFFFFF" }
+    },
+    "pagination": {
+      "height": 48,
+      "fill": "#FFFFFF",
+      "buttonSize": 32,
+      "activeFill": "#A16207",
+      "activeText": "#FFFFFF",
+      "inactiveText": "#0C0A09"
+    }
+  },
+  "pages": {
+    "L1": [
+      { "id": "2:2", "name": "Login", "type": "L1", "route": "/admin/login", "nav": "none", "x": -1767, "y": -3958 },
+      { "id": "2:3", "name": "Dashboard", "type": "L1", "route": "/admin", "nav": "overview", "x": 0, "y": -3958, "structure": ["Sidebar", "KPI Cards(5)", "Tasks Panel", "GEO Panel", "Recent Activity(3 rows)", "Quick Actions(5)", "Preview Modal"] },
+      { "id": "2:4", "name": "Content-Courses", "type": "L1", "route": "/admin/content/courses", "nav": "content-courses", "x": 1540, "y": -3958, "structure": ["Sidebar", "Title", "Filter Bar(Status/Sort)", "Table(4 cols)", "Pagination"] },
+      { "id": "2:5", "name": "Content-QA", "type": "L1", "route": "/admin/content/qa", "nav": "content-qa", "x": 1540, "y": -2858, "structure": ["Sidebar", "Title", "Filter Bar(Tag/Search)", "Table(4 cols)", "Pagination"] },
+      { "id": "2:6", "name": "Content-Knowledge", "type": "L1", "route": "/admin/content/knowledge", "nav": "content-knowledge", "x": 1540, "y": -1758, "structure": ["Sidebar", "Breadcrumb", "Filter Bar(Category/Search)", "Table(4 cols)", "Pagination"] },
+      { "id": "2:7", "name": "Content-Instructors", "type": "L1", "route": "/admin/content/instructors", "nav": "content-instructors", "x": 1540, "y": -658, "structure": ["Sidebar", "Breadcrumb", "3 Instructor Cards", "Action Bar(+Add)"] },
+      { "id": "2:8", "name": "Content-Testimonials", "type": "L1", "route": "/admin/content/testimonials", "nav": "content-testimonials", "x": 1540, "y": 442, "structure": ["Sidebar", "Breadcrumb", "4 Testimonial Rows", "Pagination"] },
+      { "id": "2:9", "name": "Pages-Homepage", "type": "L1", "route": "/admin/pages/homepage", "nav": "pages-homepage", "x": 1540, "y": 1750, "structure": ["Sidebar", "Breadcrumb", "7 Section Editors", "Save Button"] },
+      { "id": "2:10", "name": "Pages-Navigation", "type": "L1", "route": "/admin/pages/navigation", "nav": "pages-navigation", "x": 1540, "y": 2850, "structure": ["Sidebar", "Breadcrumb", "Nav Item List(5)", "CTA Config", "Footer Config", "Save"] },
+      { "id": "2:11", "name": "Media-Library", "type": "L1", "route": "/admin/media", "nav": "media", "x": 0, "y": 4151, "structure": ["Sidebar", "Filter Bar(All/Images/Videos/Docs + Search)", "4x2 Media Grid(8)", "Pagination"] },
+      { "id": "2:12", "name": "Review-QA", "type": "L1", "route": "/admin/review/qa", "nav": "review-qa", "x": 1540, "y": 5738, "structure": ["Sidebar", "Title", "3 Review Items(Approve/Reject)"] },
+      { "id": "2:13", "name": "Review-Translations", "type": "L1", "route": "/admin/review/translations", "nav": "review-translations", "x": 1540, "y": 6738, "structure": ["Sidebar", "Title", "2 Translation Rows(CN/EN)", "Approve/Edit buttons"] },
+      { "id": "2:14", "name": "Publish-Center", "type": "L1", "route": "/admin/publish", "nav": "publish", "x": 0, "y": 7738, "structure": ["Sidebar", "Build Status", "Deploy History(3 entries)", "Publish Button"] },
+      { "id": "2:15", "name": "Settings-Site", "type": "L1", "route": "/admin/settings/site", "nav": "settings-site", "x": 1540, "y": 8738, "structure": ["Sidebar", "Breadcrumb", "6 Field Groups", "Save"] },
+      { "id": "2:16", "name": "Settings-SEO-GEO", "type": "L1", "route": "/admin/settings/seo", "nav": "settings-seo", "x": 1540, "y": 9738, "structure": ["Sidebar", "Breadcrumb", "5 Toggle Rows(Schema types)", "3 Field Rows(Keywords/QR/OG)", "Save"] },
+      { "id": "2:17", "name": "Version-History", "type": "L1", "route": "/admin/history", "nav": "history", "x": 0, "y": 10738, "structure": ["Sidebar", "Version List(x4)", "Diff Viewer(code diff)", "Rollback/Preview"] },
+      { "id": "2:18", "name": "Component Library", "type": "Component", "route": null, "nav": "none", "x": -4039, "y": -3958, "structure": ["5 Sections: Nav/Data/Form/Action/Pagination", "13 Components"] }
+    ],
+    "L2_Editors": [
+      { "id": "7:1", "name": "Course-Editor", "type": "L2-Editor", "parent": "2:4", "x": 3080, "y": -3958, "structure": ["Sidebar", "Top Bar(Breadcrumb+Save/Publish)", "Form Panel(720px, 5 sections)", "Preview Panel(480px, Card+Schema)"] },
+      { "id": "7:201", "name": "QA-Editor", "type": "L2-Editor", "parent": "2:5", "x": 3080, "y": -2858, "structure": ["Sidebar", "Top Bar", "Form Panel(720px, 3 sections)", "Preview Panel(480px, Schema)"] },
+      { "id": "9:2", "name": "Knowledge-Editor", "type": "L2-Editor", "parent": "2:6", "x": 3080, "y": -1758, "structure": ["Sidebar", "Top Bar", "Form Panel(720px, Title/Category/Tags/Cover/Summary/Markdown)", "Preview Panel(480px)"] }
+    ],
+    "L2_Drawers": [
+      { "id": "9:195", "name": "Instructors-Drawer", "type": "L2-Drawer", "parent": "2:7", "x": 3080, "y": -658, "structure": ["Sidebar", "Top Bar+Breadcrumb", "Backdrop", "Drawer(720px): Avatar/Name/Title/Bio/Qualifications/Specialties", "Cancel/Save"] },
+      { "id": "9:382", "name": "Review-QA-Drawer", "type": "L2-Drawer", "parent": "2:12", "x": 3080, "y": 5738, "structure": ["Sidebar", "Backdrop", "Drawer(720px): Question/Answer/Similar(92%)", "Approve/Merge/Reject"] },
+      { "id": "9:504", "name": "Translation-Editor", "type": "L2-Drawer", "parent": "2:13", "x": 3080, "y": 6738, "structure": ["Sidebar", "Backdrop", "Drawer(720px): CN/EN side-by-side", "Quality 95%", "Save/Re-translate"] },
+      { "id": "9:618", "name": "Testimonial-Drawer", "type": "L2-Drawer", "parent": "2:8", "x": 3080, "y": 442, "structure": ["Sidebar", "Backdrop", "Drawer(720px): Avatar/Name/Quote", "Cancel/Save"] },
+      { "id": "10:1", "name": "Version-Detail-Drawer", "type": "L2-Drawer", "parent": "2:17", "x": 1540, "y": 10738, "structure": ["Sidebar", "Backdrop", "Drawer(720px): Version info/Diff summary", "View Diff/Preview/Rollback"] },
+      { "id": "10:424", "name": "HP-Hero-Editor", "type": "L2-Drawer", "parent": "2:9", "x": 0, "y": 12000, "structure": ["Sidebar", "Backdrop", "Drawer(720px): Tag/Title/Subtitle/CTA/Bg", "Cancel/Save"] },
+      { "id": "10:529", "name": "Nav-Editor-Drawer", "type": "L2-Drawer", "parent": "2:10", "x": 1540, "y": 12700, "structure": ["Sidebar", "Backdrop", "Drawer(720px): Title/Link/Color", "Cancel/Save"] },
+      { "id": "10:1859", "name": "Brand-Manifesto-Editor", "type": "L2-Drawer", "parent": "2:9", "x": 0, "y": 13900, "structure": ["Backdrop", "Drawer(720px): Tag/Title/Body/Quote", "Cancel/Save"] },
+      { "id": "10:1955", "name": "Courses-Cfg-Editor", "type": "L2-Drawer", "parent": "2:9", "x": 0, "y": 14800, "structure": ["Backdrop", "Drawer(720px): Tag/Title/ViewAll/MaxCount/CoursePicker", "Cancel/Save"] },
+      { "id": "10:2051", "name": "Instructors-Cfg-Editor", "type": "L2-Drawer", "parent": "2:9", "x": 0, "y": 15700, "structure": ["Backdrop", "Drawer(720px): Tag/Title only (light)", "Cancel/Save"] },
+      { "id": "10:2147", "name": "Testimonials-Cfg-Editor", "type": "L2-Drawer", "parent": "2:9", "x": 0, "y": 16600, "structure": ["Backdrop", "Drawer(720px): Tag/Title only (light)", "Cancel/Save"] },
+      { "id": "10:2243", "name": "QA-Cfg-Editor", "type": "L2-Drawer", "parent": "2:9", "x": 0, "y": 17500, "structure": ["Backdrop", "Drawer(720px): Tag/Title/CTA/Count/Picker", "Cancel/Save"] },
+      { "id": "10:2339", "name": "Knowledge-Cfg-Editor", "type": "L2-Drawer", "parent": "2:9", "x": 0, "y": 18400, "structure": ["Backdrop", "Drawer(720px): Tag/Title/Count/Picker", "Cancel/Save"] },
+      { "id": "10:2435", "name": "Instructors-New", "type": "L2-Drawer", "parent": "2:7", "x": 0, "y": 19300, "structure": ["Backdrop", "Drawer(720px): Same fields as Instructors-Drawer, mode=new", "Cancel/Save"] },
+      { "id": "10:2540", "name": "Testimonials-New", "type": "L2-Drawer", "parent": "2:8", "x": 0, "y": 20200, "structure": ["Backdrop", "Drawer(720px): Same fields as Testimonial-Drawer, mode=new", "Cancel/Save"] },
+      { "id": "10:2876", "name": "Media-Detail", "type": "L2-Drawer", "parent": "2:11", "x": 0, "y": 21100, "structure": ["Backdrop", "Drawer(720px): Media file details", "Close"] },
+      { "id": "10:2981", "name": "Nav-Footer-Editor", "type": "L2-Drawer", "parent": "2:10", "x": 1540, "y": 16400, "structure": ["Backdrop", "Drawer(720px): Copyright/ICP fields", "Cancel/Save"] },
+      { "id": "10:4533", "name": "Media-Viewer", "type": "L2-Drawer", "parent": "2:11", "x": 0, "y": 24700, "structure": ["Backdrop", "Drawer(720px): Large image preview", "Close"] },
+      { "id": "10:3465", "name": "Dashboard-Tasks-Drawer", "type": "L2-Drawer", "parent": "2:3", "x": 0, "y": 22000, "structure": ["Dashboard layout + Modal: task complete confirm"] },
+      { "id": "10:3628", "name": "Dashboard-GEO-Drawer", "type": "L2-Drawer", "parent": "2:3", "x": 0, "y": 22900, "structure": ["Dashboard layout + Modal: GEO re-scan confirm"] },
+      { "id": "10:3791", "name": "Dashboard-Activity-Drawer", "type": "L2-Drawer", "parent": "2:3", "x": 0, "y": 23800, "structure": ["Dashboard layout + Modal: activity detail"] },
+      { "id": "10:4188", "name": "Course-Schema-Drawer", "type": "L2-Editor", "parent": "2:4", "x": 3080, "y": 18860, "structure": ["Editor layout: Form Panel(720px) + Preview Panel(480px, JSON-LD)"] },
+      { "id": "10:4330", "name": "QA-Schema-Drawer", "type": "L2-Editor", "parent": "2:5", "x": 3080, "y": 19760, "structure": ["Editor layout: Form Panel(720px) + Preview Panel(480px, JSON-LD)"] }
+    ],
+    "L2_Modals": [
+      { "id": "9:326", "name": "ConfirmModal", "type": "Component-Shared", "x": 0, "y": 11000, "width": 440, "height": 200, "structure": ["Title", "Description", "Btn-Cancel", "Btn-Confirm"] },
+      { "id": "9:334", "name": "UploadModal", "type": "Component-Shared", "x": 540, "y": 11000, "width": 560, "height": 440, "structure": ["Title", "Drop Zone", "File Rows", "Cancel/Upload"] },
+      { "id": "9:349", "name": "ContentPicker", "type": "Component-Shared", "x": 1200, "y": 11000, "width": 640, "height": 480, "structure": ["Title", "Search", "Checkbox List"] },
+      { "id": "9:364", "name": "MediaSelector", "type": "Component-Shared", "x": 1940, "y": 11000, "width": 720, "height": 560, "structure": ["Title", "Search", "Media Grid", "Select/Cancel"] },
+      { "id": "10:134", "name": "Publish-Confirm", "type": "L2-Modal", "parent": "2:14", "x": 1540, "y": 7738, "structure": ["Backdrop", "Modal(560px): Change list(3)/Warning", "Cancel/Publish"] },
+      { "id": "10:230", "name": "History-Rollback", "type": "L2-Modal", "parent": "2:17", "x": 3080, "y": 10738, "structure": ["Backdrop", "Modal(560px): Rollback list(3)/Warning", "Cancel/Confirm Rollback"] },
+      { "id": "10:624", "name": "Course-Delete", "type": "L2-Modal", "parent": "2:4", "x": 0, "y": 12700, "structure": ["Backdrop", "Modal(440px): Delete confirm", "Cancel/Delete"] },
+      { "id": "10:751", "name": "Course-Copy", "type": "L2-Modal", "parent": "2:4", "x": 1540, "y": 13700, "structure": ["Backdrop", "Modal(440px): Copy confirm + title input", "Cancel/Copy"] },
+      { "id": "10:959", "name": "QA-Delete", "type": "L2-Modal", "parent": "2:5", "x": 3080, "y": 12000, "structure": ["Backdrop", "Modal(440px): Delete confirm", "Cancel/Delete"] },
+      { "id": "10:1073", "name": "QA-Copy", "type": "L2-Modal", "parent": "2:5", "x": 3080, "y": 12700, "structure": ["Backdrop", "Modal(440px): Copy confirm + title input", "Cancel/Copy"] },
+      { "id": "10:1187", "name": "Knowledge-Delete", "type": "L2-Modal", "parent": "2:6", "x": 4620, "y": 12000, "structure": ["Backdrop", "Modal(440px): Delete confirm", "Cancel/Delete"] },
+      { "id": "10:1339", "name": "Knowledge-Copy", "type": "L2-Modal", "parent": "2:6", "x": 4620, "y": 12700, "structure": ["Backdrop", "Modal(440px): Copy confirm + title input", "Cancel/Copy"] },
+      { "id": "10:1491", "name": "Dashboard-Preview-Build", "type": "L2-Modal", "parent": "2:3", "x": 1540, "y": 11660, "structure": ["Dashboard layout + Modal: build preview confirm"] },
+      { "id": "10:1644", "name": "Dashboard-Publish-Confirm", "type": "L2-Modal", "parent": "2:3", "x": 3080, "y": 11660, "structure": ["Backdrop", "Modal(560px): Change list/Warning", "Cancel/Publish"] },
+      { "id": "10:2627", "name": "Instructors-Delete", "type": "L2-Modal", "parent": "2:7", "x": 1540, "y": 15500, "structure": ["Backdrop", "Modal(440px): Delete confirm", "Cancel/Delete"] },
+      { "id": "10:2705", "name": "Testimonials-Delete", "type": "L2-Modal", "parent": "2:8", "x": 1540, "y": 14600, "structure": ["Backdrop", "Modal(440px): Delete confirm", "Cancel/Delete"] },
+      { "id": "10:2783", "name": "Media-Delete", "type": "L2-Modal", "parent": "2:11", "x": 3080, "y": 12560, "structure": ["Backdrop", "Modal(440px): Delete confirm", "Cancel/Delete"] },
+      { "id": "10:2861", "name": "Media-Upload", "type": "L2-Modal", "parent": "2:11", "x": 4620, "y": 13600, "width": 560, "height": 440, "structure": ["Title", "Drop Zone", "File Rows", "Cancel/Upload"] },
+      { "id": "10:3068", "name": "Media-Replace", "type": "L2-Modal", "parent": "2:11", "x": 3080, "y": 13460, "structure": ["Backdrop", "Modal(440px): Replace confirm", "Cancel/Replace"] },
+      { "id": "10:3146", "name": "Review-Reject-Modal", "type": "L2-Modal", "parent": "2:12", "x": 3080, "y": 14360, "structure": ["Backdrop", "Modal(440px): Reject confirm + reason(optional)", "Cancel/Reject"] },
+      { "id": "10:3224", "name": "Review-Merge-Modal", "type": "L2-Modal", "parent": "2:12", "x": 3080, "y": 15260, "structure": ["Backdrop", "Modal(440px): Merge target selector", "Cancel/Merge"] },
+      { "id": "10:3302", "name": "Publish-Preview", "type": "L2-Modal", "parent": "2:14", "x": 4620, "y": 14500, "structure": ["Dashboard layout + Modal: generate preview"] },
+      { "id": "10:3954", "name": "Review-Batch-Translate", "type": "L2-Modal", "parent": "2:13", "x": 3080, "y": 16160, "structure": ["Backdrop", "Modal(440px): Language pair selector", "Cancel/Translate"] },
+      { "id": "10:4032", "name": "Course-Batch", "type": "L2-Modal", "parent": "2:4", "x": 3080, "y": 17060, "structure": ["Backdrop", "Modal(440px): Batch operation selector", "Cancel/Execute"] },
+      { "id": "10:4110", "name": "QA-Batch", "type": "L2-Modal", "parent": "2:5", "x": 3080, "y": 17960, "structure": ["Backdrop", "Modal(440px): Batch operation selector", "Cancel/Execute"] },
+      { "id": "10:4455", "name": "Section-Toggle-Confirm", "type": "L2-Modal", "parent": "2:9", "x": 4620, "y": 18100, "structure": ["Backdrop", "Modal(440px): Toggle off confirm", "Cancel/Confirm"] }
+    ],
+    "L3_Selectors": [
+      { "id": "10:4638", "name": "Course-Selector", "type": "L3-Selector", "parent": "10:1955", "x": 4620, "y": 19000, "width": 640, "height": 480, "structure": ["Title('选择课程')", "Search", "Checkbox List", "Cancel/Confirm"] },
+      { "id": "10:4653", "name": "QA-Selector", "type": "L3-Selector", "parent": "10:2243", "x": 4620, "y": 20000, "width": 640, "height": 480, "structure": ["Title('选择问答')", "Search", "Checkbox List"] },
+      { "id": "10:4668", "name": "Article-Selector", "type": "L3-Selector", "parent": "10:2339", "x": 4620, "y": 21000, "width": 640, "height": 480, "structure": ["Title('选择文章')", "Search", "Checkbox List"] }
+    ]
+  },
+  "layoutRules": {
+    "columns": {
+      "x_left_0": "Independent L1 pages (no sub-navigation): Dashboard, Media, Publish, History",
+      "x_right_1540": "Grouped L1 pages (with sub-navigation): Content/Pages/Settings groups + sub-pages",
+      "x_editor_3080": "Full-page editor sub-pages: Course/QA/Knowledge Editors, Schema drawers",
+      "x_modal_4620": "Modal-type sub-pages: Delete/Copy confirmations, Content selectors"
+    },
+    "componentArea": {
+      "y_11000": "4 shared modal components: ConfirmModal(440x200), UploadModal(560x440), ContentPicker(640x480), MediaSelector(720x560)"
+    },
+    "subPageArea": {
+      "y_11660": "Dashboard sub-pages row",
+      "y_12000_13800": "Delete/Copy modals grid (4 columns)",
+      "y_13900_21000": "Homepage config drawers + New drawers + Detail viewers + Dashboard drawers",
+      "y_21100_24700": "Media detail/viewer",
+      "y_gap": 900
+    },
+    "overlapPrevention": [
+      "ALWAYS check target area via batch_read before placing new pages",
+      "Use explicit x, y in C() calls with positionPadding",
+      "Page height is standardized at 900px",
+      "Column spacing follows nav hierarchy order"
+    ]
+  },
+  "interactionPatterns": {
+    "drawer": {
+      "template": "Instructors-Drawer(9:195)",
+      "steps": ["Copy template to new position", "Update breadcrumb + drawer title", "Customize fields(D/U)", "Delete unused fields"],
+      "keyIds": ["Sidebar", "Main>Top Bar", "Main>Breadcrumb", "Main>Content: NONE layout", "Main>Content>Backdrop(rgba 0,0,0,0.4)", "Main>Content>Drawer Panel(720px, x=480)", "Drawer Panel>Header(Title + Close)", "Drawer Panel>Fields(Label + Input, gap 6, inputHeight 36)", "Drawer Panel>Spacer(layoutGrow:1)", "Drawer Panel>Button Row(Cancel + Save)"]
+    },
+    "modal": {
+      "template": "Course-Delete(10:624)",
+      "steps": ["Copy template", "Update breadcrumb + modal title + description", "Delete Add Button from Top Bar"],
+      "keyIds": ["Sidebar", "Main>Top Bar>Breadcrumb", "Main>Content: NONE layout", "Main>Content>Backdrop", "Main>Content>Confirm Modal(440px)", "Confirm Modal>Title(Bold 18)", "Confirm Modal>Description(Regular 14, color #64748B)", "Confirm Modal>Button Row(Cancel + Action)"]
+    },
+    "editor": {
+      "template": "Course-Editor(7:1)",
+      "steps": ["Copy template", "Update breadcrumb + button labels"],
+      "keyIds": ["Sidebar", "Main>Top Bar", "Main>Content>Editor Layout(HORIZONTAL)", "Editor>Form Panel(720px, VERTICAL)", "Editor>Preview Panel(480px, VERTICAL)"]
+    },
+    "copySyntax": "C(\"sourceId\", document, {name: \"NewPage\", x: N, y: N, positionPadding: 900})"
+  }
+}

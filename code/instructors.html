@@ -1,0 +1,1474 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BM Pilates Motion Prototype</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Serif+SC:wght@500;600;700;800&display=swap');
+
+        :root {
+            --bg: #f5f1e8;
+            --bg-deep: #e9e0cf;
+            --ink: #163124;
+            --ink-soft: rgba(22, 49, 36, 0.72);
+            --ink-faint: rgba(22, 49, 36, 0.48);
+            --accent: #9bce76;
+            --accent-deep: #5f8f4f;
+            --accent-warm: #d7c49d;
+            --surface: rgba(255, 255, 255, 0.46);
+            --surface-strong: rgba(255, 255, 255, 0.72);
+            --line: rgba(22, 49, 36, 0.12);
+            --shadow: 0 28px 80px rgba(29, 54, 35, 0.16);
+            --shadow-soft: 0 16px 48px rgba(29, 54, 35, 0.10);
+            --radius-xl: 36px;
+            --radius-lg: 28px;
+            --radius-md: 20px;
+            --easing: cubic-bezier(0.2, 0.8, 0.2, 1);
+            --easing-out: cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', 'Noto Serif SC', sans-serif;
+            color: var(--ink);
+            background:
+                radial-gradient(circle at 20% 12%, rgba(155, 206, 118, 0.15), transparent 28%),
+                radial-gradient(circle at 88% 24%, rgba(215, 196, 157, 0.20), transparent 22%),
+                linear-gradient(180deg, #fbf8f2 0%, var(--bg) 38%, #f0eadf 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            opacity: 0.055;
+            background-image: url('./images/grain.svg');
+            background-size: 320px 320px;
+            mix-blend-mode: multiply;
+            z-index: 1;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            inset: auto -12% 8% auto;
+            width: 36vw;
+            height: 36vw;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(155, 206, 118, 0.18) 0%, rgba(155, 206, 118, 0.08) 35%, transparent 68%);
+            filter: blur(38px);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .page {
+            position: relative;
+            z-index: 2;
+        }
+
+        .site-nav {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            padding: 18px 28px;
+            transition: all 0.45s var(--easing);
+        }
+
+        .site-nav__inner {
+            max-width: 1440px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            padding: 16px 22px;
+            border: 1px solid rgba(22, 49, 36, 0.08);
+            border-radius: 999px;
+            background: rgba(245, 241, 232, 0.42);
+            backdrop-filter: blur(0px);
+            box-shadow: 0 10px 30px rgba(25, 45, 29, 0.04);
+            transition: all 0.45s var(--easing);
+        }
+
+        body.scrolled .site-nav__inner {
+            background: rgba(245, 241, 232, 0.74);
+            backdrop-filter: blur(18px);
+            box-shadow: 0 18px 52px rgba(25, 45, 29, 0.10);
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--ink);
+        }
+
+        .brand-mark {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background:
+                radial-gradient(circle at 28% 30%, rgba(255, 255, 255, 0.96), rgba(255, 255, 255, 0) 38%),
+                linear-gradient(135deg, #dceeb8 0%, #9bce76 48%, #5f8f4f 100%);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.45), 0 10px 18px rgba(95, 143, 79, 0.22);
+        }
+
+        .brand-copy strong {
+            display: block;
+            font-family: 'Noto Serif SC', serif;
+            font-size: 16px;
+            line-height: 1.1;
+            letter-spacing: 0.02em;
+        }
+
+        .brand-copy span {
+            display: block;
+            font-size: 11px;
+            letter-spacing: 0.28em;
+            text-transform: uppercase;
+            color: var(--ink-faint);
+            margin-top: 4px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            position: relative;
+            text-decoration: none;
+            color: var(--ink-soft);
+            font-size: 14px;
+            letter-spacing: 0.02em;
+            padding-bottom: 4px;
+            transition: color 0.25s var(--easing);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--ink), transparent);
+            transform: scaleX(0);
+            transform-origin: left center;
+            transition: transform 0.35s var(--easing);
+        }
+
+        .nav-links a:hover {
+            color: var(--ink);
+        }
+
+        .nav-links a:hover::after {
+            transform: scaleX(1);
+        }
+
+        .nav-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            border: 1px solid rgba(22, 49, 36, 0.14);
+            border-radius: 999px;
+            padding: 12px 18px;
+            background: rgba(255, 255, 255, 0.50);
+            color: var(--ink);
+            font-size: 14px;
+            text-decoration: none;
+            box-shadow: 0 12px 28px rgba(29, 54, 35, 0.05);
+            transition: transform 0.35s var(--easing), box-shadow 0.35s var(--easing), background 0.35s var(--easing);
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            background: rgba(255, 255, 255, 0.72);
+            box-shadow: 0 18px 36px rgba(29, 54, 35, 0.10);
+        }
+
+        .section {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 0 28px;
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: minmax(360px, 0.92fr) minmax(460px, 1.08fr);
+            gap: 36px;
+            align-items: stretch;
+            padding-top: 16px;
+            min-height: calc(100vh - 94px);
+        }
+
+        .hero-copy {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 40px 12px 48px 4px;
+            opacity: 0;
+            transform: translateY(26px);
+            transition: opacity 0.8s var(--easing-out), transform 0.8s var(--easing-out);
+            transition-delay: 0.08s;
+        }
+
+        body.loaded .hero-copy {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            width: fit-content;
+            font-size: 12px;
+            letter-spacing: 0.34em;
+            text-transform: uppercase;
+            color: var(--accent-deep);
+            margin-bottom: 24px;
+        }
+
+        .eyebrow::before {
+            content: '';
+            width: 44px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent-deep));
+        }
+
+        .hero h1,
+        .chapter h2 {
+            margin: 0;
+            font-family: 'Noto Serif SC', serif;
+            font-weight: 800;
+            letter-spacing: 0.03em;
+        }
+
+        .hero h1 {
+            font-size: clamp(56px, 7vw, 90px);
+            line-height: 0.98;
+            max-width: 10ch;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 .line {
+            display: block;
+            overflow: hidden;
+        }
+
+        .hero h1 .line span {
+            display: inline-block;
+            transform: translateY(120%);
+            transition: transform 0.95s var(--easing-out);
+            transition-delay: 0.12s;
+        }
+
+        body.loaded .hero h1 .line span {
+            transform: translateY(0);
+        }
+
+        .hero-copy p {
+            margin: 0 0 28px;
+            max-width: 46ch;
+            font-size: clamp(17px, 1.45vw, 20px);
+            line-height: 1.82;
+            color: var(--ink-soft);
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+
+        .button {
+            appearance: none;
+            border: 0;
+            text-decoration: none;
+            cursor: pointer;
+            border-radius: 999px;
+            padding: 16px 24px;
+            font-weight: 600;
+            font-size: 15px;
+            transition: transform 0.35s var(--easing), box-shadow 0.35s var(--easing), background 0.35s var(--easing), color 0.35s var(--easing);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .button--primary {
+            color: #f7f4ed;
+            background: linear-gradient(135deg, var(--ink) 0%, #234631 100%);
+            box-shadow: 0 18px 36px rgba(22, 49, 36, 0.20);
+        }
+
+        .button--secondary {
+            color: var(--ink);
+            background: rgba(255, 255, 255, 0.60);
+            border: 1px solid rgba(22, 49, 36, 0.12);
+            box-shadow: 0 16px 32px rgba(29, 54, 35, 0.05);
+        }
+
+        .button:hover {
+            transform: translateY(-2px);
+        }
+
+        .hero-proof {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-top: 8px;
+            color: var(--ink-faint);
+            font-size: 14px;
+        }
+
+        .proof-stack {
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .proof-avatar {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            margin-left: -8px;
+            border: 2px solid rgba(245, 241, 232, 0.90);
+            background-size: cover;
+            background-position: center;
+            box-shadow: 0 10px 22px rgba(22, 49, 36, 0.12);
+        }
+
+        .proof-avatar:first-child {
+            margin-left: 0;
+        }
+
+        .hero-stage {
+            position: relative;
+            isolation: isolate;
+            min-height: 780px;
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            background: linear-gradient(180deg, rgba(213, 230, 193, 0.94) 0%, rgba(232, 223, 204, 0.66) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.40);
+            transform-style: preserve-3d;
+        }
+
+        .hero-stage::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            background:
+                radial-gradient(circle at 15% 18%, rgba(255, 255, 255, 0.58), transparent 22%),
+                radial-gradient(circle at 72% 24%, rgba(155, 206, 118, 0.16), transparent 30%),
+                linear-gradient(120deg, rgba(18, 34, 24, 0.30) 0%, rgba(18, 34, 24, 0.04) 42%, rgba(18, 34, 24, 0.18) 100%);
+            mix-blend-mode: multiply;
+            pointer-events: none;
+        }
+
+        .hero-stage::after {
+            content: '';
+            position: absolute;
+            inset: auto -20% -18% auto;
+            width: 58%;
+            height: 58%;
+            background: radial-gradient(circle, rgba(155, 206, 118, 0.46) 0%, rgba(155, 206, 118, 0.10) 36%, transparent 72%);
+            filter: blur(40px);
+            pointer-events: none;
+            z-index: 1;
+            transform: translate3d(calc(var(--hero-mouse-x, 0) * 0.04px), calc(var(--hero-mouse-y, 0) * 0.04px), 0);
+        }
+
+        .hero-image {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transform: scale(1.08);
+            transition: transform 1.8s var(--easing-out);
+            will-change: transform;
+        }
+
+        body.loaded .hero-image {
+            transform: scale(1.01);
+        }
+
+        .hero-portrait-mask {
+            position: absolute;
+            inset: auto 0 0 auto;
+            width: 64%;
+            height: 100%;
+            background:
+                linear-gradient(90deg, rgba(18, 34, 24, 0.00) 0%, rgba(18, 34, 24, 0.06) 24%, rgba(18, 34, 24, 0.16) 100%),
+                radial-gradient(circle at 78% 44%, rgba(255,255,255,0.28), transparent 23%);
+            pointer-events: none;
+            z-index: 2;
+            transform: translate3d(calc(var(--hero-mouse-x, 0) * 0.02px), calc(var(--hero-mouse-y, 0) * 0.02px), 0);
+        }
+
+        .hero-orb {
+            position: absolute;
+            width: clamp(200px, 20vw, 360px);
+            height: auto;
+            pointer-events: none;
+            filter: blur(2px);
+            opacity: 0.92;
+            mix-blend-mode: screen;
+            z-index: 3;
+            transform: translate3d(0, 0, 0);
+            transition: transform 0.18s linear;
+        }
+
+        .hero-orb--1 {
+            top: 8%;
+            left: -5%;
+            width: 280px;
+            opacity: 0.96;
+        }
+
+        .hero-orb--2 {
+            top: 30%;
+            right: 2%;
+            width: 240px;
+        }
+
+        .hero-orb--3 {
+            bottom: 8%;
+            left: 18%;
+            width: 220px;
+            opacity: 0.72;
+        }
+
+        .hero-tag {
+            position: absolute;
+            z-index: 4;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 18px;
+            border-radius: 999px;
+            color: var(--ink);
+            background: rgba(255, 255, 255, 0.38);
+            border: 1px solid rgba(255, 255, 255, 0.42);
+            box-shadow: 0 12px 32px rgba(29, 54, 35, 0.11);
+            backdrop-filter: blur(12px);
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            transition: transform 0.45s var(--easing), opacity 0.45s var(--easing);
+            transform: translate3d(0, 0, 0);
+        }
+
+        .hero-tag::before {
+            content: '';
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #fff 0%, var(--accent) 100%);
+            box-shadow: 0 0 0 8px rgba(155, 206, 118, 0.10);
+        }
+
+        .hero-tag--1 { top: 15%; right: 12%; }
+        .hero-tag--2 { top: 36%; left: 6%; }
+        .hero-tag--3 { bottom: 20%; right: 14%; }
+        .hero-tag--4 { bottom: 9%; left: 12%; }
+
+        .chapter {
+            padding: 122px 0 0;
+        }
+
+        .chapter-head {
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        .chapter-kicker {
+            font-size: 12px;
+            letter-spacing: 0.34em;
+            text-transform: uppercase;
+            color: var(--accent-deep);
+            margin-bottom: 16px;
+        }
+
+        .chapter h2 {
+            font-size: clamp(38px, 4.6vw, 62px);
+            line-height: 1.02;
+            margin-bottom: 14px;
+        }
+
+        .chapter p {
+            margin: 0;
+            color: var(--ink-soft);
+            font-size: 17px;
+            line-height: 1.8;
+            max-width: 50ch;
+        }
+
+        .chapter-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 18px;
+            border-radius: 999px;
+            border: 1px solid rgba(22, 49, 36, 0.12);
+            background: rgba(255,255,255,0.58);
+            box-shadow: var(--shadow-soft);
+            color: var(--ink-soft);
+            font-size: 14px;
+            white-space: nowrap;
+        }
+
+        .chapter-badge strong {
+            color: var(--ink);
+            font-size: 18px;
+            font-family: 'Noto Serif SC', serif;
+        }
+
+        .chapter-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+            margin-bottom: 56px;
+        }
+
+        .chapter-card {
+            padding: 22px 22px 20px;
+            border-radius: var(--radius-lg);
+            border: 1px solid rgba(22, 49, 36, 0.08);
+            background: rgba(255, 255, 255, 0.52);
+            box-shadow: var(--shadow-soft);
+            transition: transform 0.35s var(--easing), box-shadow 0.35s var(--easing), background 0.35s var(--easing);
+        }
+
+        .chapter-card:hover {
+            transform: translateY(-4px);
+            background: rgba(255, 255, 255, 0.72);
+            box-shadow: 0 24px 54px rgba(29, 54, 35, 0.10);
+        }
+
+        .chapter-card .num {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 30px;
+            font-weight: 800;
+            color: var(--accent-deep);
+            margin-bottom: 12px;
+        }
+
+        .chapter-card h3 {
+            margin: 0 0 10px;
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--ink);
+        }
+
+        .chapter-card p {
+            margin: 0;
+            font-size: 14px;
+            color: var(--ink-soft);
+            line-height: 1.72;
+        }
+
+        .instructors-wrap {
+            display: grid;
+            grid-template-columns: minmax(300px, 0.78fr) minmax(560px, 1.22fr);
+            gap: 36px;
+            align-items: stretch;
+        }
+
+        .instructors-copy {
+            position: relative;
+            padding: 34px 0 22px;
+        }
+
+        .instructors-copy .signature {
+            margin-top: 32px;
+            display: grid;
+            gap: 12px;
+        }
+
+        .signature-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 16px 18px;
+            border-radius: 18px;
+            background: rgba(255,255,255,0.46);
+            border: 1px solid rgba(22, 49, 36, 0.08);
+            box-shadow: 0 10px 26px rgba(29, 54, 35, 0.04);
+        }
+
+        .signature-item span {
+            color: var(--ink-faint);
+            font-size: 13px;
+        }
+
+        .signature-item strong {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--ink);
+        }
+
+        .editorial {
+            position: relative;
+            min-height: 760px;
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            background:
+                linear-gradient(160deg, rgba(20, 40, 26, 0.92) 0%, rgba(28, 50, 34, 0.82) 35%, rgba(59, 79, 61, 0.76) 100%);
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            isolation: isolate;
+        }
+
+        .editorial::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 14% 18%, rgba(255,255,255,0.18), transparent 18%),
+                radial-gradient(circle at 80% 28%, rgba(155,206,118,0.18), transparent 20%),
+                linear-gradient(115deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.02) 46%, rgba(255,255,255,0.00) 100%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .editorial::after {
+            content: '';
+            position: absolute;
+            inset: auto -10% -10% auto;
+            width: 48%;
+            height: 56%;
+            background: radial-gradient(circle, rgba(155,206,118,0.34) 0%, rgba(155,206,118,0.08) 38%, transparent 70%);
+            filter: blur(46px);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .feature-stage {
+            position: absolute;
+            inset: 0 auto 0 0;
+            width: 60%;
+            z-index: 2;
+            overflow: hidden;
+        }
+
+        .feature-stage img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center center;
+            transition: transform 1s var(--easing-out), filter 1s var(--easing-out);
+            filter: saturate(1.04) contrast(1.02);
+        }
+
+        .feature-stage::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(180deg, rgba(255,255,255,0.00) 28%, rgba(15, 25, 18, 0.10) 100%),
+                linear-gradient(90deg, rgba(15, 25, 18, 0.00) 54%, rgba(15, 25, 18, 0.36) 100%);
+            pointer-events: none;
+        }
+
+        .feature-copy {
+            position: absolute;
+            left: 38px;
+            right: 24px;
+            bottom: 34px;
+            z-index: 3;
+            color: #f9f4ea;
+            text-shadow: 0 8px 24px rgba(0,0,0,0.24);
+        }
+
+        .feature-copy .eyebrow {
+            color: rgba(247, 242, 233, 0.84);
+            margin-bottom: 16px;
+        }
+
+        .feature-copy .eyebrow::before {
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.88));
+        }
+
+        .feature-copy h3 {
+            margin: 0 0 12px;
+            font-family: 'Noto Serif SC', serif;
+            font-size: clamp(36px, 4vw, 56px);
+            line-height: 0.98;
+            font-weight: 800;
+        }
+
+        .feature-copy p {
+            margin: 0;
+            max-width: 26ch;
+            color: rgba(249, 244, 234, 0.84);
+            font-size: 15px;
+            line-height: 1.75;
+        }
+
+        .focus-panel {
+            position: absolute;
+            top: 32px;
+            right: 24px;
+            bottom: 32px;
+            width: 38%;
+            display: grid;
+            grid-template-rows: repeat(3, 1fr);
+            gap: 16px;
+            z-index: 3;
+        }
+
+        .focus-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 24px;
+            cursor: pointer;
+            border: 1px solid rgba(255,255,255,0.08);
+            background: rgba(255,255,255,0.08);
+            transform: translate3d(0,0,0);
+            transition: transform 0.45s var(--easing), box-shadow 0.45s var(--easing), opacity 0.45s var(--easing), filter 0.45s var(--easing);
+            box-shadow: 0 12px 28px rgba(0,0,0,0.10);
+            padding: 0;
+            text-align: left;
+        }
+
+        .focus-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(255,255,255,0.00) 0%, rgba(9, 18, 12, 0.12) 100%);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .focus-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            transition: transform 0.8s var(--easing-out), filter 0.8s var(--easing-out);
+            filter: saturate(0.95) grayscale(0.18);
+        }
+
+        .focus-card .meta {
+            position: absolute;
+            inset: auto 18px 18px 18px;
+            z-index: 2;
+            color: #f7f3ea;
+        }
+
+        .focus-card .meta .name {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 28px;
+            font-weight: 800;
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        .focus-card .meta .role {
+            font-size: 13px;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: rgba(247, 243, 234, 0.78);
+            margin-bottom: 6px;
+        }
+
+        .focus-card .meta .exp {
+            font-size: 14px;
+            color: rgba(247, 243, 234, 0.74);
+        }
+
+        .focus-card .underline {
+            width: 0;
+            height: 1px;
+            margin-top: 10px;
+            background: linear-gradient(90deg, rgba(255,255,255,0.0), rgba(255,255,255,0.88), rgba(255,255,255,0.0));
+            transition: width 0.45s var(--easing);
+        }
+
+        .focus-card.active {
+            filter: grayscale(0) brightness(1);
+            box-shadow: 0 24px 50px rgba(0,0,0,0.18);
+            transform: translateX(-8px) translateY(-4px);
+        }
+
+        .focus-card.active img,
+        .focus-card:hover img {
+            transform: scale(1.04);
+            filter: grayscale(0) saturate(1.03) contrast(1.03);
+        }
+
+        .focus-card.active .underline,
+        .focus-card:hover .underline {
+            width: 100%;
+        }
+
+        .focus-card:not(.active) {
+            opacity: 0.82;
+        }
+
+        .micro-row {
+            padding: 34px 0 48px;
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .micro-pill {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 18px 20px;
+            border-radius: 22px;
+            background: rgba(255,255,255,0.50);
+            border: 1px solid rgba(22,49,36,0.08);
+            box-shadow: 0 12px 28px rgba(29,54,35,0.05);
+            transition: transform 0.35s var(--easing), box-shadow 0.35s var(--easing);
+        }
+
+        .micro-pill:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 24px 44px rgba(29,54,35,0.10);
+        }
+
+        .micro-pill .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-deep) 100%);
+            box-shadow: 0 0 0 8px rgba(155, 206, 118, 0.12);
+            flex: 0 0 auto;
+        }
+
+        .micro-pill strong {
+            display: block;
+            font-size: 15px;
+            color: var(--ink);
+            margin-bottom: 4px;
+        }
+
+        .micro-pill span {
+            display: block;
+            font-size: 13px;
+            color: var(--ink-faint);
+            line-height: 1.6;
+        }
+
+        .cta-band {
+            padding: 58px 0 86px;
+        }
+
+        .cta-shell {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 18px;
+            align-items: center;
+            border-radius: 32px;
+            padding: 34px 36px;
+            color: #f7f3ea;
+            background:
+                linear-gradient(115deg, rgba(18, 34, 24, 0.92) 0%, rgba(36, 59, 41, 0.86) 42%, rgba(78, 103, 57, 0.80) 100%);
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(255,255,255,0.08);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .cta-shell::before {
+            content: '';
+            position: absolute;
+            inset: auto -14% -18% auto;
+            width: 44%;
+            height: 160%;
+            background: radial-gradient(circle, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.04) 30%, transparent 68%);
+            filter: blur(20px);
+            pointer-events: none;
+        }
+
+        .cta-shell h3 {
+            margin: 0 0 10px;
+            font-family: 'Noto Serif SC', serif;
+            font-size: clamp(30px, 4vw, 56px);
+            line-height: 0.98;
+        }
+
+        .cta-shell p {
+            margin: 0;
+            max-width: 50ch;
+            color: rgba(247, 243, 234, 0.78);
+            font-size: 15px;
+            line-height: 1.75;
+        }
+
+        .cta-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: flex-end;
+        }
+
+        .button--light {
+            background: rgba(255,255,255,0.92);
+            color: var(--ink);
+        }
+
+        .button--ghost {
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.14);
+            color: #f7f3ea;
+        }
+
+        .footer {
+            padding: 0 0 36px;
+            color: var(--ink-faint);
+            font-size: 12px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .fade-up {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.85s var(--easing-out), transform 0.85s var(--easing-out);
+        }
+
+        .fade-up.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 1180px) {
+            .hero,
+            .instructors-wrap {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-stage {
+                min-height: 640px;
+            }
+
+            .feature-stage {
+                width: 62%;
+            }
+
+            .focus-panel {
+                width: 36%;
+            }
+
+            .chapter-grid,
+            .micro-row {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 760px) {
+            .site-nav {
+                padding: 12px 12px 0;
+            }
+
+            .site-nav__inner {
+                border-radius: 28px;
+                padding: 14px 16px;
+                flex-wrap: wrap;
+            }
+
+            .nav-links {
+                gap: 14px;
+            }
+
+            .section {
+                padding: 0 16px;
+            }
+
+            .hero {
+                gap: 20px;
+                min-height: auto;
+                padding-top: 8px;
+            }
+
+            .hero h1 {
+                font-size: clamp(42px, 15vw, 64px);
+            }
+
+            .hero-stage {
+                min-height: 520px;
+                border-radius: 28px;
+            }
+
+            .hero-orb--1,
+            .hero-orb--2,
+            .hero-orb--3 {
+                width: 180px;
+            }
+
+            .chapter-grid,
+            .micro-row {
+                grid-template-columns: 1fr;
+            }
+
+            .instructors-wrap {
+                gap: 20px;
+            }
+
+            .editorial {
+                min-height: 860px;
+            }
+
+            .feature-stage {
+                position: absolute;
+                width: 100%;
+                height: 56%;
+            }
+
+            .focus-panel {
+                top: auto;
+                left: 18px;
+                right: 18px;
+                bottom: 18px;
+                width: auto;
+                height: 42%;
+                grid-template-rows: repeat(3, 1fr);
+            }
+
+            .feature-copy {
+                left: 20px;
+                right: 20px;
+                bottom: auto;
+                top: 18px;
+            }
+
+            .cta-shell {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-actions {
+                justify-content: flex-start;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+
+            .hero-image,
+            .hero-stage::after,
+            .hero-orb,
+            .hero-tag,
+            .feature-stage img {
+                transform: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <nav class="site-nav">
+            <div class="site-nav__inner">
+                <a class="brand" href="#top">
+                    <div class="brand-mark" aria-hidden="true"></div>
+                    <div class="brand-copy">
+                        <strong>BM Pilates</strong>
+                        <span>Motion Study</span>
+                    </div>
+                </a>
+                <div class="nav-links" aria-label="页内导航">
+                    <a href="#hero">Hero</a>
+                    <a href="#chapters">章节</a>
+                    <a href="#instructors">导师</a>
+                    <a href="#cta">CTA</a>
+                </div>
+                <a class="nav-cta" href="#cta">查看动效方案 <span aria-hidden="true">↗</span></a>
+            </div>
+        </nav>
+
+        <main id="top">
+            <section id="hero" class="section hero">
+                <div class="hero-copy fade-up">
+                    <div class="eyebrow">Luxury wellness brand</div>
+                    <h1>
+                        <span class="line"><span>Move with</span></span>
+                        <span class="line"><span>purpose.</span></span>
+                    </h1>
+                    <p>
+                        这版原型把首页从“静态展示”推进到“可感知的镜头叙事”：Hero 通过光层、留白与视差建立第一高潮，导师区用 editorial / magazine 的方式形成第二高潮。
+                    </p>
+                    <div class="hero-actions">
+                        <a class="button button--primary" href="#instructors">看导师区动效</a>
+                        <a class="button button--secondary" href="#chapters">看章节节奏</a>
+                    </div>
+                    <div class="hero-proof">
+                        <div class="proof-stack" aria-hidden="true">
+                            <span class="proof-avatar" style="background-image:url('../design/图片素材/教练1.jpeg')"></span>
+                            <span class="proof-avatar" style="background-image:url('../design/图片素材/教练2.jpeg')"></span>
+                            <span class="proof-avatar" style="background-image:url('../design/图片素材/教练3.jpeg')"></span>
+                        </div>
+                        <span>2000+ 会员的信赖之选，动效节奏保持克制但有冲击力。</span>
+                    </div>
+                </div>
+
+                <div class="hero-stage fade-up" data-stage="hero">
+                    <img class="hero-image" src="../design/图片素材/Hero区背景图.png" alt="BM Pilates Hero background">
+                    <div class="hero-portrait-mask"></div>
+                    <img class="hero-orb hero-orb--1" src="./images/orb-cream.svg" alt="" aria-hidden="true">
+                    <img class="hero-orb hero-orb--2" src="./images/orb-green.svg" alt="" aria-hidden="true">
+                    <img class="hero-orb hero-orb--3" src="./images/orb-rose.svg" alt="" aria-hidden="true">
+                    <div class="hero-tag hero-tag--1">柔光追随</div>
+                    <div class="hero-tag hero-tag--2">镜头推进</div>
+                    <div class="hero-tag hero-tag--3">光影分层</div>
+                    <div class="hero-tag hero-tag--4">呼吸感视差</div>
+                </div>
+            </section>
+
+            <section id="chapters" class="section chapter">
+                <div class="chapter-head fade-up">
+                    <div>
+                        <div class="chapter-kicker">Motion language</div>
+                        <h2>首页不是堆信息，而是分章节讲故事。</h2>
+                        <p>这个示例页保留了 Hero 和导师团队两大重点，同时加入微动效系统卡片，方便你在 Canvas 或浏览器里直接检查节奏。</p>
+                    </div>
+                    <div class="chapter-badge"><strong>4</strong> 层空间结构 · <span>Foreground / Midground / Background / Light</span></div>
+                </div>
+
+                <div class="chapter-grid">
+                    <article class="chapter-card fade-up">
+                        <div class="num">01</div>
+                        <h3>Hero 镜头推进</h3>
+                        <p>背景先轻微放大，再进入稳定状态；标题分行 reveal，CTA 最后出现，避免首屏信息打架。</p>
+                    </article>
+                    <article class="chapter-card fade-up">
+                        <div class="num">02</div>
+                        <h3>导师空间叙事</h3>
+                        <p>右侧主图做 spotlight，侧边导师卡按层级进入，hover 时灰度退去、下划线拉开。</p>
+                    </article>
+                    <article class="chapter-card fade-up">
+                        <div class="num">03</div>
+                        <h3>全站微动效</h3>
+                        <p>导航 blur、按钮上浮、卡片抬升、图片轻放大、链接下划线生长，统一在同一套节奏里。</p>
+                    </article>
+                </div>
+            </section>
+
+            <section id="instructors" class="section chapter">
+                <div class="chapter-head fade-up">
+                    <div>
+                        <div class="chapter-kicker">Instructor chapter</div>
+                        <h2>导师团队区要像杂志封面，不像普通卡片列表。</h2>
+                        <p>这里保留“主导师大图 + 侧边从属卡”的 editorial 组织方式，并通过 hover / click / 自动轮播模拟灯光追随与视差聚焦。</p>
+                    </div>
+                    <a class="nav-cta" href="#cta">继续看收束区 <span aria-hidden="true">→</span></a>
+                </div>
+
+                <div class="instructors-wrap">
+                    <aside class="instructors-copy fade-up">
+                        <div class="eyebrow">Professional guidance</div>
+                        <h2 style="font-size: clamp(40px, 5vw, 68px); line-height: 1.02; max-width: 8ch; margin-bottom: 18px;">专业导师团队</h2>
+                        <p>
+                            动效重点不在“炫”，而在“灯光有追随感、层级有呼吸感、照片有编辑感”。
+                            当前素材已经足够支持第一版落地，最需要补的是统一光感与裁切比例。
+                        </p>
+                        <div class="signature">
+                            <div class="signature-item">
+                                <span>主导师</span>
+                                <strong>Penny</strong>
+                            </div>
+                            <div class="signature-item">
+                                <span>专项</span>
+                                <strong>康复 / 体态 / 孕产</strong>
+                            </div>
+                            <div class="signature-item">
+                                <span>节奏</span>
+                                <strong>stagger + spotlight</strong>
+                            </div>
+                        </div>
+                    </aside>
+
+                    <div class="editorial fade-up" data-stage="instructors">
+                        <div class="feature-stage">
+                            <img id="featureImage" src="../design/图片素材/教练1.jpeg" alt="导师主视觉">
+                            <div class="feature-copy">
+                                <div class="eyebrow">Editorial portrait</div>
+                                <h3 id="featureName">Penny</h3>
+                                <p id="featureRole">创始人 & 首席导师 · 12年普拉提教学经验</p>
+                            </div>
+                        </div>
+
+                        <div class="focus-panel" id="focusPanel"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="micro-row">
+                    <div class="micro-pill fade-up">
+                        <span class="dot"></span>
+                        <div>
+                            <strong>导航栏滚动后 blur</strong>
+                            <span>透明态 → 玻璃态，维持轻盈但不丢层次。</span>
+                        </div>
+                    </div>
+                    <div class="micro-pill fade-up">
+                        <span class="dot"></span>
+                        <div>
+                            <strong>按钮 hover 上浮</strong>
+                            <span>仅 2px 提升，避免浮夸，保留高级感。</span>
+                        </div>
+                    </div>
+                    <div class="micro-pill fade-up">
+                        <span class="dot"></span>
+                        <div>
+                            <strong>图片轻微放大</strong>
+                            <span>卡片 hover 统一使用 1.03~1.05 的 scale。</span>
+                        </div>
+                    </div>
+                    <div class="micro-pill fade-up">
+                        <span class="dot"></span>
+                        <div>
+                            <strong>链接下划线生长</strong>
+                            <span>从左向右展开，作为精细但统一的反馈。</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="cta" class="section cta-band">
+                <div class="cta-shell fade-up">
+                    <div>
+                        <div class="chapter-kicker" style="color: rgba(247,243,234,0.70);">Closing frame</div>
+                        <h3>BEGIN YOUR MOVEMENT</h3>
+                        <p>最终收束区用更强的对比与留白，把页面从信息传递变成情绪收尾，让用户明确进入“预约 / 了解课程”的下一步。</p>
+                    </div>
+                    <div class="cta-actions">
+                        <a class="button button--light" href="#hero">回到首屏</a>
+                        <a class="button button--ghost" href="#instructors">回看导师</a>
+                    </div>
+                </div>
+            </section>
+
+            <div class="section footer">
+                BM Pilates motion prototype · local assets + layered motion · 2026
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const body = document.body;
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const heroStage = document.querySelector('[data-stage="hero"]');
+        const instructorStage = document.querySelector('[data-stage="instructors"]');
+        const featureImage = document.getElementById('featureImage');
+        const featureName = document.getElementById('featureName');
+        const featureRole = document.getElementById('featureRole');
+        const focusPanel = document.getElementById('focusPanel');
+        const fadeEls = Array.from(document.querySelectorAll('.fade-up'));
+
+        const instructors = [
+            {
+                name: 'Penny',
+                role: '创始人 & 首席导师 · 12年普拉提教学经验',
+                image: '../design/图片素材/教练1.jpeg',
+                thumb: '../design/图片素材/教练1-1.jpeg',
+                accent: '#c9a55d'
+            },
+            {
+                name: 'Kaylee',
+                role: '运动康复专家 · 8年普拉提教学经验',
+                image: '../design/图片素材/教练2.jpeg',
+                thumb: '../design/图片素材/教练2-1.jpg',
+                accent: '#8bb6a1'
+            },
+            {
+                name: 'Cherie',
+                role: '体态调整专家 · 6年普拉提教学经验',
+                image: '../design/图片素材/教练3.jpeg',
+                thumb: '../design/图片素材/教练3-1.jpeg',
+                accent: '#bc9770'
+            }
+        ];
+
+        let currentInstructor = 0;
+        let autoTimer = null;
+
+        function buildFocusCards() {
+            focusPanel.innerHTML = '';
+
+            instructors.forEach((inst, index) => {
+                const card = document.createElement('button');
+                card.type = 'button';
+                card.className = `focus-card${index === currentInstructor ? ' active' : ''}`;
+                card.setAttribute('aria-label', `切换到 ${inst.name}`);
+                card.innerHTML = `
+                    <img src="${inst.thumb}" alt="${inst.name}">
+                    <div class="meta">
+                        <div class="role">Instructor ${String(index + 1).padStart(2, '0')}</div>
+                        <div class="name">${inst.name}</div>
+                        <div class="exp">${inst.role}</div>
+                        <div class="underline"></div>
+                    </div>
+                `;
+                card.addEventListener('click', () => setInstructor(index, true));
+                card.addEventListener('mouseenter', () => setInstructor(index, false));
+                focusPanel.appendChild(card);
+            });
+        }
+
+        function setInstructor(index, restartTimer) {
+            if (index === currentInstructor) return;
+            currentInstructor = index;
+            const inst = instructors[index];
+            featureImage.src = inst.image;
+            featureName.textContent = inst.name;
+            featureRole.textContent = inst.role;
+
+            [...focusPanel.children].forEach((node, i) => {
+                node.classList.toggle('active', i === index);
+            });
+
+            if (restartTimer) {
+                restartAutoRotate();
+            }
+        }
+
+        function rotateInstructor() {
+            const next = (currentInstructor + 1) % instructors.length;
+            setInstructor(next, false);
+        }
+
+        function startAutoRotate() {
+            if (reduceMotion) return;
+            stopAutoRotate();
+            autoTimer = window.setInterval(rotateInstructor, 4800);
+        }
+
+        function stopAutoRotate() {
+            if (autoTimer) {
+                clearInterval(autoTimer);
+                autoTimer = null;
+            }
+        }
+
+        function restartAutoRotate() {
+            stopAutoRotate();
+            startAutoRotate();
+        }
+
+        function applyMouseMotion(target, e, amp = 1) {
+            const rect = target.getBoundingClientRect();
+            const x = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+            const y = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+            target.style.setProperty('--hero-mouse-x', (x * 100 * amp).toFixed(2));
+            target.style.setProperty('--hero-mouse-y', (y * 100 * amp).toFixed(2));
+        }
+
+        function setStageTilt(target, e, intensity = 8) {
+            const rect = target.getBoundingClientRect();
+            const dx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+            const dy = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+            const tx = (-dy * intensity).toFixed(2);
+            const ty = (dx * intensity).toFixed(2);
+            target.style.transform = `perspective(1800px) rotateX(${tx}deg) rotateY(${ty}deg) translateY(-1px)`;
+        }
+
+        function resetStageTilt(target) {
+            target.style.transform = 'perspective(1800px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+        }
+
+        if (!reduceMotion) {
+            heroStage.addEventListener('mousemove', (e) => {
+                applyMouseMotion(heroStage, e, 0.85);
+                setStageTilt(heroStage, e, 5);
+            });
+
+            heroStage.addEventListener('mouseleave', () => {
+                heroStage.style.setProperty('--hero-mouse-x', '0');
+                heroStage.style.setProperty('--hero-mouse-y', '0');
+                resetStageTilt(heroStage);
+            });
+
+            instructorStage.addEventListener('mousemove', (e) => {
+                applyMouseMotion(instructorStage, e, 0.65);
+                setStageTilt(instructorStage, e, 7);
+            });
+
+            instructorStage.addEventListener('mouseleave', () => {
+                instructorStage.style.setProperty('--hero-mouse-x', '0');
+                instructorStage.style.setProperty('--hero-mouse-y', '0');
+                resetStageTilt(instructorStage);
+            });
+        }
+
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    io.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.18 });
+
+        fadeEls.forEach((node) => io.observe(node));
+
+        window.addEventListener('scroll', () => {
+            body.classList.toggle('scrolled', window.scrollY > 16);
+        }, { passive: true });
+
+        buildFocusCards();
+        featureImage.src = instructors[0].image;
+        featureName.textContent = instructors[0].name;
+        featureRole.textContent = instructors[0].role;
+
+        window.addEventListener('load', () => {
+            body.classList.add('loaded');
+            body.classList.toggle('scrolled', window.scrollY > 16);
+            startAutoRotate();
+        });
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                stopAutoRotate();
+            } else {
+                startAutoRotate();
+            }
+        });
+
+        instructors.forEach((inst) => {
+            const img = new Image();
+            img.src = inst.image;
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,289 @@
+---
+/**
+ * knowledge/index.astro — 知识库列表页
+ * Hero + 标签筛选(单选) + 3×3 BlogCard 网格 + 分页 + CTA
+ * BreadcrumbList Schema 注入
+ */
+
+import PageLayout from '../../layouts/PageLayout.astro';
+import TagChip from '../../components/TagChip.astro';
+import SectionLabel from '../../components/SectionLabel.astro';
+import CTA from '../../components/CTA.astro';
+import BlogCard from '../../components/BlogCard.astro';
+import { articles } from '../../data/articles';
+import { knowledgeCategories } from '../../data/knowledge-categories';
+
+// BreadcrumbList Schema
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: '首页',
+      item: 'https://bm-pilates.com',
+    },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: '知识库',
+      item: 'https://bm-pilates.com/knowledge',
+    },
+  ],
+};
+
+const pageTitle = '知识库 | BM身心普拉提';
+const pageDescription =
+  'BM普拉提知识库，由北极星认证教练团队撰写的普拉提深度文章。覆盖入门指南、产后修复、脊柱侧弯矫正、教练选择、核心床入门等主题。';
+const canonical = 'https://bm-pilates.com/knowledge';
+---
+
+<PageLayout
+  title={pageTitle}
+  description={pageDescription}
+  canonical={canonical}
+  schema={[breadcrumbSchema]}
+>
+  <!-- KB Hero -->
+  <section class="bg-[var(--background)] pt-[80px] pb-[48px]">
+    <div class="mx-auto max-w-[1120px] px-[80px]">
+      <SectionLabel text="KNOWLEDGE BASE" />
+      <h1 class="mt-[16px] font-[var(--font-primary)] text-[48px] font-bold leading-tight text-[var(--foreground)]">
+        知识库
+      </h1>
+      <p class="mt-[12px] max-w-[680px] font-[var(--font-secondary)] text-[18px] leading-[1.8] text-[var(--muted-foreground)]">
+        由北极星认证教练团队撰写的普拉提深度文章，覆盖入门指南、产后修复、脊柱侧弯矫正、教练选择等主题。
+      </p>
+    </div>
+  </section>
+
+  <!-- 标签筛选 + 结果统计 -->
+  <section class="bg-[var(--background)] py-[24px]">
+    <div class="mx-auto max-w-[1120px] px-[80px]">
+      <!-- Tag 筛选区（单选） -->
+      <div class="flex flex-wrap items-center gap-[12px]" id="kb-tags">
+        {knowledgeCategories.map((cat) => (
+          <span
+            class="kb-tag-chip"
+            data-tag-slug={cat.slug}
+            data-tag-label={cat.label}
+          >
+            <TagChip text={cat.label} active={cat.slug === 'all'} />
+          </span>
+        ))}
+      </div>
+
+      <!-- 结果统计 -->
+      <div class="mt-[20px] flex items-center justify-between border-b border-[var(--border)] pb-[16px]">
+        <span id="kb-current-category" class="font-[var(--font-secondary)] text-[16px] font-medium text-[var(--foreground)]">
+          全部文章
+        </span>
+        <span id="kb-result-count" class="font-[var(--font-caption)] text-[14px] text-[var(--muted-foreground)]">
+          显示 1-{articles.length} 共 {articles.length} 篇
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 文章网格 -->
+  <section class="bg-[var(--background)] pb-[48px]">
+    <div class="mx-auto max-w-[1120px] px-[80px]">
+      <!-- 文章列表 -->
+      <div id="kb-list" class="flex flex-wrap justify-center gap-[24px]">
+        {articles.map((article) => (
+          <div
+            class="kb-article-item"
+            data-category={article.category}
+          >
+            <BlogCard article={article} />
+          </div>
+        ))}
+      </div>
+
+      <!-- 空状态 -->
+      <div id="kb-empty-state" class="hidden py-[80px] text-center">
+        <svg
+          class="mx-auto text-[var(--muted-foreground)]"
+          width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+        >
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+          <polyline points="14 2 14 8 20 8" />
+          <line x1="9" y1="13" x2="15" y2="13" />
+          <line x1="9" y1="17" x2="13" y2="17" />
+        </svg>
+        <h3 class="mt-[24px] font-[var(--font-primary)] text-[24px] font-bold text-[var(--foreground)]">
+          暂无文章
+        </h3>
+        <p id="kb-empty-detail" class="mt-[8px] font-[var(--font-secondary)] text-[16px] text-[var(--muted-foreground)]">
+          该分类下暂无文章，请尝试其他分类。
+        </p>
+      </div>
+
+      <!-- 分页 -->
+      <div id="kb-pagination" class="mt-[48px]">
+        <!-- 分页由 JS 动态生成 -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 底部 CTA -->
+  <CTA variant="inline" />
+</PageLayout>
+
+<script>
+  // ===== 知识库列表页客户端交互 =====
+
+  const state = {
+    category: 'all',
+    page: 1,
+  };
+
+  const ITEMS_PER_PAGE = 9;
+
+  const allArticles = Array.from(document.querySelectorAll<HTMLElement>('.kb-article-item'));
+  const tagChips = Array.from(document.querySelectorAll<HTMLElement>('.kb-tag-chip'));
+  const currentCategoryEl = document.getElementById('kb-current-category') as HTMLElement;
+  const resultCountEl = document.getElementById('kb-result-count') as HTMLElement;
+  const emptyState = document.getElementById('kb-empty-state') as HTMLElement;
+  const emptyDetail = document.getElementById('kb-empty-detail') as HTMLElement;
+  const paginationContainer = document.getElementById('kb-pagination') as HTMLElement;
+
+  function getFilteredArticles(): HTMLElement[] {
+    if (state.category === 'all') return allArticles;
+    return allArticles.filter((el) => el.dataset.category === state.category);
+  }
+
+  function generatePages(current: number, total: number): (number | string)[] {
+    if (total <= 7) {
+      return Array.from({ length: total }, (_, i) => i + 1);
+    }
+    const pages: (number | string)[] = [1];
+    if (current > 3) pages.push('...');
+    const start = Math.max(2, current - 1);
+    const end = Math.min(total - 1, current + 1);
+    for (let i = start; i <= end; i++) {
+      pages.push(i);
+    }
+    if (current < total - 2) pages.push('...');
+    pages.push(total);
+    return pages;
+  }
+
+  function renderPagination(totalPages: number): void {
+    if (totalPages <= 1) {
+      paginationContainer.innerHTML = '';
+      return;
+    }
+
+    const pages = generatePages(state.page, totalPages);
+    const hasPrev = state.page > 1;
+    const hasNext = state.page < totalPages;
+
+    let html = '<nav class="flex items-center justify-center gap-[8px]" aria-label="分页导航">';
+
+    html += `<button type="button" class="flex h-[36px] w-[36px] items-center justify-center rounded-[var(--radius-medium)] border border-[var(--border)] transition-colors ${hasPrev ? 'hover:border-[var(--accent)] hover:text-[var(--accent)] cursor-pointer' : 'opacity-40 cursor-not-allowed'}" data-page="${state.page - 1}" ${!hasPrev ? 'disabled' : ''} aria-label="上一页"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6" /></svg></button>`;
+
+    for (const page of pages) {
+      if (typeof page === 'number') {
+        const isActive = page === state.page;
+        html += `<button type="button" class="flex h-[36px] min-w-[36px] items-center justify-center rounded-[var(--radius-medium)] px-[10px] font-[var(--font-secondary)] text-[14px] font-medium transition-colors ${isActive ? 'bg-[var(--accent)] text-[var(--accent-foreground)]' : 'border border-[var(--border)] hover:border-[var(--accent)] hover:text-[var(--accent)] cursor-pointer'}" data-page="${page}" aria-label="第 ${page} 页" ${isActive ? 'aria-current="page"' : ''}>${page}</button>`;
+      } else {
+        html += `<span class="flex h-[36px] w-[36px] items-center justify-center text-[14px] text-[var(--muted-foreground)]">${page}</span>`;
+      }
+    }
+
+    html += `<button type="button" class="flex h-[36px] w-[36px] items-center justify-center rounded-[var(--radius-medium)] border border-[var(--border)] transition-colors ${hasNext ? 'hover:border-[var(--accent)] hover:text-[var(--accent)] cursor-pointer' : 'opacity-40 cursor-not-allowed'}" data-page="${state.page + 1}" ${!hasNext ? 'disabled' : ''} aria-label="下一页"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6" /></svg></button>`;
+
+    html += '</nav>';
+    paginationContainer.innerHTML = html;
+
+    paginationContainer.querySelectorAll<HTMLButtonElement>('button[data-page]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const page = parseInt(btn.dataset.page || '1', 10);
+        if (page < 1 || page > totalPages) return;
+        state.page = page;
+        render();
+        const listContainer = document.getElementById('kb-list');
+        if (listContainer) {
+          listContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  }
+
+  function render(): void {
+    const filtered = getFilteredArticles();
+    const totalPages = Math.ceil(filtered.length / ITEMS_PER_PAGE) || 1;
+
+    if (state.page > totalPages) {
+      state.page = 1;
+    }
+
+    // 隐藏所有
+    allArticles.forEach((el) => {
+      el.style.display = 'none';
+    });
+
+    // 显示当前页
+    const start = (state.page - 1) * ITEMS_PER_PAGE;
+    const end = start + ITEMS_PER_PAGE;
+    const pageItems = filtered.slice(start, end);
+    pageItems.forEach((el) => {
+      el.style.display = '';
+    });
+
+    // 更新结果统计
+    const categoryLabel = state.category === 'all'
+      ? '全部文章'
+      : (document.querySelector(`[data-tag-slug="${state.category}"]`) as HTMLElement)?.dataset.tagLabel || state.category;
+
+    currentCategoryEl.textContent = categoryLabel;
+
+    const rangeStart = filtered.length > 0 ? start + 1 : 0;
+    const rangeEnd = Math.min(end, filtered.length);
+    resultCountEl.textContent = `显示 ${rangeStart}-${rangeEnd} 共 ${filtered.length} 篇`;
+
+    // 空状态
+    if (filtered.length === 0) {
+      emptyState.classList.remove('hidden');
+      emptyDetail.textContent = `"${categoryLabel}"分类下暂无文章，请尝试其他分类。`;
+      paginationContainer.innerHTML = '';
+    } else {
+      emptyState.classList.add('hidden');
+      renderPagination(totalPages);
+    }
+  }
+
+  // Tag 单选切换
+  tagChips.forEach((chipEl) => {
+    const innerBtn = chipEl.querySelector('button');
+    if (!innerBtn) return;
+    innerBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      state.category = chipEl.dataset.tagSlug || 'all';
+      state.page = 1;
+
+      // 更新 TagChip active 状态
+      tagChips.forEach((otherChip) => {
+        const otherBtn = otherChip.querySelector('button');
+        if (!otherBtn) return;
+        const otherSlug = otherChip.dataset.tagSlug || '';
+        const isActive = otherSlug === state.category;
+
+        if (isActive) {
+          otherBtn.classList.add('bg-[var(--primary)]', 'text-[var(--primary-foreground)]', 'border-[var(--primary)]');
+          otherBtn.classList.remove('bg-transparent', 'text-[var(--foreground)]', 'border-[var(--border)]', 'hover:border-[var(--accent)]');
+        } else {
+          otherBtn.classList.remove('bg-[var(--primary)]', 'text-[var(--primary-foreground)]', 'border-[var(--primary)]');
+          otherBtn.classList.add('bg-transparent', 'text-[var(--foreground)]', 'border-[var(--border)]', 'hover:border-[var(--accent)]');
+        }
+      });
+
+      render();
+    });
+  });
+
+  // 初始化
+  render();
+</script>

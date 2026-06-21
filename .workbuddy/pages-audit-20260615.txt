@@ -1,0 +1,224 @@
+================================================================================
+BM-PILATES ADMIN PANEL LAYOUT AUDIT REPORT
+================================================================================
+Analyzed: 16 pages, 182 nodes
+Issues found: 18
+
+--- PAGE OVERVIEW ---
+
+Page 0: Main (2:194)
+  Size: 1200x900 Layout: VERTICAL
+  Content children (3):
+    [FRAME] Filter Bar (2:201) 1136x32 lm=HORIZONTAL la=STRETCH spacing=12 [TRUNC]
+    [FRAME] Data Table (2:213) 1136x200 lm=VERTICAL la=STRETCH spacing=0 [FILL] [STROKE] [TRUNC]
+    [FRAME] Pagination (2:249) 1136x56 lm=HORIZONTAL la=STRETCH spacing=8 [TRUNC]
+
+Page 1: Main (2:293)
+  Size: 1200x900 Layout: VERTICAL
+  Content children (3):
+    [FRAME] Section Title (2:300) 1136x24 lm=HORIZONTAL la=STRETCH spacing=0 [TRUNC]
+    [FRAME] Tag Filters (2:303) 1136x30 lm=HORIZONTAL la=STRETCH spacing=8 [TRUNC]
+    [FRAME] QA Table (2:317) 1136x136 lm=VERTICAL la=STRETCH spacing=0 [FILL] [STROKE] [TRUNC]
+
+Page 2: Main (3:36)
+  Size: 1200x900 Layout: VERTICAL
+  Content children (8):
+    [TEXT] Title (3:73) 100x24 lm=? la=AUTO spacing=0 [FILL]
+    [FRAME] Filter Bar (3:74) 1144x36 lm=HORIZONTAL la=STRETCH spacing=8 [TRUNC]
+    [FRAME] Table Header (3:89) 1144x36 lm=HORIZONTAL la=STRETCH spacing=0 [FILL] [TRUNC]
+    [FRAME] Row-1 (3:100) 1144x44 lm=HORIZONTAL la=STRETCH spacing=0 [STROKE] [TRUNC]
+    [FRAME] Row-2 (3:113) 1144x44 lm=HORIZONTAL la=STRETCH spacing=0 [STROKE] [TRUNC]
+    [FRAME] Row-3 (3:126) 1144x44 lm=HORIZONTAL la=STRETCH spacing=0 [STROKE] [TRUNC]
+    [FRAME] Row-4 (3:127) 1144x44 lm=HORIZONTAL la=STRETCH spacing=0 [STROKE] [TRUNC]
+    [FRAME] Pagination (3:128) 1144x40 lm=HORIZONTAL la=STRETCH spacing=4 [TRUNC]
+
+Page 3: Main (3:178)
+  Size: 1200x900 Layout: VERTICAL
+  Content children (3):
+    [TEXT] Title (3:182) 80x24 lm=? la=AUTO spacing=0 [FILL]
+    [FRAME] Action Bar (4:45) 1144x36 lm=HORIZONTAL la=STRETCH spacing=0 [TRUNC]
+    [FRAME] Card Grid (3:183) 1144x200 lm=HORIZONTAL la=STRETCH spacing=20 [TRUNC]
+
+Page 4: Main (3:230)
+  Size: 1200x900 Layout: VERTICAL
+  Content children (6):
+    [TEXT] Title (3:234) 80x24 lm=? la=AUTO spacing=0 [FILL]
+    [FRAME] Testimonial Row (3:235) 1144x80 lm=HORIZONTAL la=STRETCH spacing=16 [FILL] [STROKE] [TRUNC]
+    [FRAME] Testimonial Row (3:241) 1144x80 lm=HORIZONTAL la=STRETCH spacing=16 [FILL] [STROKE] [TRUNC]
+    [FRAME] Testimonial Row (4:25) 1144x80 lm=HORIZONTAL la=STRETCH spacing=16 [FILL] [STROKE] [TRUNC]
+    [FRAME] Testimonial Row (4:32) 1144x80 lm=HORIZONTAL la=STRETCH spacing=16 [FILL] [STROKE] [TRUNC]
+    [FRAME] Pagination (4:39) 1144x40 lm=HORIZONTAL la=STRETCH spacing=4 [TRUNC]
+
+Page 5: Main (3:283)
+  Size: 1200x900 Layout: VERTICAL
+  Content children (10):
+    [TEXT] Title (3:287) 120x24 lm=? la=AUTO spacing=0 [FILL]
+    [TEXT] Subtitle (3:288) 234x16 lm=? la=AUTO spacing=0 [FILL]
+    [FRAME] Toggle Row (3:289) 1144x52 lm=HORIZONTAL la=STRETCH spacing=0 [FILL] [STROKE] [TRUNC]
+    [FRAME] Toggle Row (3:294) 1144x52 lm=HORIZONTAL la=STRETCH spacing=0 [FILL] [STROKE] [TRUNC]
+    [FRAME] Toggle Row (3:299) 1144x52 lm=HORIZONTAL la=STRETCH spacing=0 [FILL] [STROKE] [TRUNC]
+    [FRAME] Toggle Row (4:93) 1144x52 lm=HORIZONTAL la=STRETCH spacing=0 [FILL] [STROKE] [TRUNC]
+    [FRAME] Toggle Row (4:98) 1144x52 lm=HORIZONTAL la=STRETCH spacing=0 [FILL] [STROKE] [TRUNC]
+    [FRAME] Toggle Row (4:103) 1144x52 lm=HORIZONTAL la=STRETCH spacing=0 [FILL] [STROKE] [TRUNC]
+    [FRAME] Toggle Row (4:108) 1144x52 lm=HORIZONTAL la=STRETCH spacing=0 [FILL] [STROKE] [TRUNC]
+    [FRAME] Save Bar (4:113) 1144x40 lm=HORIZONTAL la=STRETCH spacing=0 [TRUNC]
+
+Page 6: Main (3:338)
+  Size: 1200x900 Layout: VERTICAL
+  Content children (11):
+    [TEXT] Title (3:342) 100x24 lm=? la=AUTO spacing=0 [FILL]
+    [FRAME] Nav Item (3:343) 1144x48 lm=HORIZONTAL la=STRETCH spacing=0 [FILL] [STROKE] [TRUNC]
+    [FRAME] Nav Item (3:346) 1144x48 lm=HORIZONTAL la=STRETCH spacing=0 [FILL] [STROKE] [TRUNC]
+    [FRAME] Nav Item (3:349) 1144x48 lm=HORIZONTAL la=STRETCH spacing=0 [FILL] [STROKE] [TRUNC]
+    [FRAME] Nav Item (3:352) 1144x48 lm=HORIZONTAL la=STRETCH spacing=0 [FILL] [STROKE] [TRUNC]
+    [TEXT] Section Title (4:175) 101x19 lm=? la=AUTO spacing=0 [FILL]
+    [FRAME] Field Group (4:176) 1144x85 lm=VERTICAL la=STRETCH spacing=6 [FILL] [STROKE] [TRUNC]
+    [FRAME] Field Group (4:180) 1144x85 lm=VERTICAL la=STRETCH spacing=6 [FILL] [STROKE] [TRUNC]
+    [TEXT] Section Title (4:184) 64x19 lm=? la=AUTO spacing=0 [FILL]
+    [FRAME] Field Group (4:185) 1144x85 lm=VERTICAL la=STRETCH spacing=6 [FILL] [STROKE] [TRUNC]
+    [FRAME] Save Bar (4:189) 1144x40 lm=HORIZONTAL la=STRETCH spacing=0 [TRUNC]
+
+Page 7: _pg (2:346)
+  Size: 1440x900 Layout: HORIZONTAL
+  Content children (1):
+    [FRAME] Main (2:348) 1200x900 lm=VERTICAL la=AUTO spacing=0 [FILL]
+
+Page 8: Main (3:389)
+  Size: 1200x900 Layout: VERTICAL
+  Content children (5):
+    [TEXT] Title (3:393) 128x24 lm=? la=AUTO spacing=0 [FILL]
+    [FRAME] Filter Bar (3:394) 1144x36 lm=HORIZONTAL la=STRETCH spacing=8 [TRUNC]
+    [FRAME] Review Item (3:399) 1144x72 lm=HORIZONTAL la=STRETCH spacing=16 [FILL] [STROKE] [TRUNC]
+    [FRAME] Review Item (4:57) 1144x72 lm=HORIZONTAL la=STRETCH spacing=16 [FILL] [STROKE] [TRUNC]
+    [FRAME] Review Item (4:66) 1144x72 lm=HORIZONTAL la=STRETCH spacing=16 [FILL] [STROKE] [TRUNC]
+
+Page 9: Main (3:442)
+  Size: 1200x900 Layout: VERTICAL
+  Content children (3):
+    [TEXT] Title (3:446) 80x24 lm=? la=AUTO spacing=0 [FILL]
+    [FRAME] Translation Row (3:447) 1144x100 lm=HORIZONTAL la=STRETCH spacing=0 [FILL] [STROKE] [TRUNC]
+    [FRAME] Translation Row (4:81) 1144x100 lm=HORIZONTAL la=STRETCH spacing=0 [FILL] [STROKE] [TRUNC]
+
+Page 10: Main (2:401)
+  Size: 1200x900 Layout: VERTICAL
+  Content children (4):
+    [TEXT] Title (2:405) 1144x24 lm=? la=STRETCH spacing=0 [FILL]
+    [FRAME] Cards (2:406) 1144x88 lm=HORIZONTAL la=STRETCH spacing=16 [TRUNC]
+    [FRAME] Build Queue (2:413) 1144x127 lm=VERTICAL la=STRETCH spacing=12 [FILL] [STROKE] [TRUNC]
+    [FRAME] Deploy History (4:158) 1144x175 lm=VERTICAL la=STRETCH spacing=12 [FILL] [STROKE] [TRUNC]
+
+Page 11: Main (3:487)
+  Size: 1200x900 Layout: VERTICAL
+  Content children (8):
+    [TEXT] Title (3:491) 80x24 lm=? la=AUTO spacing=0 [FILL]
+    [FRAME] Field Group (3:492) 1144x117 lm=VERTICAL la=STRETCH spacing=6 [FILL] [STROKE] [TRUNC]
+    [FRAME] Field Group (3:496) 1144x117 lm=VERTICAL la=STRETCH spacing=6 [FILL] [STROKE] [TRUNC]
+    [FRAME] Field Group (4:139) 1144x85 lm=VERTICAL la=STRETCH spacing=6 [FILL] [STROKE] [TRUNC]
+    [FRAME] Field Group (4:143) 1144x85 lm=VERTICAL la=STRETCH spacing=6 [FILL] [STROKE] [TRUNC]
+    [FRAME] Field Group (4:147) 1144x85 lm=VERTICAL la=STRETCH spacing=6 [FILL] [STROKE] [TRUNC]
+    [FRAME] Field Group (4:151) 1144x85 lm=VERTICAL la=STRETCH spacing=6 [FILL] [STROKE] [TRUNC]
+    [FRAME] Save Bar (4:155) 1144x40 lm=HORIZONTAL la=STRETCH spacing=0 [TRUNC]
+
+Page 12: Main (3:534)
+  Size: 1200x900 Layout: VERTICAL
+  Content children (7):
+    [TEXT] Title (3:538) 145x24 lm=? la=AUTO spacing=0 [FILL]
+    [FRAME] Toggle Row (3:539) 1144x52 lm=HORIZONTAL la=STRETCH spacing=0 [FILL] [STROKE] [TRUNC]
+    [FRAME] Toggle Row (4:116) 1144x52 lm=HORIZONTAL la=STRETCH spacing=0 [FILL] [STROKE] [TRUNC]
+    [FRAME] Toggle Row (4:121) 1144x52 lm=HORIZONTAL la=STRETCH spacing=0 [FILL] [STROKE] [TRUNC]
+    [FRAME] Toggle Row (4:126) 1144x52 lm=HORIZONTAL la=STRETCH spacing=0 [FILL] [STROKE] [TRUNC]
+    [FRAME] Toggle Row (4:131) 1144x52 lm=HORIZONTAL la=STRETCH spacing=0 [FILL] [STROKE] [TRUNC]
+    [FRAME] Save Bar (4:136) 1144x40 lm=HORIZONTAL la=STRETCH spacing=0 [TRUNC]
+
+Page 13: Sidebar (2:400)
+  Size: 240x900 Layout: VERTICAL
+  Content children (4):
+    [FRAME] Sidebar Logo (3:1) 240x56 lm=HORIZONTAL la=STRETCH spacing=10
+    [FRAME] Divider (3:4) 240x1 lm=NONE la=STRETCH spacing=0 [FILL]
+    [FRAME] User Section (3:31) 240x56 lm=HORIZONTAL la=STRETCH spacing=10
+    [FRAME] Nav Section (4:957) 240x776 lm=VERTICAL la=STRETCH spacing=2
+
+Page 14: Course-Editor (7:1)
+  Size: 1440x900 Layout: HORIZONTAL
+  Content children (1):
+    [FRAME] Main (7:3) 1200x900 lm=VERTICAL la=STRETCH spacing=0 [FILL]
+
+Page 15: QA-Editor (7:201)
+  Size: 1440x900 Layout: HORIZONTAL
+  Content children (1):
+    [FRAME] Main (7:203) 1200x900 lm=VERTICAL la=STRETCH spacing=0 [FILL]
+
+
+--- ISSUES ---
+
+[HIGH] MISALIGNED_SIBLING_WIDTHS - Page 0 (Main)
+  Parent: 2:195
+  Detail: w=125: ['Breadcrumb'] | w=85: ['Add Button']
+
+[HIGH] MISALIGNED_SIBLING_WIDTHS - Page 1 (Main)
+  Parent: 2:294
+  Detail: w=131: ['Breadcrumb'] | w=85: ['Add Button']
+
+[HIGH] MISALIGNED_SIBLING_WIDTHS - Page 5 (Main)
+  Parent: 3:286
+  Detail: w=120: ['Title'] | w=234: ['Subtitle']
+
+[HIGH] MISALIGNED_SIBLING_WIDTHS - Page 6 (Main)
+  Parent: 3:341
+  Detail: w=100: ['Title'] | w=101: ['Section Title'] | w=64: ['Section Title']
+
+[HIGH] MISALIGNED_SIBLING_WIDTHS - Page 7 (_pg)
+  Parent: 2:346
+  Detail: w=240: ['Sidebar'] | w=1200: ['Main']
+
+[HIGH] MISALIGNED_SIBLING_WIDTHS - Page 13 (Sidebar)
+  Parent: 3:1
+  Detail: w=28: ['Logo Icon'] | w=72: ['Logo Text']
+
+[HIGH] MISALIGNED_SIBLING_WIDTHS - Page 13 (Sidebar)
+  Parent: 3:31
+  Detail: w=32: ['Avatar'] | w=40: ['Username']
+
+[MEDIUM] MISSING_FILL_OR_STROKE - Page 0 (Main)
+  Node: Pagination(2:249)
+  Detail: expected fills=True strokes=False, got fills=False strokes=False
+
+[MEDIUM] MISSING_FILL_OR_STROKE - Page 2 (Main)
+  Node: Pagination(3:128)
+  Detail: expected fills=True strokes=False, got fills=False strokes=False
+
+[MEDIUM] MISSING_FILL_OR_STROKE - Page 4 (Main)
+  Node: Pagination(4:39)
+  Detail: expected fills=True strokes=False, got fills=False strokes=False
+
+[MEDIUM] MISSING_FILL_OR_STROKE - Page 5 (Main)
+  Node: Save Bar(4:113)
+  Detail: expected fills=True strokes=False, got fills=False strokes=False
+
+[MEDIUM] MISSING_FILL_OR_STROKE - Page 6 (Main)
+  Node: Save Bar(4:189)
+  Detail: expected fills=True strokes=False, got fills=False strokes=False
+
+[MEDIUM] TINY_DIMENSION - Page 7 (_pg)
+  Node: page7:Divider(2:380)
+  Detail: width=240, height=1
+
+[MEDIUM] MISSING_FILL_OR_STROKE - Page 11 (Main)
+  Node: Save Bar(4:155)
+  Detail: expected fills=True strokes=False, got fills=False strokes=False
+
+[MEDIUM] MISSING_FILL_OR_STROKE - Page 12 (Main)
+  Node: Save Bar(4:136)
+  Detail: expected fills=True strokes=False, got fills=False strokes=False
+
+[MEDIUM] TINY_DIMENSION - Page 13 (Sidebar)
+  Node: page13:Divider(3:4)
+  Detail: width=240, height=1
+
+[MEDIUM] TINY_DIMENSION - Page 14 (Course-Editor)
+  Node: page14:Divider(7:5)
+  Detail: width=240, height=1
+
+[MEDIUM] TINY_DIMENSION - Page 15 (QA-Editor)
+  Node: page15:Divider(7:205)
+  Detail: width=240, height=1

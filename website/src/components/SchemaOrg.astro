@@ -1,0 +1,61 @@
+---
+/**
+ * SchemaOrg.astro — JSON-LD 结构化数据注入组件
+ * 接受 type 和 data props，输出 <script type="application/ld+json"> 标签
+ * 支持：organization / faqpage / article / breadcrumblist
+ */
+
+interface SchemaData {
+  [key: string]: unknown;
+}
+
+interface Props {
+  type: 'organization' | 'faqpage' | 'article' | 'breadcrumblist';
+  data: SchemaData;
+}
+
+const { type, data } = Astro.props;
+
+const context = 'https://schema.org';
+
+// 根据 type 构建不同的 Schema 结构
+let schema: Record<string, unknown>;
+
+switch (type) {
+  case 'organization':
+    schema = {
+      '@context': context,
+      '@type': 'Organization',
+      ...data,
+    };
+    break;
+  case 'faqpage':
+    schema = {
+      '@context': context,
+      '@type': 'FAQPage',
+      mainEntity: data.mainEntity || data.questions || [],
+    };
+    break;
+  case 'article':
+    schema = {
+      '@context': context,
+      '@type': 'Article',
+      ...data,
+    };
+    break;
+  case 'breadcrumblist':
+    schema = {
+      '@context': context,
+      '@type': 'BreadcrumbList',
+      itemListElement: data.itemListElement || data.items || [],
+    };
+    break;
+  default:
+    schema = {
+      '@context': context,
+      ...data,
+    };
+  }
+---
+
+<script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />

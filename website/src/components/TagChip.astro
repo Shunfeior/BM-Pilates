@@ -1,0 +1,31 @@
+---
+/**
+ * TagChip.astro — 标签芯片组件
+ * Active 状态：primary 色背景 + 白色文字
+ * Default 状态：透明背景 + border
+ */
+
+interface Props {
+  text: string;
+  active?: boolean;
+  href?: string;
+}
+
+const { text, active = false, href } = Astro.props;
+
+const activeClass = 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]';
+const defaultClass = 'bg-transparent text-[var(--foreground)] border-[var(--border)] hover:border-[var(--accent)]';
+const chipClass = active ? activeClass : defaultClass;
+
+const baseClass = `inline-flex items-center rounded-[var(--radius-pill)] border px-[16px] py-[6px] font-[var(--font-caption)] text-[12px] font-medium transition-all cursor-pointer ${chipClass}`;
+---
+
+{href ? (
+  <a href={href} class={baseClass} data-tag={text}>
+    {text}
+  </a>
+) : (
+  <button type="button" class={baseClass} data-tag={text}>
+    {text}
+  </button>
+)}

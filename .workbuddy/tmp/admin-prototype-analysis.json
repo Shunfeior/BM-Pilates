@@ -1,0 +1,1081 @@
+{
+  "analysisVersion": "1.0",
+  "sourceFiles": {
+    "spec": "/Users/imac/Workspace/BM-Pilates/docs/后台管理系统-统一规格.md",
+    "prototypeDir": "/Users/imac/Workspace/BM-Pilates/design/admin-prototype-v1"
+  },
+
+  "htmlFiles": [
+    { "file": "index.html", "role": "navigation-hub", "route": null, "description": "原型入口索引页，链接所有15个页面" },
+    { "file": "login.html", "role": "page", "route": "/admin/login", "description": "登录页 (L0)" },
+    { "file": "dashboard.html", "role": "page", "route": "/admin/dashboard", "description": "Dashboard 总览" },
+    { "file": "courses.html", "role": "page", "route": "/admin/content/courses", "description": "课程管理" },
+    { "file": "qa.html", "role": "page", "route": "/admin/content/qa", "description": "Q&A 管理" },
+    { "file": "knowledge.html", "role": "page", "route": "/admin/content/knowledge", "description": "知识库管理" },
+    { "file": "instructors.html", "role": "page", "route": "/admin/content/instructors", "description": "导师管理" },
+    { "file": "testimonials.html", "role": "page", "route": "/admin/content/testimonials", "description": "客户见证" },
+    { "file": "homepage-config.html", "role": "page", "route": "/admin/pages/homepage", "description": "首页配置" },
+    { "file": "navigation.html", "role": "page", "route": "/admin/pages/navigation", "description": "导航与页脚配置" },
+    { "file": "media.html", "role": "page", "route": "/admin/media", "description": "媒体库" },
+    { "file": "qa-review.html", "role": "page", "route": "/admin/review/qa", "description": "Q&A 审核" },
+    { "file": "publish.html", "role": "page", "route": "/admin/publish", "description": "发布中心" },
+    { "file": "site-settings.html", "role": "page", "route": "/admin/settings/site", "description": "站点设置" },
+    { "file": "seo-geo.html", "role": "page", "route": "/admin/settings/seo-geo", "description": "SEO & GEO" },
+    { "file": "history.html", "role": "page", "route": "/admin/history", "description": "版本历史" }
+  ],
+
+  "routeTree": {
+    "pages": [
+      { "route": "/admin/login", "navGroup": null, "pageName": "登录页", "level": "L0" },
+      { "route": "/admin/dashboard", "navGroup": "总览", "pageName": "Dashboard", "level": "L1" },
+      { "route": "/admin/content/courses", "navGroup": "内容管理", "pageName": "课程管理", "level": "L1" },
+      { "route": "/admin/content/qa", "navGroup": "内容管理", "pageName": "Q&A 管理", "level": "L1" },
+      { "route": "/admin/content/knowledge", "navGroup": "内容管理", "pageName": "知识库管理", "level": "L1" },
+      { "route": "/admin/content/instructors", "navGroup": "内容管理", "pageName": "导师管理", "level": "L1" },
+      { "route": "/admin/content/testimonials", "navGroup": "内容管理", "pageName": "客户见证", "level": "L1" },
+      { "route": "/admin/pages/homepage", "navGroup": "页面配置", "pageName": "首页配置", "level": "L1" },
+      { "route": "/admin/pages/navigation", "navGroup": "页面配置", "pageName": "导航与页脚", "level": "L1" },
+      { "route": "/admin/media", "navGroup": "媒体库", "pageName": "媒体库", "level": "L1" },
+      { "route": "/admin/review/qa", "navGroup": "审核中心", "pageName": "Q&A 审核", "level": "L1" },
+      { "route": "/admin/review/translations", "navGroup": "审核中心", "pageName": "翻译审核", "level": "L1", "scope": "v2" },
+      { "route": "/admin/publish", "navGroup": "发布中心", "pageName": "发布中心", "level": "L1" },
+      { "route": "/admin/settings/site", "navGroup": "系统设置", "pageName": "站点设置", "level": "L1" },
+      { "route": "/admin/settings/seo-geo", "navGroup": "系统设置", "pageName": "SEO & GEO", "level": "L1" },
+      { "route": "/admin/history", "navGroup": "版本历史", "pageName": "版本与日志", "level": "L1" }
+    ],
+    "totalRoutes": 16,
+    "v1Routes": 15,
+    "v2Routes": 1
+  },
+
+  "sidebarNavigation": {
+    "groups": [
+      {
+        "groupName": "总览",
+        "icon": "📊",
+        "collapsible": false,
+        "children": [
+          { "pageName": "Dashboard", "route": "/admin/dashboard", "icon": null }
+        ]
+      },
+      {
+        "groupName": "内容管理",
+        "icon": "📝",
+        "collapsible": true,
+        "children": [
+          { "pageName": "课程管理", "route": "/admin/content/courses", "icon": null },
+          { "pageName": "Q&A 管理", "route": "/admin/content/qa", "icon": null },
+          { "pageName": "知识库管理", "route": "/admin/content/knowledge", "icon": null },
+          { "pageName": "导师管理", "route": "/admin/content/instructors", "icon": null },
+          { "pageName": "客户见证", "route": "/admin/content/testimonials", "icon": null }
+        ]
+      },
+      {
+        "groupName": "页面配置",
+        "icon": "🖥",
+        "collapsible": true,
+        "children": [
+          { "pageName": "首页配置", "route": "/admin/pages/homepage", "icon": null },
+          { "pageName": "导航配置", "route": "/admin/pages/navigation", "icon": null }
+        ]
+      },
+      {
+        "groupName": "媒体库",
+        "icon": "🖼",
+        "collapsible": false,
+        "children": [
+          { "pageName": "媒体库", "route": "/admin/media", "icon": null }
+        ]
+      },
+      {
+        "groupName": "审核中心",
+        "icon": "🔍",
+        "collapsible": true,
+        "children": [
+          { "pageName": "Q&A 审核", "route": "/admin/review/qa", "icon": null },
+          { "pageName": "翻译审核", "route": "/admin/review/translations", "icon": null, "scope": "v2" }
+        ]
+      },
+      {
+        "groupName": "发布中心",
+        "icon": "🚀",
+        "collapsible": false,
+        "children": [
+          { "pageName": "发布中心", "route": "/admin/publish", "icon": null }
+        ]
+      },
+      {
+        "groupName": "系统设置",
+        "icon": "⚙️",
+        "collapsible": true,
+        "children": [
+          { "pageName": "站点设置", "route": "/admin/settings/site", "icon": null },
+          { "pageName": "SEO & GEO", "route": "/admin/settings/seo-geo", "icon": null }
+        ]
+      },
+      {
+        "groupName": "版本历史",
+        "icon": "📜",
+        "collapsible": false,
+        "children": [
+          { "pageName": "版本与日志", "route": "/admin/history", "icon": null }
+        ]
+      }
+    ],
+    "totalGroups": 8,
+    "totalNavItems": 15
+  },
+
+  "pages": [
+    {
+      "pageName": "登录页",
+      "route": "/admin/login",
+      "navGroup": null,
+      "level": "L0",
+      "scope": "v1",
+      "htmlFiles": ["login.html"],
+      "l1Spec": {
+        "pageLayout": "居中登录表单，品牌图标+标题+用户名/密码输入+验证码+登录按钮",
+        "interactionMode": "full-page",
+        "fields": [
+          { "name": "用户名", "control": "单行文本", "required": true },
+          { "name": "密码", "control": "密码输入", "required": true },
+          { "name": "验证码", "control": "图片验证码", "required": true }
+        ],
+        "dataStates": {
+          "loading": null,
+          "empty": null,
+          "error": "登录失败提示"
+        }
+      },
+      "l2Interactions": [],
+      "l3Interactions": [],
+      "l4Interactions": [],
+      "maxDepth": "L0",
+      "totalL2": 0,
+      "totalL3": 0,
+      "totalL4": 0
+    },
+
+    {
+      "pageName": "Dashboard",
+      "route": "/admin/dashboard",
+      "navGroup": "总览",
+      "level": "L1",
+      "scope": "v1",
+      "htmlFiles": ["dashboard.html"],
+      "l1Spec": {
+        "pageLayout": "KPI卡片区(4张横排) + 待办队列+GEO健康(双栏) + 最近更新+快捷入口(双栏)",
+        "pageRegions": [
+          { "region": "KPI卡片区", "content": "4张卡片横排：课程/问答/文章/待审核，含数值+周变化率+关联页面链接" },
+          { "region": "待办队列+GEO健康", "content": "双栏：左侧待办3类(Q&A待审/翻译待审/待发布)，右侧GEO状态卡(4项指标)" },
+          { "region": "最近更新+快捷入口", "content": "双栏：左侧最近5条变更记录，右侧5个快捷按钮(新建课程/新建文章/审核问答/生成预览/发布更新)" }
+        ],
+        "kpiCards": [
+          { "label": "课程", "dataSource": "课程表COUNT", "clickAction": "→ /admin/content/courses?status=published" },
+          { "label": "问答", "dataSource": "Q&A表COUNT", "clickAction": "→ /admin/content/qa" },
+          { "label": "文章", "dataSource": "文章表COUNT", "clickAction": "→ /admin/content/knowledge" },
+          { "label": "待审核", "dataSource": "Q&A待审+翻译待审", "clickAction": "→ /admin/review/qa" }
+        ],
+        "dataStates": {
+          "loading": "4张KPI骨架屏+待办列表骨架屏+GEO区骨架屏",
+          "empty": "KPI全0+待办'暂无待办✅'+GEO正常显示N/0或N/A+最近更新'暂无变更记录'",
+          "error": "全页面错误提示+重试按钮"
+        }
+      },
+      "l2Interactions": [
+        { "id": "2.1", "action": "KPI跳转", "trigger": "点击KPI卡片", "mode": "route-jump", "detail": "跳对应列表页+URL参数预筛选" },
+        { "id": "2.2", "action": "待办展开", "trigger": "点击待办条目", "mode": "right-drawer", "detail": "摘要+前5条列表+去审核/去编辑/去发布按钮" },
+        { "id": "2.3", "action": "GEO展开", "trigger": "点击GEO健康卡", "mode": "right-drawer", "detail": "4条详情(进度条+数字)+查看详情→/admin/settings/seo-geo" },
+        { "id": "2.4", "action": "活动详情", "trigger": "点击最近更新条目", "mode": "right-drawer", "detail": "操作类型+操作人+时间+变更摘要+查看版本→/admin/history" },
+        { "id": "2.5", "action": "新建课程快捷", "trigger": "点击'+新建课程'按钮", "mode": "route-jump", "detail": "→ /admin/content/courses/new" },
+        { "id": "2.6", "action": "新建文章快捷", "trigger": "点击'+新建文章'按钮", "mode": "route-jump", "detail": "→ /admin/content/knowledge/new" },
+        { "id": "2.7", "action": "审核问答快捷", "trigger": "点击'审核问答'按钮", "mode": "route-jump", "detail": "→ /admin/review/qa" },
+        { "id": "2.8", "action": "生成预览", "trigger": "点击'生成预览'按钮", "mode": "modal", "detail": "弹窗确认:上次构建于{时间}" },
+        { "id": "2.9", "action": "发布更新", "trigger": "点击'发布更新'按钮", "mode": "modal", "detail": "弹窗:N条未发布→确认→关联/admin/publish" }
+      ],
+      "l3Interactions": [],
+      "l4Interactions": [],
+      "maxDepth": "L2",
+      "totalL2": 9,
+      "totalL3": 0,
+      "totalL4": 0
+    },
+
+    {
+      "pageName": "课程管理",
+      "route": "/admin/content/courses",
+      "navGroup": "内容管理",
+      "level": "L1",
+      "scope": "v1",
+      "htmlFiles": ["courses.html"],
+      "l1Spec": {
+        "pageLayout": "顶部栏(搜索框+'+新建课程') + 筛选行(状态下拉/类型下拉/分类标签) + 表格 + 底部(分页器+批量操作栏)",
+        "tableColumns": [
+          { "name": "☐多选", "width": "fixed-narrow", "interaction": "复选框,勾选≥2行出现批量操作栏" },
+          { "name": "排序", "width": "fixed-narrow", "interaction": "拖拽手柄(🟡v2)" },
+          { "name": "课程名称", "width": "auto", "interaction": "点击整行跳转编辑页,下方小字标签/课时" },
+          { "name": "类型", "width": "fixed", "interaction": "Badge:体验课(绿)/正式课(蓝)" },
+          { "name": "授课形式", "width": "fixed", "interaction": "文字:私教/小班/私教+小班" },
+          { "name": "优惠价", "width": "fixed-right", "interaction": "¥398 或 '—'" },
+          { "name": "日常价", "width": "fixed-right", "interaction": "¥数字" },
+          { "name": "状态", "width": "fixed", "interaction": "Badge,点击内联下拉切换状态" },
+          { "name": "更新时间", "width": "fixed", "interaction": "YYYY-MM-DD HH:mm" },
+          { "name": "操作", "width": "fixed", "interaction": "编辑/复制/删除/预览/复制链接 按钮组" }
+        ],
+        "searchBehavior": "课程名称中文字段模糊匹配,300ms防抖;搜索+筛选AND逻辑;默认按order升序→更新时间倒序;15条/页",
+        "batchOperations": [
+          { "action": "批量发布", "confirm": true, "condition": "选中含草稿或已归档" },
+          { "action": "批量归档", "confirm": true, "condition": "选中含已发布" },
+          { "action": "批量删除", "confirm": true, "condition": "任意选中", "scope": "v2" }
+        ],
+        "dataStates": {
+          "loading": "8行骨架屏",
+          "empty": "插图+'暂无课程'+'创建第一门课程'按钮",
+          "searchNoResult": "未找到匹配「XXX」的课程+清除链接",
+          "error": "错误提示+重试按钮"
+        }
+      },
+      "l2Interactions": [
+        { "id": "2.1", "action": "新建课程", "trigger": "'+新建课程'按钮", "mode": "route-jump", "detail": "→ /admin/content/courses/new (全页跳转,表单+预览双栏)" },
+        { "id": "2.2", "action": "编辑课程", "trigger": "点击表格行", "mode": "route-jump", "detail": "→ /admin/content/courses/[id]/edit (全页跳转)" },
+        { "id": "2.3", "action": "复制课程", "trigger": "操作列'复制'按钮", "mode": "modal", "detail": "弹窗确认:创建'XXX(副本)'保存为草稿" },
+        { "id": "2.4", "action": "删除课程", "trigger": "操作列'删除'按钮", "mode": "modal", "detail": "弹窗确认:不可撤销;已发布状态额外提示前台不可见" },
+        { "id": "2.5", "action": "状态切换", "trigger": "点击状态Badge", "mode": "inline-dropdown", "detail": "草稿/已发布/已归档三态切换,含状态机规则" },
+        { "id": "2.6", "action": "拖拽排序", "trigger": "⠿拖拽手柄", "mode": "inline-drag", "detail": "🟡v2:松手POST保存→成功Toast/失败Toast+回滚" },
+        { "id": "2.7", "action": "前台预览", "trigger": "👁按钮", "mode": "new-window", "detail": "草态灰置+tooltip" },
+        { "id": "2.8", "action": "批量操作", "trigger": "勾选≥2行", "mode": "bottom-bar", "detail": "🟡v2:批量发布/批量归档/批量删除" },
+        { "id": "2.9", "action": "复制链接", "trigger": "🔗按钮", "mode": "toast", "detail": "复制前台URL到剪贴板+Toast'链接已复制'" }
+      ],
+      "l2EditPageSpec": {
+        "mode": "full-page-jump",
+        "routeNew": "/admin/content/courses/new",
+        "routeEdit": "/admin/content/courses/[id]/edit",
+        "layout": "左栏表单(60%) + 右栏实时预览(40%)",
+        "fieldCount": 18,
+        "fieldBlocks": [
+          { "blockName": "基本信息", "fields": ["课程名称(中)", "课程名称(英)", "课程标语(中)", "课程标语(英)"] },
+          { "blockName": "分类", "fields": ["课程类型(下拉:体验课/正式课)", "授课形式(下拉:私教/小班/私教+小班)", "分类标签(复选框:体态/器械/孕产/康复,至少1最多4)"] },
+          { "blockName": "价格与课时", "fields": ["优惠价(数字)", "日常价(数字)", "课时长度(文本)"] },
+          { "blockName": "封面图", "fields": ["封面图(媒体库选择器,建议3:4竖版)"] },
+          { "blockName": "描述", "fields": ["课程简介(中/英)", "课程详情(中/英 Markdown)", "适合人群"] },
+          { "blockName": "SEO", "fields": ["SEO标题", "SEO描述", "Course Schema启用(开关)"] }
+        ],
+        "previewPanel": "课程卡片预览+Schema JSON-LD折叠区+前台链接(编辑页)",
+        "publishConfirmChecklist": ["类型", "价格", "封面图", "中文名称", "英文名称", "SEO描述"]
+      },
+      "l3Interactions": [
+        { "id": "3.1", "action": "媒体库选择器", "trigger": "封面图'从媒体库选择'", "mode": "modal", "detail": "通用组件MediaSelector,选择后封面即时更新" },
+        { "id": "3.2", "action": "发布确认弹窗", "trigger": "'发布'按钮", "mode": "modal", "detail": "检查清单+确认/取消" },
+        { "id": "3.3", "action": "取消确认弹窗", "trigger": "'取消'按钮(已修改)", "mode": "modal", "detail": "未保存更改将丢失+放弃/继续" },
+        { "id": "3.4", "action": "保存成功Toast", "trigger": "'保存草稿'后", "mode": "toast", "detail": "绿色Toast,3秒自动消失" },
+        { "id": "3.5", "action": "版本历史面板", "trigger": "编辑页'版本历史'按钮", "mode": "bottom-panel", "detail": "变更记录列表+点击→Diff详情" }
+      ],
+      "l4Interactions": [
+        { "id": "4.1", "action": "上传图片弹窗", "trigger": "媒体库选择器内'上传'按钮", "mode": "modal", "detail": "拖拽/选择文件+alt文本+压缩选项+进度条" }
+      ],
+      "maxDepth": "L4",
+      "totalL2": 9,
+      "totalL3": 5,
+      "totalL4": 1
+    },
+
+    {
+      "pageName": "Q&A 管理",
+      "route": "/admin/content/qa",
+      "navGroup": "内容管理",
+      "level": "L1",
+      "scope": "v1",
+      "htmlFiles": ["qa.html"],
+      "l1Spec": {
+        "pageLayout": "顶部栏(搜索框+'+新建问答') + 筛选行(Tag多选+状态下拉+来源下拉+'清除筛选') + 表格 + 底部(分页器+批量操作栏)",
+        "tableColumns": [
+          { "name": "☐多选", "interaction": "复选框,勾选≥2行出现批量操作栏" },
+          { "name": "问题标题", "interaction": "中文(粗体)+英文小字,点击整行跳转编辑页" },
+          { "name": "Tags", "interaction": "多标签Badge横排,点击弹出行内多选面板即时保存" },
+          { "name": "来源", "interaction": "Badge:自建/用户提问" },
+          { "name": "状态", "interaction": "Badge,点击内联下拉切换" },
+          { "name": "更新时间", "interaction": "YYYY-MM-DD HH:mm" },
+          { "name": "操作", "interaction": "编辑/复制/删除/Schema预览👁/前台预览👁/复制链接🔗" }
+        ],
+        "filterTags": ["身体康复", "孕产健康", "训练认知", "课程选择", "专业认证", "器械相关"],
+        "searchBehavior": "问题标题中英文模糊匹配,300ms防抖;Tag交集+搜索AND;默认按更新时间倒序;15条/页",
+        "batchOperations": [
+          { "action": "批量发布", "confirm": true, "scope": "v2" },
+          { "action": "批量删除", "confirm": true, "scope": "v2" }
+        ],
+        "dataStates": {
+          "loading": "8行骨架屏",
+          "empty": "'暂无问答'+'创建第一条问答'按钮",
+          "searchNoResult": "'未找到相关问题'+清除链接",
+          "error": "错误提示+重试"
+        }
+      },
+      "l2Interactions": [
+        { "id": "2.1", "action": "新建问答", "trigger": "'+新建'按钮", "mode": "route-jump", "detail": "→ /admin/content/qa/new" },
+        { "id": "2.2", "action": "编辑问答", "trigger": "点击行", "mode": "route-jump", "detail": "→ /admin/content/qa/[id]/edit" },
+        { "id": "2.3", "action": "快捷标签编辑", "trigger": "点击Tag Badge", "mode": "inline-panel", "detail": "内联弹出多选面板(6项),PUT即时保存+Toast" },
+        { "id": "2.4", "action": "删除问答", "trigger": "'删除'按钮", "mode": "modal", "detail": "弹窗确认:不可撤销;已发布状态额外提示" },
+        { "id": "2.5", "action": "Schema预览", "trigger": "👁图标", "mode": "right-drawer", "detail": "FAQPage JSON-LD格式化代码+复制按钮" },
+        { "id": "2.6", "action": "前台预览", "trigger": "👁图标", "mode": "new-window", "detail": "锚点#qa-{id}" },
+        { "id": "2.7", "action": "复制问答", "trigger": "'复制'按钮", "mode": "modal", "detail": "创建'XXX(副本)'保存为草稿" },
+        { "id": "2.8", "action": "批量操作", "trigger": "勾选≥2行", "mode": "bottom-bar", "detail": "🟡v2:批量发布/批量删除" },
+        { "id": "2.9", "action": "复制前台链接", "trigger": "🔗按钮", "mode": "toast", "detail": "复制Q&A URL+Toast'链接已复制'" }
+      ],
+      "l2EditPageSpec": {
+        "mode": "full-page-jump",
+        "routeNew": "/admin/content/qa/new",
+        "routeEdit": "/admin/content/qa/[id]/edit",
+        "layout": "左栏表单 + 右栏实时预览(Schema+手风琴卡片)",
+        "fieldCount": 11,
+        "fieldBlocks": [
+          { "blockName": "问题", "fields": ["问题标题(中)", "问题标题(英)"] },
+          { "blockName": "答案", "fields": ["答案(中 Markdown,100-350字)", "答案(英 Markdown)"] },
+          { "blockName": "分类与关联", "fields": ["分类标签(6选多,至少1)", "来源(自建/用户提问)", "关联用户提问(下拉搜索)", "关联课程(多选下拉搜索)"] },
+          { "blockName": "SEO", "fields": ["SEO关键词(标签输入,≤5个)", "FAQ Schema启用(开关)"] }
+        ],
+        "validationRules": "答案字数100-350(发布前校验);三段式结构(结论→解释→建议)"
+      },
+      "l3Interactions": [
+        { "id": "3.1", "action": "媒体库选择器", "trigger": "Markdown答案中'插入图片'", "mode": "modal", "detail": "通用MediaSelector" },
+        { "id": "3.2", "action": "发布确认弹窗", "trigger": "'发布'按钮", "mode": "modal", "detail": "检查清单:字数/标签/Schema/英文" },
+        { "id": "3.3", "action": "取消确认弹窗", "trigger": "'取消'(已修改)", "mode": "modal", "detail": "未保存丢失提示" },
+        { "id": "3.4", "action": "关联课程选择器", "trigger": "'关联课程'多选", "mode": "modal", "detail": "通用ContentPicker,搜索课程+多选" }
+      ],
+      "l4Interactions": [
+        { "id": "4.1", "action": "上传图片", "trigger": "媒体库选择器→上传", "mode": "modal", "detail": "UploadModal拖拽/选择+alt+进度" }
+      ],
+      "maxDepth": "L4",
+      "totalL2": 9,
+      "totalL3": 4,
+      "totalL4": 1
+    },
+
+    {
+      "pageName": "知识库管理",
+      "route": "/admin/content/knowledge",
+      "navGroup": "内容管理",
+      "level": "L1",
+      "scope": "v1",
+      "htmlFiles": ["knowledge.html"],
+      "l1Spec": {
+        "pageLayout": "顶部栏(搜索框+'+新建文章') + 筛选行(分类下拉7选1+状态下拉) + 表格 + 底部(分页器+批量操作栏)",
+        "tableColumns": [
+          { "name": "☐多选", "interaction": "复选框,勾选≥2行出现批量操作栏" },
+          { "name": "文章标题", "interaction": "中文(粗体)+英文小字,点击行跳转编辑页" },
+          { "name": "分类", "interaction": "Badge,点击内联下拉切换" },
+          { "name": "封面", "interaction": "缩略图40×40" },
+          { "name": "字数", "interaction": "数字如'1200字'" },
+          { "name": "状态", "interaction": "Badge,点击内联下拉切换" },
+          { "name": "更新时间", "interaction": "YYYY-MM-DD" },
+          { "name": "操作", "interaction": "编辑/复制/删除/预览/替换封面" }
+        ],
+        "categories": ["身体康复", "孕产健康", "训练认知", "课程选择", "专业认证", "器械相关"],
+        "searchBehavior": "文章标题中英文模糊匹配,300ms防抖;分类单选;默认按更新时间倒序;15条/页",
+        "batchOperations": [
+          { "action": "批量发布", "confirm": true, "scope": "v2" },
+          { "action": "批量删除", "confirm": true, "scope": "v2" }
+        ],
+        "dataStates": {
+          "loading": "8行骨架屏",
+          "empty": "'暂无文章'+'创建第一篇文章'按钮",
+          "searchNoResult": "'未找到匹配文章'+清除",
+          "error": "错误提示+重试"
+        }
+      },
+      "l2Interactions": [
+        { "id": "2.1", "action": "新建文章", "trigger": "'+新建'按钮", "mode": "route-jump", "detail": "→ /admin/content/knowledge/new" },
+        { "id": "2.2", "action": "编辑文章", "trigger": "点击行", "mode": "route-jump", "detail": "→ /admin/content/knowledge/[id]/edit" },
+        { "id": "2.3", "action": "前台预览", "trigger": "👁图标", "mode": "new-window", "detail": "草稿灰置+tooltip'发布后可预览'" },
+        { "id": "2.4", "action": "复制文章", "trigger": "'复制'按钮", "mode": "modal", "detail": "创建'XXX(副本)'保存为草稿" },
+        { "id": "2.5", "action": "删除文章", "trigger": "'删除'按钮", "mode": "modal", "detail": "不可撤销确认" },
+        { "id": "2.6", "action": "分类修改", "trigger": "点击分类Badge", "mode": "inline-dropdown", "detail": "7选1,PUT即时保存+Toast" },
+        { "id": "2.7", "action": "封面替换", "trigger": "操作列'替换封面'", "mode": "modal", "detail": "→L3媒体库选择器,选择后即时保存" },
+        { "id": "2.8", "action": "批量操作", "trigger": "勾选≥2行", "mode": "bottom-bar", "detail": "🟡v2:批量发布/批量删除" }
+      ],
+      "l2EditPageSpec": {
+        "mode": "full-page-jump",
+        "routeNew": "/admin/content/knowledge/new",
+        "routeEdit": "/admin/content/knowledge/[id]/edit",
+        "layout": "三栏:元数据左 + Markdown编辑区中 + 实时预览右(同步滚动)",
+        "fieldCount": 13,
+        "fieldBlocks": [
+          { "blockName": "元数据", "fields": ["文章标题(中/英)", "分类(7选1)", "封面图(建议16:9)", "摘要(中/英,30-160字)"] },
+          { "blockName": "正文", "fields": ["正文(中 Markdown,≥200字)", "正文(英 Markdown)"] },
+          { "blockName": "关联内容", "fields": ["相关文章(多选搜索≤3)", "相关Q&A(多选搜索≤3)"] },
+          { "blockName": "SEO", "fields": ["SEO标题", "SEO描述", "Article Schema启用(开关)"] }
+        ],
+        "specialFeatures": "Markdown编辑器(工具栏H2-H4/加粗/斜体/列表/引用/链接/图片/代码块/分割线);30秒自动保存到localStorage;同步滚动预览"
+      },
+      "l3Interactions": [
+        { "id": "3.1", "action": "媒体库选择器", "trigger": "封面图'选择'", "mode": "modal", "detail": "通用MediaSelector" },
+        { "id": "3.2", "action": "媒体库选择器", "trigger": "Markdown工具栏'插入图片'", "mode": "modal", "detail": "选择后插入![alt](url)到光标" },
+        { "id": "3.3", "action": "相关文章选择器", "trigger": "'相关文章'多选", "mode": "modal", "detail": "🟡v2:ContentPicker搜索文章+多选+≤3" },
+        { "id": "3.4", "action": "相关Q&A选择器", "trigger": "'相关Q&A'多选", "mode": "modal", "detail": "🟡v2:ContentPicker搜索问答+多选+≤3" },
+        { "id": "3.5", "action": "发布确认弹窗", "trigger": "'发布'按钮", "mode": "modal", "detail": "检查清单:字数/封面/摘要/SEO/英文" },
+        { "id": "3.6", "action": "取消确认弹窗", "trigger": "'取消'(已修改)", "mode": "modal", "detail": "未保存丢失提示" }
+      ],
+      "l4Interactions": [
+        { "id": "4.1", "action": "上传图片(封面)", "trigger": "媒体库选择器内→上传", "mode": "modal", "detail": "UploadModal" },
+        { "id": "4.2", "action": "上传图片(正文插图)", "trigger": "媒体库选择器内→上传", "mode": "modal", "detail": "UploadModal" }
+      ],
+      "maxDepth": "L4",
+      "totalL2": 8,
+      "totalL3": 6,
+      "totalL4": 2
+    },
+
+    {
+      "pageName": "导师管理",
+      "route": "/admin/content/instructors",
+      "navGroup": "内容管理",
+      "level": "L1",
+      "scope": "v1",
+      "htmlFiles": ["instructors.html"],
+      "l1Spec": {
+        "pageLayout": "顶部栏(搜索框+'+添加导师') + 表格 + 底部(分页器10条/页)",
+        "tableColumns": [
+          { "name": "头像", "interaction": "圆形缩略图40×40,点击打开编辑抽屉" },
+          { "name": "姓名(中/英)", "interaction": "中文名(粗体)+英文小字,点击打开编辑抽屉" },
+          { "name": "资质头衔", "interaction": "超出宽度截断+省略号" },
+          { "name": "擅长领域", "interaction": "多标签Badge横排,最多3个+'+N'" },
+          { "name": "状态", "interaction": "Badge,点击内联下拉切换" },
+          { "name": "排序", "interaction": "数字权重,可内联编辑数字回车保存" },
+          { "name": "操作", "interaction": "编辑/删除" }
+        ],
+        "deleteConstraint": "删除前检查引用(课程/首页导师区),有引用则弹窗提示",
+        "dataStates": {
+          "loading": "表格骨架屏",
+          "empty": "'暂无导师'+'添加第一位导师'按钮",
+          "error": "错误提示+重试"
+        }
+      },
+      "l2Interactions": [
+        { "id": "2.1", "action": "新建导师", "trigger": "'+添加导师'按钮", "mode": "right-drawer", "detail": "空表单抽屉" },
+        { "id": "2.2", "action": "编辑导师", "trigger": "点击行/编辑按钮", "mode": "right-drawer", "detail": "表单预填数据" },
+        { "id": "2.3", "action": "头像替换", "trigger": "点击头像", "mode": "modal", "detail": "→L3媒体库选择器,选择后即时替换" },
+        { "id": "2.4", "action": "状态切换", "trigger": "点击状态Badge", "mode": "inline-dropdown", "detail": "草稿/已发布/已归档" },
+        { "id": "2.5", "action": "删除导师", "trigger": "'删除'按钮", "mode": "modal", "detail": "引用检查+确认弹窗" }
+      ],
+      "l2EditPageSpec": {
+        "mode": "right-drawer",
+        "fieldCount": 9,
+        "fieldBlocks": [
+          { "blockName": "基本信息", "fields": ["头像(媒体库选择器,建议1:1)", "姓名(中/英)", "资质头衔(中/英)"] },
+          { "blockName": "个人介绍", "fields": ["个人简介(中/英,20-200字)", "擅长领域(标签多选9项)", "教学风格(中)", "个人故事(Markdown)"] },
+          { "blockName": "展示设置", "fields": ["排序权重(数字0-999)", "状态(下拉:发布/草稿/归档)"] }
+        ],
+        "specialtyOptions": ["体态矫正", "孕产康复", "器械训练", "运动损伤康复", "脊柱侧弯", "内脏筋膜", "骨盆修复", "圆肩驼背", "产后恢复"]
+      },
+      "l3Interactions": [
+        { "id": "3.1", "action": "媒体库选择器", "trigger": "头像'选择/上传'", "mode": "modal", "detail": "通用MediaSelector" }
+      ],
+      "l4Interactions": [
+        { "id": "4.1", "action": "上传图片", "trigger": "媒体库选择器→上传", "mode": "modal", "detail": "UploadModal" }
+      ],
+      "maxDepth": "L4",
+      "totalL2": 5,
+      "totalL3": 1,
+      "totalL4": 1
+    },
+
+    {
+      "pageName": "客户见证",
+      "route": "/admin/content/testimonials",
+      "navGroup": "内容管理",
+      "level": "L1",
+      "scope": "v1",
+      "htmlFiles": ["testimonials.html"],
+      "l1Spec": {
+        "pageLayout": "顶部栏(搜索框+'+添加见证') + 表格 + 底部(分页器10条/页)",
+        "tableColumns": [
+          { "name": "头像", "interaction": "圆形缩略图(或首字),点击打开编辑抽屉" },
+          { "name": "客户姓名", "interaction": "文本,点击打开编辑抽屉" },
+          { "name": "评语摘要", "interaction": "前40字+'...',点击打开编辑抽屉" },
+          { "name": "标签", "interaction": "Badge横排" },
+          { "name": "状态", "interaction": "Badge,点击内联下拉切换" },
+          { "name": "排序", "interaction": "数字,可内联编辑" },
+          { "name": "操作", "interaction": "编辑/删除" }
+        ],
+        "dataStates": {
+          "loading": "表格骨架屏",
+          "empty": "'暂无客户见证'+'添加第一条见证'",
+          "error": "错误提示+重试"
+        }
+      },
+      "l2Interactions": [
+        { "id": "2.1", "action": "新建见证", "trigger": "'+添加见证'按钮", "mode": "right-drawer", "detail": "空表单抽屉" },
+        { "id": "2.2", "action": "编辑见证", "trigger": "点击行/编辑", "mode": "right-drawer", "detail": "预填数据" },
+        { "id": "2.3", "action": "删除见证", "trigger": "'删除'按钮", "mode": "modal", "detail": "确认弹窗:不可撤销" },
+        { "id": "2.4", "action": "状态切换", "trigger": "点击状态Badge", "mode": "inline-dropdown", "detail": "草稿/已发布" }
+      ],
+      "l2EditPageSpec": {
+        "mode": "right-drawer",
+        "fieldCount": 6,
+        "fields": [
+          { "name": "客户姓名", "required": true },
+          { "name": "客户头像", "required": false },
+          { "name": "评语内容(中)", "required": true },
+          { "name": "评语内容(英)", "required": false },
+          { "name": "标签(产后修复/体态矫正/减脂塑形/器械训练)", "required": false },
+          { "name": "排序权重(0-999)", "required": false },
+          { "name": "状态(已发布/草稿)", "required": true }
+        ]
+      },
+      "l3Interactions": [
+        { "id": "3.1", "action": "媒体库选择器(头像)", "trigger": "头像'选择'", "mode": "modal", "detail": "通用MediaSelector" }
+      ],
+      "l4Interactions": [
+        { "id": "4.1", "action": "上传图片", "trigger": "媒体库选择器→上传", "mode": "modal", "detail": "UploadModal" }
+      ],
+      "maxDepth": "L4",
+      "totalL2": 4,
+      "totalL3": 1,
+      "totalL4": 1
+    },
+
+    {
+      "pageName": "首页配置",
+      "route": "/admin/pages/homepage",
+      "navGroup": "页面配置",
+      "level": "L1",
+      "scope": "v1",
+      "htmlFiles": ["homepage-config.html"],
+      "l1Spec": {
+        "pageLayout": "顶部栏('首页配置'+'保存配置'按钮) + 8个板块的拖拽排序列表(手柄+板块名+开关+编辑按钮)",
+        "sections": [
+          { "name": "Hero区", "locked": true, "defaultVisible": true, "draggable": false, "scope": "v1" },
+          { "name": "品牌宣言", "locked": false, "defaultVisible": true, "draggable": true, "scope": "v2" },
+          { "name": "课程展示", "locked": false, "defaultVisible": true, "draggable": true, "scope": "v2" },
+          { "name": "导师团队", "locked": false, "defaultVisible": true, "draggable": true, "scope": "v2" },
+          { "name": "客户见证", "locked": false, "defaultVisible": true, "draggable": true, "scope": "v2" },
+          { "name": "文化影响", "locked": false, "defaultVisible": true, "draggable": true, "scope": "v2" },
+          { "name": "Q&A入口", "locked": false, "defaultVisible": true, "draggable": true, "scope": "v2" },
+          { "name": "知识库入口", "locked": false, "defaultVisible": true, "draggable": true, "scope": "v2" }
+        ],
+        "toggleBehavior": "关闭弹窗确认,打开无确认",
+        "dataStates": {
+          "loading": "板块列表骨架屏+保存按钮disabled",
+          "error": "'加载首页配置失败'+重试"
+        }
+      },
+      "l2Interactions": [
+        { "id": "2.1", "action": "Hero区编辑", "trigger": "板块'编辑'按钮", "mode": "right-drawer", "detail": "10字段:标签/主标题/副标题/CTA×2/社交证明/背景图/漂浮标签" },
+        { "id": "2.2", "action": "品牌宣言编辑", "trigger": "板块'编辑'按钮", "mode": "right-drawer", "detail": "6字段:标签/标题/正文(中/英)/引用(中/英)" },
+        { "id": "2.3", "action": "课程展示编辑", "trigger": "板块'编辑'按钮", "mode": "right-drawer", "detail": "7字段:标签(中/英)/标题(中/英)/'查看全部'文字/展示课程(多选)/最多显示数" },
+        { "id": "2.4", "action": "导师团队编辑", "trigger": "板块'编辑'按钮", "mode": "right-drawer", "detail": "4字段:标签(中/英)/标题(中/英)/展示导师(多选)/最多显示数" },
+        { "id": "2.5", "action": "客户见证编辑", "trigger": "板块'编辑'按钮", "mode": "right-drawer", "detail": "4字段:标签(中/英)/标题(中/英)/展示见证(多选)/最多显示数" },
+        { "id": "2.6", "action": "文化影响编辑", "trigger": "板块'编辑'按钮", "mode": "right-drawer", "detail": "8字段:标签(中/英)/标题(中/英)/正文(中/英)/背景图" },
+        { "id": "2.7", "action": "Q&A入口编辑", "trigger": "板块'编辑'按钮", "mode": "right-drawer", "detail": "4字段:标签(中/英)/标题(中/英)/CTA文字/展示问答(多选)/展示条数" },
+        { "id": "2.8", "action": "知识库入口编辑", "trigger": "板块'编辑'按钮", "mode": "right-drawer", "detail": "4字段:标签(中/英)/标题(中/英)/展示文章(多选)/展示条数" }
+      ],
+      "l3Interactions": [
+        { "id": "3.1", "action": "媒体库选择器(Hero背景)", "trigger": "抽屉内'背景图'", "mode": "modal", "detail": "通用MediaSelector" },
+        { "id": "3.2", "action": "媒体库选择器(文化影响背景)", "trigger": "抽屉内'背景图'", "mode": "modal", "detail": "通用MediaSelector" },
+        { "id": "3.3", "action": "课程选择器", "trigger": "'展示课程'多选", "mode": "modal", "detail": "ContentPicker搜索课程+多选" },
+        { "id": "3.4", "action": "问答选择器", "trigger": "'展示问答'多选", "mode": "modal", "detail": "ContentPicker搜索问答+多选" },
+        { "id": "3.5", "action": "文章选择器", "trigger": "'展示文章'多选", "mode": "modal", "detail": "ContentPicker搜索文章+多选" },
+        { "id": "3.6", "action": "关闭板块确认", "trigger": "Toggle关闭", "mode": "modal", "detail": "'关闭后首页将不显示该板块'" }
+      ],
+      "l4Interactions": [],
+      "maxDepth": "L3",
+      "totalL2": 8,
+      "totalL3": 6,
+      "totalL4": 0
+    },
+
+    {
+      "pageName": "导航与页脚",
+      "route": "/admin/pages/navigation",
+      "navGroup": "页面配置",
+      "level": "L1",
+      "scope": "v1",
+      "htmlFiles": ["navigation.html"],
+      "l1Spec": {
+        "pageLayout": "顶部栏('导航与页脚配置'+'保存配置') + 导航区(5项排序列表+CTA按钮配置) + 页脚区(品牌描述+社交链接×4+导航文本+联系方式+地址+底部栏)",
+        "navItems": 5,
+        "navItemFields": ["显示名称", "链接目标(下拉)", "可见性(开关)", "新窗口(开关)"],
+        "ctaButtonFields": ["按钮文字(默认'联系我们')", "动作类型(微信/电话/外部链接)", "动作值"],
+        "footerSections": [
+          { "sectionName": "品牌描述", "fields": ["品牌名称", "品牌简介"] },
+          { "sectionName": "社交链接", "fields": ["美团URL", "微信视频号URL", "抖音URL", "小红书URL"] },
+          { "sectionName": "快速导航", "fields": ["导航标题(中)", "导航标题(英)"] },
+          { "sectionName": "联系方式与地址", "fields": ["联系标题", "微信号", "微信二维码(媒体库)", "地址(中/英)", "地铁提示(中/英)", "联系电话"] },
+          { "sectionName": "底部栏", "fields": ["版权文字(支持{year})", "ICP备案号", "隐私政策链接", "服务条款链接"] }
+        ],
+        "saveBehavior": "PUT+Toast'导航与页脚已保存'"
+      },
+      "l2Interactions": [
+        { "id": "2.1", "action": "导航项编辑", "trigger": "点击导航项编辑", "mode": "right-drawer", "detail": "4字段表单" },
+        { "id": "2.2", "action": "导航项排序", "trigger": "拖拽", "mode": "inline-drag", "detail": "🟡v2拖拽排序" },
+        { "id": "2.3", "action": "CTA按钮编辑", "trigger": "点击CTA配置", "mode": "right-drawer", "detail": "3字段表单" },
+        { "id": "2.4", "action": "微信二维码选择", "trigger": "点击二维码字段", "mode": "modal", "detail": "→L3媒体库选择器" }
+      ],
+      "l3Interactions": [
+        { "id": "3.1", "action": "媒体库选择器", "trigger": "'微信二维码'字段", "mode": "modal", "detail": "通用MediaSelector" }
+      ],
+      "l4Interactions": [
+        { "id": "4.1", "action": "上传图片", "trigger": "媒体库选择器→上传", "mode": "modal", "detail": "UploadModal" }
+      ],
+      "maxDepth": "L4",
+      "totalL2": 4,
+      "totalL3": 1,
+      "totalL4": 1
+    },
+
+    {
+      "pageName": "媒体库",
+      "route": "/admin/media",
+      "navGroup": "媒体库",
+      "level": "L1",
+      "scope": "v1",
+      "htmlFiles": ["media.html"],
+      "l1Spec": {
+        "pageLayout": "顶部栏(搜索框+'+上传图片') + Tab筛选(全部/最近30天/未使用/已归档) + 图片网格(缩略图+文件名+尺寸+引用标记) + 底部(分页器20张/页)",
+        "fileConstraints": {
+          "allowedFormats": ["JPG", "PNG", "WebP"],
+          "maxFileSize": "10MB",
+          "autoProcessing": "上传后自动生成3尺寸缩略图(原始/800w/400w)+WebP转换",
+          "fileNaming": "保留原始名,重名自动追加序号"
+        },
+        "imageCardElements": ["缩略图(正方形裁剪)", "文件名(超20字符截断)", "引用标记('未使用'角标)", "点击→右侧抽屉详情"],
+        "dataStates": {
+          "loading": "网格骨架屏",
+          "empty": "空状态提示",
+          "error": "错误提示+重试"
+        }
+      },
+      "l2Interactions": [
+        { "id": "2.1", "action": "上传图片", "trigger": "'+上传图片'按钮", "mode": "modal", "detail": "拖拽/选择+alt文本+压缩选项+进度条;批量≤10张" },
+        { "id": "2.2", "action": "图片详情", "trigger": "点击图片", "mode": "right-drawer", "detail": "大图预览+元数据(文件名/大小/尺寸/日期/alt/格式)+引用位置列表+操作按钮(替换/删除/下载原图)" },
+        { "id": "2.3", "action": "替换图片", "trigger": "详情中'替换'", "mode": "modal", "detail": "'新图替换所有引用'+选择文件+替换;旧图保留30天" },
+        { "id": "2.4", "action": "删除图片", "trigger": "详情中'删除'", "mode": "modal", "detail": "有引用→拒绝;无引用→确认删除,30天回收站可恢复" },
+        { "id": "2.5", "action": "归档/取消归档", "trigger": "详情中'归档'", "mode": "toggle", "detail": "🟡v2:移入'已归档'Tab,不参与选择器搜索" },
+        { "id": "2.6", "action": "媒体库选择器", "trigger": "其他页面调用", "mode": "modal", "detail": "搜索+单选+确认,回填到调用方图片字段" }
+      ],
+      "l3Interactions": [
+        { "id": "3.1", "action": "替换确认→上传", "trigger": "替换弹窗中'选择文件'", "mode": "upload-inline", "detail": "内嵌上传区" },
+        { "id": "3.2", "action": "图片引用搜索", "trigger": "详情中搜索引用", "mode": "inline", "detail": "内联搜索" }
+      ],
+      "l4Interactions": [
+        { "id": "4.1", "action": "替换流程中的上传", "trigger": "替换弹窗内上传", "mode": "upload", "detail": "内嵌于L3替换弹窗" }
+      ],
+      "maxDepth": "L4",
+      "totalL2": 6,
+      "totalL3": 2,
+      "totalL4": 1
+    },
+
+    {
+      "pageName": "Q&A 审核",
+      "route": "/admin/review/qa",
+      "navGroup": "审核中心",
+      "level": "L1",
+      "scope": "v1",
+      "htmlFiles": ["qa-review.html"],
+      "l1Spec": {
+        "pageLayout": "顶部栏('Q&A审核'+状态筛选) + 待审列表(提问者/问题摘要/联系方式/提交时间/状态/操作) + 底部(批量操作栏)",
+        "tableColumns": [
+          { "name": "提问者", "interaction": "姓名或'匿名'" },
+          { "name": "问题摘要", "interaction": "前50字+'...'" },
+          { "name": "联系方式", "interaction": "微信/手机或'—'" },
+          { "name": "提交时间", "interaction": "YYYY-MM-DD HH:mm" },
+          { "name": "状态", "interaction": "Badge:待处理/已采纳/已拒绝" },
+          { "name": "操作", "interaction": "详情" }
+        ],
+        "dataStates": {
+          "loading": "列表骨架屏",
+          "empty": "'暂无待审核提问✅'",
+          "error": "错误提示+重试"
+        }
+      },
+      "l2Interactions": [
+        { "id": "2.1", "action": "审核详情", "trigger": "点击行", "mode": "right-drawer", "detail": "提问者信息+提问内容+相似已有问答列表(标题关键词匹配前5条)" },
+        { "id": "2.2", "action": "采纳并编辑", "trigger": "详情中按钮", "mode": "route-jump", "detail": "→ /admin/content/qa/new?question={原文}&source=user(预填来源)" },
+        { "id": "2.3", "action": "合并到已有", "trigger": "详情中按钮", "mode": "modal", "detail": "→L3搜索目标问答+选择合并方式(补充答案/仅关联)" },
+        { "id": "2.4", "action": "拒绝", "trigger": "详情中按钮", "mode": "modal", "detail": "→L3选择原因(内容重复/非普拉提范畴/信息不足/其他)+可选备注" }
+      ],
+      "l3Interactions": [
+        { "id": "3.1", "action": "选择合并目标", "trigger": "'合并到已有'", "mode": "modal", "detail": "搜索已有问答+选择目标+合并方式选择+确认" },
+        { "id": "3.2", "action": "拒绝原因", "trigger": "'拒绝'", "mode": "modal", "detail": "选择原因+可选备注+标记拒绝+可选通知提问者" },
+        { "id": "3.3", "action": "跳转新建", "trigger": "'采纳并编辑'", "mode": "route-jump", "detail": "携带URL参数?question=xxx&source=user" }
+      ],
+      "l4Interactions": [
+        { "id": "4.1", "action": "合并确认弹窗", "trigger": "合并目标选择后", "mode": "modal", "detail": "确认将用户提问合并到目标问答+合并方式描述" }
+      ],
+      "maxDepth": "L4",
+      "totalL2": 4,
+      "totalL3": 3,
+      "totalL4": 1
+    },
+
+    {
+      "pageName": "翻译审核",
+      "route": "/admin/review/translations",
+      "navGroup": "审核中心",
+      "level": "L1",
+      "scope": "v2",
+      "htmlFiles": [],
+      "l1Spec": {
+        "pageLayout": "顶部栏('翻译审核'+状态下拉+内容类型筛选) + 中英对照列表 + 底部(批量操作)",
+        "tableColumns": [
+          { "name": "来源", "interaction": "课程/Q&A/文章名称" },
+          { "name": "内容类型", "interaction": "Badge:课程/Q&A/文章" },
+          { "name": "中文片段", "interaction": "前40字+'...'" },
+          { "name": "英文片段", "interaction": "前40字+'...' 或 '—'(空)" },
+          { "name": "状态", "interaction": "Badge:待校对/已校对/已通过" },
+          { "name": "操作", "interaction": "编辑" }
+        ],
+        "generationRule": "中文字段有值但英文字段为空时自动生成待校对记录"
+      },
+      "l2Interactions": [
+        { "id": "2.1", "action": "翻译编辑", "trigger": "点击行", "mode": "right-drawer", "detail": "左栏中文原文(只读)+右栏英文译文(可编辑)" },
+        { "id": "2.2", "action": "批量翻译", "trigger": "'批量翻译'按钮", "mode": "modal", "detail": "选择范围(全部/指定类型/当前筛选)+确认→后台任务→Toast" }
+      ],
+      "l3Interactions": [
+        { "id": "3.1", "action": "批量翻译确认", "trigger": "'批量翻译'按钮", "mode": "modal", "detail": "范围选择+确认" },
+        { "id": "3.2", "action": "通过确认", "trigger": "'通过'按钮", "mode": "modal", "detail": "确认通过翻译" }
+      ],
+      "l4Interactions": [],
+      "maxDepth": "L3",
+      "totalL2": 2,
+      "totalL3": 2,
+      "totalL4": 0
+    },
+
+    {
+      "pageName": "发布中心",
+      "route": "/admin/publish",
+      "navGroup": "发布中心",
+      "level": "L1",
+      "scope": "v1",
+      "htmlFiles": ["publish.html"],
+      "l1Spec": {
+        "pageLayout": "发布按钮区('发布到线上'+上次发布时间戳) + 发布前检查(5项) + 部署历史表格(最近10次)",
+        "preflightChecks": [
+          { "check": "内容变更(N条未发布)", "passCondition": "0条→✅", "failIndicator": "ℹ️有变更" },
+          { "check": "Schema覆盖(FAQ/Article/Course)", "passCondition": "全部达标→✅", "failIndicator": "⚠️有缺口" },
+          { "check": "翻译缺失(N条待校对)", "passCondition": "0→✅", "failIndicator": "⚠️建议处理" },
+          { "check": "图片引用(全部有效/有失效)", "passCondition": "全部有效→✅", "failIndicator": "❌阻止发布" },
+          { "check": "sitemap/llms(将自动更新)", "passCondition": "ℹ️始终显示" }
+        ],
+        "deployHistoryColumns": ["版本号", "发布时间", "操作人", "状态(构建中/成功/失败)", "变更摘要", "操作(查看详情)"],
+        "publishButtonBehavior": {
+          "noChanges": "灰置+tooltip'没有需要发布的内容变更'",
+          "brokenImageRefs": "灰置+tooltip'请先修复失效的图片引用'",
+          "normal": "可点击→弹窗确认→POST->Toast->跳转版本历史"
+        }
+      },
+      "l2Interactions": [
+        { "id": "2.1", "action": "确认发布", "trigger": "'发布到线上'按钮", "mode": "modal", "detail": "变更摘要+⚠️提示+确认/取消" },
+        { "id": "2.2", "action": "发布结果", "trigger": "确认发布后", "mode": "route-jump", "detail": "跳转/admin/history" },
+        { "id": "2.3", "action": "发布详情", "trigger": "点击部署历史行", "mode": "route-jump", "detail": "跳转/admin/history对应版本" }
+      ],
+      "l3Interactions": [],
+      "l4Interactions": [],
+      "maxDepth": "L2",
+      "totalL2": 3,
+      "totalL3": 0,
+      "totalL4": 0
+    },
+
+    {
+      "pageName": "站点设置",
+      "route": "/admin/settings/site",
+      "navGroup": "系统设置",
+      "level": "L1",
+      "scope": "v1",
+      "htmlFiles": ["site-settings.html"],
+      "l1Spec": {
+        "pageLayout": "6组表单(同页面滚动查看)+'保存设置'按钮",
+        "formGroups": [
+          { "groupName": "站点名称", "fields": ["站点名称(中)", "站点名称(英)"] },
+          { "groupName": "联系方式", "fields": ["联系电话(11位手机号)", "微信号", "微信公众号名称"] },
+          { "groupName": "地址与交通", "fields": ["地址(中/英)", "地铁提示(中/英)"] },
+          { "groupName": "微信二维码", "fields": ["微信二维码(媒体库选择器)"] },
+          { "groupName": "社交与备案", "fields": ["美团链接", "微信视频号链接", "抖音链接", "小红书链接", "ICP备案号", "OG默认图(媒体库)"] },
+          { "groupName": "页脚默认文本", "fields": ["版权文字(支持{year})", "隐私政策链接", "服务条款链接"] }
+        ],
+        "saveBehavior": "PUT+Toast'站点设置已保存';未保存离开弹窗确认",
+        "dataStates": {
+          "loading": "表单骨架屏",
+          "error": "'加载设置失败'+重试"
+        }
+      },
+      "l2Interactions": [
+        { "id": "2.1", "action": "微信二维码→媒体库", "trigger": "图片字段", "mode": "modal", "detail": "→L3媒体库选择器" },
+        { "id": "2.2", "action": "OG图片→媒体库", "trigger": "图片字段", "mode": "modal", "detail": "→L3媒体库选择器" }
+      ],
+      "l3Interactions": [
+        { "id": "3.1", "action": "媒体库选择器", "trigger": "点击图片字段", "mode": "modal", "detail": "通用MediaSelector" }
+      ],
+      "l4Interactions": [],
+      "maxDepth": "L3",
+      "totalL2": 2,
+      "totalL3": 1,
+      "totalL4": 0
+    },
+
+    {
+      "pageName": "SEO & GEO",
+      "route": "/admin/settings/seo-geo",
+      "navGroup": "系统设置",
+      "level": "L1",
+      "scope": "v1",
+      "htmlFiles": ["seo-geo.html"],
+      "l1Spec": {
+        "pageLayout": "4个区块:全局SEO模板 + Schema开关(5种) + sitemap/llms生成 + 🟡v2 GEO关键词追踪表",
+        "seoTemplateFields": ["全局标题模板(支持{page_title}/{site_name})", "全局描述", "OG默认图"],
+        "schemaSwitches": [
+          { "name": "FAQPage", "page": "Q&A页面", "default": "on", "scope": "v1" },
+          { "name": "Article", "page": "知识库文章", "default": "on", "scope": "v1" },
+          { "name": "Course", "page": "课程详情", "default": "on", "scope": "v1" },
+          { "name": "Organization", "page": "全站", "default": "on", "scope": "v1" },
+          { "name": "BreadcrumbList", "page": "知识库详情页", "default": "auto", "scope": "v1" }
+        ],
+        "sitemapSection": {
+          "items": ["sitemap.xml", "llms.txt", "llms-full.txt"],
+          "action": "重新生成按钮→弹窗复选框选择目标→确认→Toast"
+        },
+        "geoKeywordTable": {
+          "scope": "v2",
+          "columns": ["关键词", "目标页面(下拉)", "优先级(P0/P1/P2 Badge)", "覆盖状态(已覆盖/待覆盖/需优化)", "备注", "操作(编辑/删除)"],
+          "addDialog": "关键词/目标页面/优先级/覆盖状态/备注"
+        },
+        "dataStates": {
+          "loading": "表单骨架屏",
+          "error": "错误提示+重试"
+        }
+      },
+      "l2Interactions": [
+        { "id": "2.1", "action": "Schema预览", "trigger": "👁预览图标", "mode": "right-drawer", "detail": "JSON-LD格式化+复制" },
+        { "id": "2.2", "action": "重新生成sitemap/llms", "trigger": "'重新生成'按钮", "mode": "modal", "detail": "复选框选择目标+确认触发" },
+        { "id": "2.3", "action": "添加/编辑关键词", "trigger": "'+添加'/编辑按钮", "mode": "modal", "detail": "🟡v2:关键词表单弹窗" },
+        { "id": "2.4", "action": "删除关键词", "trigger": "'删除'按钮", "mode": "modal", "detail": "🟡v2:确认删除" }
+      ],
+      "l3Interactions": [
+        { "id": "3.1", "action": "Schema JSON预览", "trigger": "抽屉内", "mode": "inline-code", "detail": "内联代码块" },
+        { "id": "3.2", "action": "sitemap生成选择", "trigger": "弹窗内", "mode": "checkbox-confirm", "detail": "复选框+确认" },
+        { "id": "3.3", "action": "关键词表单", "trigger": "弹窗内", "mode": "form-in-modal", "detail": "5字段表单" }
+      ],
+      "l4Interactions": [],
+      "maxDepth": "L3",
+      "totalL2": 4,
+      "totalL3": 3,
+      "totalL4": 0
+    },
+
+    {
+      "pageName": "版本与日志",
+      "route": "/admin/history",
+      "navGroup": "版本历史",
+      "level": "L1",
+      "scope": "v1",
+      "htmlFiles": ["history.html"],
+      "l1Spec": {
+        "pageLayout": "版本列表(自增版本号+时间+操作人+触发方式+变更摘要+操作按钮)",
+        "tableColumns": [
+          { "name": "版本", "interaction": "v12(自增)" },
+          { "name": "时间", "interaction": "YYYY-MM-DD HH:mm" },
+          { "name": "操作人", "interaction": "管理员用户名" },
+          { "name": "触发方式", "interaction": "手动发布/自动备份/回滚恢复" },
+          { "name": "变更摘要", "interaction": "'课程1条(编辑)+Q&A2条(新增)'" },
+          { "name": "操作", "interaction": "查看/回滚" }
+        ],
+        "dataStates": {
+          "loading": "列表骨架屏",
+          "empty": "'暂无版本记录'",
+          "error": "错误提示+重试"
+        }
+      },
+      "l2Interactions": [
+        { "id": "2.1", "action": "版本详情", "trigger": "'查看'按钮", "mode": "right-drawer", "detail": "版本号+时间+操作人+完整变更摘要+回滚按钮" },
+        { "id": "2.2", "action": "回滚确认", "trigger": "'回滚'按钮", "mode": "modal", "detail": "列出将撤销的变更+警告'可再次回滚撤销'→取消/确认" }
+      ],
+      "l3Interactions": [
+        { "id": "3.1", "action": "回滚确认弹窗", "trigger": "抽屉内'回滚到此版本'", "mode": "modal", "detail": "撤销变更列表+确认/取消" }
+      ],
+      "l4Interactions": [],
+      "maxDepth": "L3",
+      "totalL2": 2,
+      "totalL3": 1,
+      "totalL4": 0
+    }
+  ],
+
+  "interactionModes": {
+    "types": [
+      {
+        "mode": "full-page-jump",
+        "description": "全页路由跳转",
+        "useCondition": "字段>15个或需要独立页面结构",
+        "typicalScenes": ["课程新建/编辑(18字段)", "Q&A新建/编辑(11字段)", "知识库新建/编辑(13字段三栏)"]
+      },
+      {
+        "mode": "right-drawer",
+        "description": "右侧抽屉",
+        "useCondition": "字段6-15个",
+        "typicalScenes": ["导师编辑(9字段)", "首页板块编辑(每板块4-10字段)", "审核详情", "版本详情", "翻译编辑"]
+      },
+      {
+        "mode": "modal",
+        "description": "居中弹窗",
+        "useCondition": "字段≤5个/确认操作/选择器",
+        "typicalScenes": ["删除确认", "复制确认", "发布确认", "取消确认", "媒体库选择器", "内容选择器", "关键词编辑"]
+      },
+      {
+        "mode": "inline-expand",
+        "description": "内联展开/下拉",
+        "useCondition": "单字段快改",
+        "typicalScenes": ["状态切换(草稿/发布/归档)", "Tag修改", "分类修改", "排序权重编辑"]
+      },
+      {
+        "mode": "bottom-panel",
+        "description": "底部面板",
+        "useCondition": "左右对比视图或长内容",
+        "typicalScenes": ["版本历史面板(课程编辑页)"]
+      }
+    ],
+    "depthResetRule": "路由跳转到新L1页面→深度重置(不累加)",
+    "modalStackRule": "弹窗/抽屉/面板叠加→深度+1",
+    "toastRule": "Toast不参与层深计算",
+    "deepestChain": "L1课程管理→L2编辑课程→L3媒体库选择器→L4上传图片"
+  },
+
+  "commonComponents": [
+    {
+      "name": "MediaSelector (媒体库选择器)",
+      "componentId": "D.1",
+      "level": "L3",
+      "mode": "modal",
+      "callers": ["课程封面", "Q&A/Markdown插入图片", "知识库封面/Markdown", "导师头像", "客户见证头像", "导航页脚二维码", "站点设置二维码/OG图", "首页Hert背景"],
+      "generatesL4": true,
+      "l4Child": "UploadModal",
+      "features": ["图片网格(虚拟滚动)", "搜索", "上传按钮(→L4)", "单选确认"]
+    },
+    {
+      "name": "ContentPicker (内容选择器)",
+      "componentId": "D.2",
+      "level": "L3",
+      "mode": "modal",
+      "callers": ["知识库编辑(相关文章/相关Q&A)", "首页配置(课程区/Q&A入口/知识库入口)"],
+      "generatesL4": false,
+      "features": ["搜索", "多选列表", "已选中前置"]
+    },
+    {
+      "name": "ConfirmModal (确认弹窗)",
+      "componentId": "D.3",
+      "level": "L3或L4(取决于调用方)",
+      "mode": "modal",
+      "callers": ["所有编辑页(发布/取消/删除/复制/回滚)"],
+      "generatesL4": false,
+      "features": ["标题+说明+风险提示", "取消+确认按钮(危险=Destructive,普通=Primary)"]
+    },
+    {
+      "name": "UploadModal (上传弹窗)",
+      "componentId": "D.4",
+      "level": "L4",
+      "mode": "modal",
+      "callers": ["媒体库选择器内", "媒体库L1页上传按钮"],
+      "generatesL4": false,
+      "features": ["拖拽/选择文件(≤10张)", "alt文本输入", "压缩选项(默认WebP 85%)", "独立进度条", "失败不影响其他"]
+    }
+  ],
+
+  "commonUIComponents": [
+    { "name": "Sidebar", "variants": 1, "description": "侧边栏导航,Logo区+导航菜单+用户区" },
+    { "name": "TopBar", "variants": 1, "description": "面包屑+页面级操作按钮" },
+    { "name": "KPI Card", "variants": 1, "description": "单条统计数值+标签+变化趋势" },
+    { "name": "Badge", "variants": 4, "description": "Published/Review/Draft/Success" },
+    { "name": "Data Table", "variants": 1, "description": "表头+行+多选+排序" },
+    { "name": "Button", "variants": 4, "description": "Primary/Accent/Outline/Destructive" },
+    { "name": "Pagination", "variants": 1, "description": "分页控件" },
+    { "name": "Toggle Row", "variants": 1, "description": "标题+开关" },
+    { "name": "Form Field", "variants": 1, "description": "标签+输入控件" },
+    { "name": "Filter Bar", "variants": 1, "description": "搜索+筛选标签+状态下拉" },
+    { "name": "Version Card", "variants": 1, "description": "时间+操作人+变更摘要" },
+    { "name": "Media Card", "variants": 1, "description": "缩略图+文件名+尺寸+引用信息" },
+    { "name": "Content Picker", "variants": 1, "description": "搜索+多选列表" }
+  ],
+
+  "v1vsV2Scope": {
+    "defaultRule": "所有页面/字段/L2交互默认v1,除非明确标注🟡v2",
+    "judgmentCriteria": "v1=网站能上线,内容增删改查,Schema/sitemap生成,发布执行; v2=管理效率提升",
+    "phases": [
+      {
+        "phase": 1,
+        "name": "核心内容CRUD",
+        "scope": "v1",
+        "pages": [
+          { "pageName": "课程管理", "route": "/admin/content/courses", "v1Functions": ["列表+搜索+筛选", "新建/编辑/删除/复制", "状态切换+状态机", "封面图+媒体库", "前台预览+复制链接"], "v2Deferred": ["拖拽排序", "批量操作"] },
+          { "pageName": "Q&A管理", "route": "/admin/content/qa", "v1Functions": ["列表+Tag筛选", "新建/编辑/删除/复制", "状态切换", "Schema预览+前台预览", "复制链接"], "v2Deferred": ["批量操作"] },
+          { "pageName": "知识库管理", "route": "/admin/content/knowledge", "v1Functions": ["列表+筛选", "新建/编辑/删除/复制", "Markdown编辑器", "封面选择+替换", "30s自动保存", "前台预览"], "v2Deferred": ["批量操作", "相关文章/Q&A选择器"] },
+          { "pageName": "导师管理", "route": "/admin/content/instructors", "v1Functions": ["列表", "抽屉新建/编辑", "头像选择(媒体库)", "状态切换", "引用检查删除"], "v2Deferred": [] },
+          { "pageName": "客户见证", "route": "/admin/content/testimonials", "v1Functions": ["列表", "抽屉新建/编辑", "头像选择", "状态切换"], "v2Deferred": [] },
+          { "pageName": "媒体库", "route": "/admin/media", "v1Functions": ["上传+浏览+搜索", "图片详情", "替换+删除(引用阻止)", "缩略图自动生成"], "v2Deferred": ["归档", "30天回收站"] },
+          { "pageName": "Dashboard", "route": "/admin/dashboard", "v1Functions": ["KPI卡片4张", "待办队列3类", "GEO健康4项指标", "最近更新5条", "快捷入口5个"], "v2Deferred": [] }
+        ]
+      },
+      {
+        "phase": 2,
+        "name": "页面配置+审核+发布",
+        "scope": "v1",
+        "pages": [
+          { "pageName": "首页配置", "route": "/admin/pages/homepage", "v1Functions": ["8板块开关+编辑抽屉(每板块)", "媒体库选择器"], "v2Deferred": ["板块拖拽排序"] },
+          { "pageName": "导航与页脚", "route": "/admin/pages/navigation", "v1Functions": ["导航项编辑", "CTA按钮配置", "页脚全字段(品牌/社交/二维码/地址/版权)"], "v2Deferred": ["导航项拖拽排序"] },
+          { "pageName": "Q&A审核", "route": "/admin/review/qa", "v1Functions": ["待审列表", "审核详情抽屉", "三路分流(采纳/合并/拒绝)", "相似问答匹配"], "v2Deferred": [] },
+          { "pageName": "发布中心", "route": "/admin/publish", "v1Functions": ["发布前检查5项", "确认发布弹窗", "部署历史表格"], "v2Deferred": [] },
+          { "pageName": "站点设置", "route": "/admin/settings/site", "v1Functions": ["6组表单(名称/联系/地址/二维码/社交备案/页脚)"], "v2Deferred": [] },
+          { "pageName": "SEO&GEO", "route": "/admin/settings/seo-geo", "v1Functions": ["SEO模板", "4Schema开关+预览", "sitemap/llms生成"], "v2Deferred": ["GEO关键词追踪表"] },
+          { "pageName": "版本历史", "route": "/admin/history", "v1Functions": ["版本列表", "变更摘要", "版本详情抽屉", "回滚确认"], "v2Deferred": [] }
+        ]
+      },
+      {
+        "phase": 3,
+        "name": "v2增强功能",
+        "scope": "v2",
+        "features": [
+          { "scope": "课程/Q&A/知识库", "feature": "批量操作(批量发布/批量删除)" },
+          { "scope": "课程管理", "feature": "课程拖拽排序" },
+          { "scope": "首页配置", "feature": "板块拖拽排序" },
+          { "scope": "导航与页脚", "feature": "导航项拖拽排序" },
+          { "scope": "知识库管理", "feature": "相关文章/Q&A内容选择器" },
+          { "scope": "翻译审核", "feature": "翻译审核队列(AI翻译管线+审核工作流)", "newPage": "/admin/review/translations" },
+          { "scope": "SEO&GEO", "feature": "GEO关键词追踪表(手动维护)" },
+          { "scope": "媒体库", "feature": "归档+30天回收站" }
+        ]
+      }
+    ],
+    "summaryTable": {
+      "pageName|L2|L3|L4|MaxDepth": {
+        "Dashboard": [9, 0, 0, "L2"],
+        "课程管理": [9, 5, 1, "L4"],
+        "Q&A管理": [9, 4, 1, "L4"],
+        "知识库管理": [8, 6, 2, "L4"],
+        "导师管理": [5, 1, 1, "L4"],
+        "客户见证": [4, 1, 1, "L4"],
+        "首页配置": [8, 6, 0, "L3"],
+        "导航与页脚": [4, 1, 1, "L4"],
+        "媒体库": [6, 2, 1, "L4"],
+        "Q&A审核": [4, 3, 1, "L4"],
+        "翻译审核(v2)": [2, 2, 0, "L3"],
+        "发布中心": [3, 0, 0, "L2"],
+        "站点设置": [2, 1, 0, "L3"],
+        "SEO&GEO": [4, 3, 0, "L3"],
+        "版本历史": [2, 1, 0, "L3"],
+        "合计": [77, 36, 8, null]
+      }
+    }
+  },
+
+  "interactionLevelTotals": {
+    "totalL2": 77,
+    "totalL3": 36,
+    "totalL4": 8,
+    "maxDepthByPage": {
+      "L4": ["课程管理", "Q&A管理", "知识库管理", "导师管理", "客户见证", "导航与页脚", "媒体库", "Q&A审核"],
+      "L3": ["首页配置", "翻译审核", "站点设置", "SEO&GEO", "版本历史"],
+      "L2": ["Dashboard", "发布中心"]
+    }
+  }
+}

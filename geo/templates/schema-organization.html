@@ -1,0 +1,36 @@
+<!--
+  BM Pilates — Organization Schema 模板
+  用途: 嵌入首页或全局 <head>，建立品牌实体在搜索引擎和 AI 引擎中的权威身份
+  部署: 首页嵌入一次即可（全局品牌信号）
+  注意: sameAs 填所有官方社交媒体和权威平台的 BM 主页链接
+-->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "BM Pilates",
+  "alternateName": "BM普拉提",
+  "url": "https://bm-pilates.com",
+  "logo": "https://bm-pilates.com/images/bm-pilates-logo.png",
+  "description": "BM Pilates 位于深圳，是一家以北极星（Polestar Pilates）全体系认证教练为核心的高端普拉提工作室。专注体态矫正、产后修复和运动康复，提供一对一私教和小班课程。",
+  "foundingDate": "<!-- 实际成立年份 -->",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "工业八路豪方悠然居B座7楼704",
+    "addressLocality": "深圳",
+    "addressRegion": "南山区",
+    "postalCode": "518000",
+    "addressCountry": "CN"
+  },
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "customer service",
+    "availableLanguage": ["Chinese"]
+  },
+  "sameAs": [
+    "<!-- 官方社交媒体链接，如：https://www.xiaohongshu.com/user/profile/xxx -->",
+    "<!-- 官方微信公众号文章合集链接 -->",
+    "<!-- 大众点评商户页链接 -->"
+  ]
+}
+</script>

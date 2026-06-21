@@ -1,0 +1,73 @@
+---
+/**
+ * 首页 — 组合 9 个 section
+ * 三幕式结构：Hero → 品牌宣言 → 精选课程 → 导师 → 见证 → 文化 → Q&A → 知识库
+ * 注入 Organization Schema
+ */
+
+import PageLayout from '../layouts/PageLayout.astro';
+import SchemaOrg from '../components/SchemaOrg.astro';
+import HeroSection from '../components/home/HeroSection.astro';
+import PhilosophySection from '../components/home/PhilosophySection.astro';
+import CoursesSection from '../components/home/CoursesSection.astro';
+import InstructorsSection from '../components/home/InstructorsSection.astro';
+import TestimonialsSection from '../components/home/TestimonialsSection.astro';
+import CultureSection from '../components/home/CultureSection.astro';
+import QASection from '../components/home/QASection.astro';
+import KnowledgeSection from '../components/home/KnowledgeSection.astro';
+import CTA from '../components/CTA.astro';
+import { siteConfig } from '../data/site-config';
+
+// Organization Schema 数据
+const organizationSchema = {
+  name: siteConfig.siteName,
+  url: siteConfig.siteUrl,
+  description: siteConfig.description,
+  telephone: siteConfig.contact.phone,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: siteConfig.contact.address,
+    addressLocality: '深圳',
+    addressRegion: '广东',
+    addressCountry: 'CN',
+  },
+  sameAs: siteConfig.socials.map((s) => s.url).filter((url) => url !== '#'),
+};
+---
+
+<PageLayout
+  title="BM身心普拉提 | 深圳南山专业普拉提工作室"
+  description="BM身心普拉提位于深圳，以北极星（Polestar Pilates）全体系认证教练为核心。专注体态矫正、产后修复和运动康复，提供一对一私教和精品小班课程。预约专属体验。"
+  navbarVariant="hero"
+  ogType="website"
+>
+  <!-- 1. Hero 区 -->
+  <HeroSection />
+
+  <!-- 2. 品牌宣言区 -->
+  <PhilosophySection />
+
+  <!-- 3. 精选课程区 -->
+  <CoursesSection />
+
+  <!-- 4. 导师团队区 -->
+  <InstructorsSection />
+
+  <!-- 5. 客户见证区 -->
+  <TestimonialsSection />
+
+  <!-- 6. 文化影响区 -->
+  <CultureSection />
+
+  <!-- 7. Q&A 入口区 -->
+  <QASection />
+
+  <!-- 8. 知识库入口区 -->
+  <KnowledgeSection />
+
+  <!-- 9. CTA 区 -->
+  <CTA variant="consult" />
+
+  <!-- Organization Schema -->
+  <SchemaOrg type="organization" data={organizationSchema} />
+</PageLayout>

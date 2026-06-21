@@ -1,0 +1,39 @@
+---
+/**
+ * TestimonialsSection.astro — 客户见证区
+ * SectionLabel "CLIENT STORIES" + TestimonialCard 网格
+ */
+
+import SectionLabel from '../SectionLabel.astro';
+import TestimonialCard from '../TestimonialCard.astro';
+import ScrollReveal from './ScrollReveal.astro';
+import { testimonials } from '../../data/testimonials';
+---
+
+<section class="w-full bg-[var(--secondary)] py-[100px]" id="testimonials">
+  <div class="mx-auto max-w-[1440px] px-[80px]">
+    <!-- 区块标题 -->
+    <ScrollReveal direction="up">
+      <div class="mb-[60px] text-center">
+        <div class="mb-[16px]">
+          <SectionLabel text="CLIENT STORIES" />
+        </div>
+        <h2 class="font-[var(--font-primary)] text-[48px] font-bold leading-tight text-[var(--foreground)]">
+          学员真实反馈
+        </h2>
+        <p class="mx-auto mt-[16px] max-w-[680px] text-[16px] leading-[1.8] text-[var(--muted-foreground)]">
+          每一份改善都是真实的。见证北极星认证教练帮助学员改变体态、缓解疼痛、重塑身体。
+        </p>
+      </div>
+    </ScrollReveal>
+
+    <!-- 见证卡片网格 -->
+    <div class="flex flex-wrap justify-center gap-[24px]">
+      {testimonials.map((testimonial, index) => (
+        <ScrollReveal direction="up" delay={index * 100}>
+          <TestimonialCard testimonial={testimonial} />
+        </ScrollReveal>
+      ))}
+    </div>
+  </div>
+</section>

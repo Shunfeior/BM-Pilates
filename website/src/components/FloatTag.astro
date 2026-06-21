@@ -1,0 +1,27 @@
+---
+/**
+ * FloatTag.astro — Hero 区漂浮标签
+ * 小圆角标签，包含图标+文字
+ */
+
+interface Props {
+  text: string;
+  icon?: string;
+}
+
+const { text, icon } = Astro.props;
+
+// 默认图标：勾选标记
+const defaultIcon = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
+---
+
+<div
+  class="inline-flex items-center gap-[6px] rounded-[var(--radius-pill)] bg-[var(--accent)]/90 px-[12px] py-[6px] font-[var(--font-caption)] text-[12px] font-medium text-[var(--accent-foreground)] backdrop-blur-sm"
+>
+  {icon ? (
+    <img src={icon} alt="" class="h-[14px] w-[14px]" />
+  ) : (
+    <span set:html={defaultIcon} />
+  )}
+  <span>{text}</span>
+</div>

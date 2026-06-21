@@ -1,0 +1,548 @@
+{
+  "project": "BM身心普拉提工作室 官网",
+  "generatedAt": "2026-06-20",
+  "sources": [
+    "archive/docs/产品规格.md",
+    "archive/docs/设计简报.md",
+    "docs/BM官网-前端规划方案汇总.md",
+    "docs/设计原则.md",
+    "archive/docs/QA-子页面-完整规格.md"
+  ],
+
+  "pages": {
+    "homepage": {
+      "name": "首页",
+      "route": "/",
+      "status": "completed (design v1.3)",
+      "blocks": [
+        {
+          "id": "navbar",
+          "name": "导航栏",
+          "type": "fixed-top",
+          "description": "固定顶部导航，透明背景+玻璃态 (#f5f3ed1a, 40px 圆角)",
+          "links": ["课程", "导师", "客户见证", "Q&A", "知识库"],
+          "rightActions": ["语言切换", "主题切换", "联系我们(按钮)"],
+          "designNote": "Navbar有两个实例，主题色不同，暂未组件化"
+        },
+        {
+          "id": "hero",
+          "name": "Hero区",
+          "type": "full-bleed",
+          "height": "900px",
+          "width": "1440px",
+          "composition": {
+            "leftColumn": {
+              "width": "560px",
+              "leftIndent": "80px",
+              "verticalAlign": "center",
+              "gap": "30px",
+              "elements": [
+                {"type": "tagline", "text": "科学·专注·身心平衡", "fontSize": "16px"},
+                {"type": "mainTitle", "text": "唤醒内在均衡 / 重塑身心", "fontFamily": "Noto Serif SC", "fontSize": "80px", "fontWeight": 700, "lineHeight": 1.2, "letterSpacing": "4px"},
+                {"type": "subtitle", "text": "495px 副标题描述", "width": "495px"},
+                {"type": "cta", "variants": ["预约体验课", "了解课程"], "count": 2},
+                {"type": "socialProof", "text": "2000+会员的信赖"}
+              ]
+            },
+            "rightArea": {
+              "description": "5个FloatTag漂浮标签散布在照片右半区",
+              "floatTagStyle": {
+                "background": "#ffffff66",
+                "borderRadius": "18px",
+                "padding": "6px 18px",
+                "fontSize": "14px",
+                "type": "半透明白底"
+              }
+            },
+            "background": "全出血摄影背景"
+          },
+          "animations": {
+            "cameraPush": "镜头推进 (scale + reveal)",
+            "floatingLight": "光影漂浮",
+            "parallax": "视差滚动",
+            "mobileDegradation": "prefers-reduced-motion 降级",
+            "assets": "干净主背景图 + 分离前景人物 + 3-5柔光光团 + 轻纹理"
+          }
+        },
+        {
+          "id": "brand-manifesto",
+          "name": "品牌宣言",
+          "type": "full-bleed-dark",
+          "background": "#121212",
+          "composition": {
+            "englishLabel": {"text": "OUR PHILOSOPHY", "font": "Geist", "fontWeight": 600},
+            "title": {"text": "不只是普拉提 / 而是一种生活方式", "fontFamily": "Noto Serif SC", "fontSize": "60px", "fontWeight": 700, "letterSpacing": "2px", "lineHeight": 1.3},
+            "body": {"maxWidth": "680px", "fontSize": "18px", "lineHeight": 1.8},
+            "decoration": "右侧竖线 + leaf 图标装饰",
+            "englishQuote": {"text": "\"Movement is medicine\"", "type": "引用"}
+          }
+        },
+        {
+          "id": "course-showcase",
+          "name": "课程展示",
+          "navbarLink": "课程",
+          "hasSubpage": true,
+          "subpageRoute": "/courses",
+          "background": "#F5F3EE",
+          "padding": "100px 80px",
+          "composition": {
+            "englishLabel": {"text": "OUR COURSES", "font": "Geist", "fontWeight": 600},
+            "sectionTitle": {"text": "精选课程", "fontFamily": "Noto Serif SC", "fontSize": "48px"},
+            "layout": {
+              "largeCard": {"width": "562px", "height": "562px", "overlayColor": "#09442aff", "courseNameFont": "42px Noto Serif SC"},
+              "smallCards": {"width": "340px", "background": "#FFFFFF", "imageGradientHeight": "200px", "padding": "20px"},
+              "gridDesktop": "3列",
+              "gridTablet": "2列 (768-1023px)",
+              "gridMobile": "1列 (<768px)"
+            },
+            "footerLink": {"text": "查看全部课程 →", "href": "/courses"}
+          }
+        },
+        {
+          "id": "instructor-team",
+          "name": "导师团队",
+          "navbarLink": "导师",
+          "hasSubpage": false,
+          "status": "暂不做独立子页",
+          "animations": {
+            "hoverScale": "hover scale + grayscale fade",
+            "underlineReveal": "underline reveal + spotlight shift",
+            "assets": "风格统一导师图 (3:4 或 4:5 比例), 至少1张主导师大图"
+          }
+        },
+        {
+          "id": "client-testimonials",
+          "name": "客户见证",
+          "navbarLink": "客户见证",
+          "hasSubpage": false,
+          "scope": "仅首页展示，不做独立证言页"
+        },
+        {
+          "id": "cultural-impact",
+          "name": "文化影响",
+          "hasSubpage": false
+        },
+        {
+          "id": "qa-entry",
+          "name": "Q&A入口",
+          "navbarLink": "Q&A",
+          "hasSubpage": true,
+          "subpageRoute": "/qa",
+          "description": "首页Q&A入口：Tabs切换（常见问题/身体康复/专业认证/训练认知/课程选择），每Tab 3-4条精选，共约16条。第1条默认展开，其余折叠。底部'查看更多问题'按钮 → 跳转Q&A子页面",
+          "qaEntryParams": {
+            "moreLink": "/qa",
+            "optionalUrlParams": {
+              "tab": ["body", "cert", "effect", "course", "equip"],
+              "description": "URL支持 ?tab=body 等参数自动预选Tag"
+            }
+          }
+        },
+        {
+          "id": "knowledge-base-entry",
+          "name": "知识库入口",
+          "navbarLink": "知识库",
+          "hasSubpage": true,
+          "subpageRoute": "/knowledge",
+          "description": "首页精选文章卡片，'查看全部文章 →'链接跳转知识库列表页"
+        },
+        {
+          "id": "footer",
+          "name": "页脚",
+          "type": "footer",
+          "content": ["联系信息", "微信二维码/微信号", "联系电话", "ICP备案号", "版权信息"],
+          "designNote": "CTA转化区不应和页脚混淆，需有独立视觉身份"
+        }
+      ]
+    },
+
+    "courses": {
+      "name": "课程体系",
+      "route": "/courses",
+      "status": "已完成 (v2)",
+      "layout": {
+        "hero": "页面标题 '课程体系'",
+        "tabs": ["体验课", "正式课"],
+        "tabSwitch": "前端tab切换"
+      },
+      "cardLayout": {
+        "experience": "3 cards (体验课)",
+        "formal": "6 cards (正式课)",
+        "cardContent": ["课程名称", "优惠价", "日常价", "时长", "类型标签", "课程简介"]
+      }
+    },
+
+    "qa": {
+      "name": "Q&A 问答专区 (普拉提百科)",
+      "route": "/qa",
+      "status": "已完成 (V2, 64条)",
+      "layout": {
+        "layers": [
+          {"id": 1, "name": "Navbar", "description": "复用v1.3模板"},
+          {"id": 2, "name": "Hero", "content": "普拉提百科 + 副标题 '关于身体，你想知道的都在这里'"},
+          {"id": 3, "name": "Sticky 搜索+Tag栏", "type": "sticky", "stickyPosition": "吸附在Navbar下方", "behavior": "搜索框宽度约480px，搜索即时过滤，Tag多选交集，首次显示'💡 可同时选中多个标签'提示"},
+          {"id": 4, "name": "Q&A 列表", "type": "accordion-list", "defaultState": "全部折叠", "expandAll": "只展开当前筛选结果的当前页可见项"},
+          {"id": 5, "name": "提交问题表单", "content": "'没找到答案？留下你的问题'", "requiresRegistration": false, "onlyNickname": true},
+          {"id": 6, "name": "CTA + Footer", "type": "band-cta"}
+        ]
+      }
+    },
+
+    "knowledgeBase": {
+      "name": "知识库",
+      "route": "/knowledge",
+      "detailRoute": "/knowledge/[slug]",
+      "status": "规划完成，待开发",
+      "layout": {
+        "listPage": "Hero + Tag筛选 + 3×3网格 + 分页",
+        "detailPage": {
+          "layers": [
+            "Navbar",
+            "Article Header (面包屑 + 分类Tag + 标题 + Meta + 头图)",
+            "Article Body (720px 居中, 17px Inter, line-height 1.8)",
+            "Article Footer (返回链接 + 标签 + 分享)",
+            "Related Articles (3列 BlogCard)",
+            "CTA",
+            "Footer"
+          ],
+          "templates": [
+            {"name": "教程型", "categories": ["身体康复", "孕产健康", "训练认知", "器械相关"], "features": ["层级标题", "表格", "列表", "引用块"]},
+            {"name": "专栏型", "categories": ["专业认证", "课程选择"], "features": ["大段文字", "观点列表"]}
+          ]
+        }
+      },
+      "articles": [
+        {"number": 1, "title": "普拉提入门完全指南", "category": "训练认知", "wordCount": "~2500"},
+        {"number": 2, "title": "产后修复为什么首选普拉提？", "category": "孕产健康", "wordCount": "~1200"},
+        {"number": 3, "title": "脊柱侧弯的普拉提矫正方案", "category": "身体康复", "wordCount": "~1800"},
+        {"number": 4, "title": "颅骶疗法入门", "category": "训练认知", "wordCount": "~800"},
+        {"number": 5, "title": "如何选择普拉提教练？", "category": "专业认证", "wordCount": "~1500"},
+        {"number": 6, "title": "体验课 vs 正式课", "category": "课程选择", "wordCount": "~1000"},
+        {"number": 7, "title": "核心床入门", "category": "器械相关", "wordCount": "~1200"}
+      ]
+    }
+  },
+
+  "dataEntities": {
+    "course": {
+      "description": "课程实体",
+      "fields": [
+        {"name": "id", "type": "string | number", "required": true},
+        {"name": "name", "type": "string", "required": true},
+        {"name": "type", "type": "enum", "values": ["体验课", "正式课"], "required": true},
+        {"name": "discountPrice", "type": "string", "description": "优惠价 (如 ¥49, ¥250)", "required": true},
+        {"name": "regularPrice", "type": "string", "description": "日常价 (如 ¥169, ¥585)", "required": true},
+        {"name": "duration", "type": "string", "description": "上课时长 (如 20分钟, 60分钟)", "required": true},
+        {"name": "category", "type": "enum", "values": ["体态普拉提", "器械普拉提", "孕产普拉提", "康复普拉提"], "required": true},
+        {"name": "format", "type": "enum", "values": ["私教课(1v1)", "小班课(2-3人)", "团课(未开放)"], "required": true},
+        {"name": "description", "type": "string", "description": "课程简介", "required": false},
+        {"name": "imageUrl", "type": "string", "description": "课程封面图", "required": false},
+        {"name": "slug", "type": "string", "description": "URL友好标识", "required": false}
+      ],
+      "data": [
+        {"name": "全身动静态评估", "type": "体验课", "discountPrice": "¥49", "regularPrice": "¥169", "duration": "20分钟", "category": "体态普拉提", "format": "私教课(1v1)"},
+        {"name": "入门私教课（塑形/体态）", "type": "体验课", "discountPrice": "¥250", "regularPrice": "¥585", "duration": "60分钟", "category": "器械普拉提", "format": "私教课(1v1)"},
+        {"name": "大器械普拉提体验（闺蜜小班）", "type": "体验课", "discountPrice": "¥158", "regularPrice": "¥298", "duration": "70分钟", "category": "器械普拉提", "format": "小班课(2-3人)"},
+        {"name": "体态塑形（2节）", "type": "正式课", "discountPrice": "¥398", "regularPrice": "¥2,392", "duration": "60分钟", "category": "体态/塑形", "format": "私教课(1v1)"},
+        {"name": "脊柱侧弯/青少年塑形", "type": "正式课", "discountPrice": "¥258", "regularPrice": "¥600", "duration": "60分钟", "category": "体态普拉提", "format": "私教课(1v1)"},
+        {"name": "孕期普拉提", "type": "正式课", "discountPrice": "¥268", "regularPrice": "¥658", "duration": "60分钟", "category": "孕产普拉提", "format": "私教课(1v1)"},
+        {"name": "产后/复健/运动辅导", "type": "正式课", "discountPrice": "¥258", "regularPrice": "¥680", "duration": "60分钟", "category": "康复普拉提", "format": "私教课(1v1)"},
+        {"name": "内脏筋膜手法课", "type": "正式课", "discountPrice": "¥350", "regularPrice": "¥800", "duration": "60分钟", "category": "康复普拉提", "format": "私教课(1v1)"},
+        {"name": "睡眠/压力/神经调节（颅骶）", "type": "正式课", "discountPrice": "¥350", "regularPrice": "¥1,000", "duration": "60分钟", "category": "康复普拉提", "format": "私教课(1v1)"}
+      ]
+    },
+    "qa": {
+      "description": "Q&A问答实体 (共64条, 实际列出57条+7条补充)",
+      "fields": [
+        {"name": "id", "type": "number", "required": true},
+        {"name": "question", "type": "string", "required": true},
+        {"name": "answer", "type": "string", "description": "三段式格式: 简短结论 → 科学解释 → 行动建议", "required": true},
+        {"name": "tags", "type": "string[]", "description": "多标签分类, 可选值: [身, 专, 效, 课, 器]", "required": true},
+        {"name": "answerLength", "type": "string", "description": "100-350字/条", "required": false},
+        {"name": "brandKeywordDensity", "type": "number", "description": "品牌关键词密度 ≥3次/条", "required": false}
+      ],
+      "tags": [
+        {"id": "全部", "count": 64},
+        {"id": "身", "label": "身体问题", "count": 27, "questions": "1,2,4-9,17,20,23-36"},
+        {"id": "专", "label": "专业认证", "count": 7, "questions": "10-12,37-40,55"},
+        {"id": "效", "label": "训练效果", "count": 24, "questions": "1-5,7,8,12,13-18,21,22,25,27,28,30,34,36,42-49,51"},
+        {"id": "课", "label": "课程选择", "count": 18, "questions": "3,18-23,50-58,60"},
+        {"id": "器", "label": "器械相关", "count": 7, "questions": "58-60"}
+      ],
+      "answerFormat": {
+        "structure": "三段式 (简短结论 → 科学解释 → 行动建议)",
+        "length": "100-350字/条",
+        "brandKeywordDensity": "≥3次/条",
+        "reviewStatus": "BM导师逐条审核通过"
+      }
+    },
+    "knowledgeArticle": {
+      "description": "知识库文章实体",
+      "fields": [
+        {"name": "slug", "type": "string", "required": true},
+        {"name": "title", "type": "string", "required": true},
+        {"name": "category", "type": "enum", "values": ["训练认知", "孕产健康", "身体康复", "专业认证", "课程选择", "器械相关"], "required": true},
+        {"name": "wordCount", "type": "number", "description": "字数", "required": true},
+        {"name": "content", "type": "string", "description": "文章正文", "required": true},
+        {"name": "template", "type": "enum", "values": ["教程型", "专栏型"], "required": false},
+        {"name": "coverImage", "type": "string", "description": "头图URL", "required": false},
+        {"name": "description", "type": "string", "description": "摘要/description", "required": false},
+        {"name": "publishDate", "type": "string", "format": "date", "required": false},
+        {"name": "author", "type": "string", "required": false},
+        {"name": "relatedArticles", "type": "string[]", "description": "相关文章slug列表", "required": false}
+      ]
+    },
+    "instructor": {
+      "description": "导师实体 (暂不做独立子页, 仅首页展示)",
+      "fields": [
+        {"name": "id", "type": "string | number", "required": true},
+        {"name": "name", "type": "string", "required": true},
+        {"name": "specialization", "type": "string", "description": "专长方向", "required": true},
+        {"name": "bio", "type": "string", "description": "个人简介", "required": false},
+        {"name": "avatarUrl", "type": "string", "description": "头像", "required": true},
+        {"name": "certifications", "type": "string[]", "description": "认证资质, 统一为北极星全体系认证", "required": false}
+      ]
+    },
+    "testimonial": {
+      "description": "客户见证实体 (仅首页展示, 不做独立页)",
+      "fields": [
+        {"name": "id", "type": "string | number", "required": true},
+        {"name": "content", "type": "string", "description": "证言内容", "required": true},
+        {"name": "clientName", "type": "string", "description": "客户姓名/昵称", "required": true},
+        {"name": "clientAvatar", "type": "string", "required": false},
+        {"name": "courseCategory", "type": "string", "description": "所上课程类型", "required": false}
+      ]
+    }
+  },
+
+  "interactions": {
+    "qaFiltering": {
+      "description": "Q&A子页面筛选系统 - 搜索+Tag+分页统一交互模型",
+      "search": {
+        "type": "即时搜索 (前端, 无需回车)",
+        "inputWidth": "约480px",
+        "behavior": "搜索词在当前标签结果内继续收窄 (AND关系)"
+      },
+      "tagFilter": {
+        "type": "多选交集",
+        "tags": ["全部(64)", "身体问题(27)", "专业认证(7)", "训练效果(24)", "课程选择(18)", "器械相关(7)"],
+        "default": "显示全部64条 (无Tag选中)",
+        "singleTag": "显示含该Tag的所有问题",
+        "multiTag": "取交集 — 只显示同时拥有所有选中Tag的问题",
+        "toggle": "点击已选中Tag取消选中",
+        "clearAll": "点击'全部'清除所有选中",
+        "countLabel": "Tag上的计数实时反映 (搜索+Tag交集结果)"
+      },
+      "pagination": {
+        "defaultPageSize": 15,
+        "pageSizeOptions": [10, 15, 20, 30],
+        "totalItems": 64,
+        "totalPagesWithDefault": 5,
+        "behavior": {
+          "showPagination": "仅当筛选后结果 > 页面条数时显示",
+          "switchPage": "滚动到列表顶部",
+          "expandAll": "只展开当前筛选结果的当前页可见项",
+          "filterChange": "任一筛选条件变化后分页回到第1页"
+        },
+        "uiElements": ["< 1 2 3 ... 5 >", "每页 [15 ▼] 条", "第 [1] / 5 页"],
+        "maxPages": "10条/页 + 64条全部 = 7页 (上限)"
+      },
+      "emptyState": {
+        "message": "没有匹配的问题，试试其他标签组合",
+        "actions": ["清除筛选", "提交问题"],
+        "display": "必须回显当前关键词和已选标签"
+      },
+      "clearFilter": {
+        "scope": "同时清空关键词 + 标签重置为'全部'",
+        "paginationReset": "回到第1页"
+      },
+      "stickyBar": {
+        "description": "搜索栏+Tag筛选栏作为一个整体sticky容器",
+        "stateA": "Hero下方 (自然文档流)",
+        "stateB": "吸附在Navbar下方 (滚动后, 可缩小字号/padding), z-index 低于 Navbar, 背景 $--background + 底部 1px 阴影分隔线"
+      },
+      "hintText": {
+        "defaultVisibility": "不常驻显示",
+        "implementation": "`?` icon, hover时显示提示文案 '可同时选中多个标签，结果取交集'"
+      },
+      "homepageQA": {
+        "display": "Tabs (单选)",
+        "tabs": ["常见问题", "身体问题", "专业认证", "训练效果", "课程选择"],
+        "itemsPerTab": "3-4条精选",
+        "totalItems": "约16条",
+        "defaultState": "第1条展开, 其余折叠",
+        "linkToSubpage": "底部 '查看更多问题' → /qa"
+      }
+    },
+    "i18n": {
+      "feature": "中英双语切换",
+      "languages": ["中文 (默认)", "英文"],
+      "switchLocation": "导航栏右侧语言切换按钮",
+      "strategy": "中文为主内容源 → AI翻译管线自动生成英文 → 运营审核修正后发布",
+      "scope": "所有文案，课程信息，导航等全部切换",
+      "buildTime": "构建期双语内容输出"
+    },
+    "theme": {
+      "feature": "亮色/暗色模式切换",
+      "modes": ["跟随系统 (默认)", "明亮", "暗色"],
+      "switchLocation": "导航栏右侧主题切换按钮",
+      "implementation": "Tailwind CSS dark mode + prefers-color-scheme + 手动切换 + localStorage 记忆",
+      "darkModeStatus": "亮色模式已验证品牌调性，暗色模式Token已预留但延后实现"
+    },
+    "contactConversion": {
+      "channels": ["微信二维码", "微信号", "联系电话"],
+      "scope": "全站固定联系入口, 不通过网站直接交易",
+      "designNote": "CTA转化区需独立视觉身份, 不混入页脚"
+    },
+    "qaSubmitQuestion": {
+      "type": "无需注册，填写昵称即可提问",
+      "location": "Q&A子页面底部表单",
+      "workflow": "用户提交 → 运营后台收到通知 → 审核回答 → 发布 → 被AI搜索引擎索引",
+      "moderation": "问题审核后公开"
+    }
+  },
+
+  "designTokens": {
+    "colors": {
+      "lightMode": [
+        {"token": "--background", "value": "#F5F3EE", "usage": "页面主背景 (暖奶油色)"},
+        {"token": "--foreground", "value": "#1B3A28", "usage": "主文字 (深墨绿)"},
+        {"token": "--primary", "value": "#9BCE76", "usage": "交互主色: 按钮填充, 链接色"},
+        {"token": "--primary-foreground", "value": "#FFFFFF", "usage": "深底白色文字"},
+        {"token": "--accent", "value": "#4A8C5E", "usage": "强调色: FloatTag边框, hover状态"},
+        {"token": "--accent-foreground", "value": "#FFFFFF", "usage": "强调色上的文字"},
+        {"token": "--secondary", "value": "#C8DBBC", "usage": "副背景: 课程卡片渐变起点, Tag标签背景"},
+        {"token": "--secondary-foreground", "value": "#1B3A28", "usage": "Tag标签文字"},
+        {"token": "--muted-foreground", "value": "#4A6B52", "usage": "辅助文字, 课程卡片时长/方式信息"},
+        {"token": "--card", "value": "#FFFFFF", "usage": "卡片背景"},
+        {"token": "--border", "value": "#D4DCD0", "usage": "分割线, 边框"},
+        {"token": "--ring", "value": "#2D5E3A", "usage": "最深绿 — 品牌主色, focus ring"},
+        {"token": "--popover-foreground", "value": "#1B3A28", "usage": "弹窗前景文字"}
+      ],
+      "darkBlocks": [
+        {"token": "color-bg-dark", "value": "#121212", "usage": "品牌宣言区全出血深色背景"}
+      ],
+      "alphaTokens": {
+        "description": "正式页面中反复出现的半透明白/浅底层, 应抽成语义化alpha token",
+        "examples": [
+          {"usage": "Hero深底弱化正文", "value": "#FFFFFFCC"},
+          {"usage": "Hero浮标/深底chips半透明底", "values": ["#FFFFFF14", "#FFFFFF66"]},
+          {"usage": "深底页脚二维码占位底", "value": "#FFFFFF1A"}
+        ]
+      },
+      "colorStrategy": "三阶绿色体系: primary(交互亮色) → accent(强调色) → ring(最深品牌色)",
+      "darkModeReserved": {
+        "description": "暗色模式Token已预留, 当前不实现。暗色背景下 --background: #1A2A1E 等",
+        "status": "future-asset"
+      }
+    },
+    "fonts": {
+      "brandTitle": {"family": "\"Noto Serif SC\"", "weight": 700, "fallback": "\"PingFang SC\", \"Microsoft YaHei\", serif", "usage": "Hero主标题, 区块大标题, 品牌名Logo"},
+      "cardTitle": {"family": "\"Noto Serif SC\"", "weight": "700/600", "usage": "课程卡片名称"},
+      "body": {"family": "\"Inter\"", "weight": 400, "fallback": "\"Noto Sans SC\", \"PingFang SC\", sans-serif", "usage": "所有正文, 描述文字, 导航链接"},
+      "englishLabel": {"family": "\"Geist\"", "weight": 600, "fallback": "sans-serif", "usage": "区块标签(如 'OUR PHILOSOPHY'), 编号"},
+      "priceNumber": {"family": "\"Inter\"", "weight": 700, "usage": "课程卡片价格"}
+    },
+    "typography": [
+      {"token": "--font-size-h1", "value": "80px", "usage": "Hero主标题 '唤醒内在均衡 / 重塑身心'", "lineHeight": 1.2, "letterSpacing": "4px", "weight": 700},
+      {"token": "--font-size-h2", "value": "60px", "usage": "品牌宣言标题 '不只是普拉提 / 而是一种生活方式'", "lineHeight": 1.3, "letterSpacing": "2px", "weight": 700},
+      {"token": "--font-size-h3", "value": "48px", "usage": "课程区标题 '精选课程'"},
+      {"token": "--font-size-h4", "value": "36px", "usage": "课程体系页标题 '课程体系'"},
+      {"token": "--font-size-xl", "value": "28px", "usage": "（完整梯队补充）"},
+      {"token": "--font-size-lg", "value": "24px", "usage": "课程卡片价格"},
+      {"token": "--font-size-body-lg", "value": "18px", "usage": "课程卡片标题, Q&A问题标题, 品牌宣言正文"},
+      {"token": "--font-size-md", "value": "20px", "usage": "课程卡片标题, Logo文字"},
+      {"token": "--font-size-base", "value": "16px", "usage": "Hero标签行, 正文"},
+      {"token": "--font-size-sm", "value": "14px", "usage": "辅助信息, 导航链接, 课程时长/方式"},
+      {"token": "--font-size-xs", "value": "12px", "usage": "Tag标签文字"},
+      {"token": "--font-size-2xs", "value": "11px", "usage": "徽章/极小辅助"}
+    ],
+    "spacing": [
+      {"token": "--space-xs", "value": "8px", "usage": "Logo内部间距, 文字与icon间距"},
+      {"token": "--space-sm", "value": "16px", "usage": "导航右侧元素间距, Tag内padding"},
+      {"token": "--space-md", "value": "24px", "usage": "课程卡片间距, 按钮padding"},
+      {"token": "--space-lg", "value": "48px", "usage": "区块内容gap"},
+      {"token": "--space-xl", "value": "80px", "usage": "页面左右padding, Hero左栏缩进"},
+      {"token": "--space-2xl", "value": "100px", "usage": "课程区上下padding"}
+    ],
+    "radii": [
+      {"token": "--radius-none", "value": "0", "usage": "无圆角 (组件默认)"},
+      {"token": "--radius-m", "value": "16px", "usage": "中等圆角"},
+      {"token": "--radius-pill", "value": "999px", "usage": "胶囊: 导航链接容器, Tag标签"},
+      {"note": "当前圆角多为硬编码值, 建议后续统一使用Token引用", "hardcoded": [
+        {"element": "FloatTag", "value": "18px"},
+        {"element": "Hero区CTA", "value": "22px"},
+        {"element": "Nav导航栏容器", "value": "40px"},
+        {"element": "CourseCard Tag", "value": "20px"}
+      ]}
+    ],
+    "breakpoints": [
+      {"name": "Desktop", "minWidth": "1280px", "description": "标准布局, 3列课程卡片"},
+      {"name": "Compact Desktop / Large Tablet", "minWidth": "1024px", "maxWidth": "1279px", "description": "紧凑桌面布局"},
+      {"name": "Tablet", "minWidth": "768px", "maxWidth": "1023px", "description": "Hero左栏缩窄, 2列卡片"},
+      {"name": "Mobile", "maxWidth": "767px", "description": "Hero左栏全宽叠加在照片上, 1列卡片, Hero改为'导语/主视觉/信任证明'三段式, 背景光团弱化/裁切/替换"}
+    ]
+  },
+
+  "geoSeo": {
+    "structuredData": [
+      {"type": "FAQPage", "page": "Q&A页面", "purpose": "长尾问题直接命中, FAQ Schema"},
+      {"type": "Article", "page": "知识库文章页", "purpose": "教程类关键词排名"},
+      {"type": "Course", "page": "课程详情页", "purpose": "课程信息结构化"},
+      {"type": "Organization", "page": "全站", "purpose": "品牌信息结构化"},
+      {"type": "BreadcrumbList", "page": "知识库详情页", "purpose": "面包屑导航结构化"}
+    ],
+    "sitemap": {
+      "generation": "构建时自动生成 sitemap.xml",
+      "coverage": "中英双语页面",
+      "purpose": "供搜索引擎和AI平台抓取"
+    },
+    "aiPlatformFiles": {
+      "llmsTxt": "生成 llms.txt",
+      "llmsFullTxt": "生成 llms-full.txt",
+      "purpose": "供 AI 爬虫 (豆包, 元宝, DeepSeek, 文心一言) 快速索引"
+    },
+    "internalLinking": {
+      "network": "Q&A ↔ 知识库互相链接",
+      "purpose": "增强内容关联性和SEO权重"
+    },
+    "seoMetadata": {
+      "scope": "每个页面独立配置",
+      "fields": ["title", "description", "og:image"],
+      "purpose": "支持社交分享预览, 搜索引擎优化"
+    },
+    "geoStrategy": {
+      "faqQa": "FAQ Schema, 长尾问题直接命中 (如 '产后多久可以练普拉提')",
+      "knowledgeBase": "Article Schema, 教程类关键词排名 (如 '普拉提入门完整教程')",
+      "contentFormat": "三段式 (简短结论 → 科学解释 → 行动建议), 100-350字/条, 品牌关键词密度 ≥3次/条",
+      "qaCount": "64条完整问答, 57条正文+7条新增, BM导师逐条审核通过"
+    },
+    "implementationNotes": [
+      "静态预渲染或构建期生成，确保Q&A回答文本、知识库正文、Schema标记在HTML源码中可见",
+      "页面级meta标签独立可配置",
+      "构建时自动生成sitemap.xml，包含中英双语页面",
+      "GEO分类体系: 身体问题 / 专业认证 / 训练效果 / 课程选择 / 器械相关",
+      "logo: 全站使用 Organization + logo 的 Schema 标记",
+      "部署在国内轻量服务器 (Nginx/CDN/腾讯云)"
+    ],
+    "compliance": {
+      "icp": "需在中国大陆进行ICP备案",
+      "domain": "域名需实名认证",
+      "footer": "页脚需显示ICP备案号"
+    }
+  },
+
+  "techStack": {
+    "framework": "Astro",
+    "language": "TypeScript",
+    "styling": "Tailwind CSS",
+    "runtimeStrategy": "静态预渲染优先, HTML源码天然可见, 适合GEO",
+    "contentOrganization": "Markdown / JSON / 本地数据文件 (构建期生成)",
+    "interactionApproach": "少量 Vanilla JS / Astro Islands (Q&A搜索, Tag筛选, 分页等)",
+    "dataStorage": "静态内容文件 + OSS (对象存储)",
+    "deployment": "Nginx / CDN / 腾讯云轻量服务器",
+    "imageProcessing": "自动压缩 + 多尺寸 (桌面/平板/手机) + WebP",
+    "adminPanel": "独立轻量内容管理层, 后续拆分",
+    "visualEffects": "CSS动画 / 少量WebGL (移动端降级)",
+    "i18nImplementation": "构建期双语内容输出 + AI翻译API"
+  }
+}

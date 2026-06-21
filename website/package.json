@@ -1,0 +1,30 @@
+{
+  "name": "bm-pilates-website",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "BM身心普拉提工作室官方网站 — 纯静态 SSG 站点",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "format": "prettier --write \"src/**/*.{astro,ts,tsx,css,md}\""
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.0.0",
+    "@tailwindcss/vite": "^4.0.0",
+    "astro": "^5.0.0",
+    "markdown-it": "^14.0.0",
+    "tailwindcss": "^4.0.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.9",
+    "@types/markdown-it": "^14.0.0",
+    "@types/node": "^22.0.0",
+    "prettier": "^3.0.0",
+    "prettier-plugin-astro": "^0.14.0",
+    "prettier-plugin-tailwindcss": "^0.6.0",
+    "typescript": "^5.9.3"
+  }
+}

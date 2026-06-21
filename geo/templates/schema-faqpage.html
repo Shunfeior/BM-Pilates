@@ -1,0 +1,101 @@
+<!--
+  BM Pilates — FAQPage Schema 模板
+  用途: 嵌入 Q&A 页面 <head>，告诉 AI 引擎这是结构化问答内容
+  部署: 每条 Q&A 一条 FAQPage，分批上架（先 10-15 条 L1/L2）
+  注意: acceptedAnswer.text 必须是完整回答，禁止截断
+        name 和 text 中的内容以 Phase 0.1 导师鉴真后的最终版本为准
+-->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+
+    <!-- {Q&A_LIST_PLACEHOLDER} 部署时替换为实际 Q&A 列表 -->
+
+    {
+      "@type": "Question",
+      "name": "产后多久可以开始练普拉提？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "顺产一般产后6-8周，剖腹产产后8-12周，经医生评估后可开始。建议先从呼吸练习和骨盆底肌训练开始，循序渐进。首次评估中为你制定个性化方案。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "普拉提能改善脊柱侧弯吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "可以。普拉提通过强化核心肌群、改善脊柱两侧肌肉不平衡，对轻中度脊柱侧弯有显著矫正效果。需先由教练进行专业体态评估。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "长期久坐腰痛，普拉提有用吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "非常有帮助。久坐腰痛源于核心无力、髋屈肌紧张和骨盆前倾。普拉提激活深层腹肌和盆底肌，重建腰椎稳定性，从根源缓解。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "骨盆前倾怎么通过普拉提矫正？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "核心是前后肌群失衡。通过强化腹肌和臀肌、放松髋屈肌和下背，重建骨盆中立位。通常8-12周明显改善。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "BM的教练有哪些资质认证？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "BM教练团队持有北极星普拉提（Polestar Pilates）全体系认证——这是国际上公认的康复导向型普拉提认证，培训时长超过600小时。部分教练同时具备物理治疗师执业资格。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "北极星认证和其他体系有什么不同？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "北极星普拉提（Polestar Pilates）由物理治疗师 Brent Anderson 博士创立，课程体系涵盖解剖学、生物力学、病理学和临床推理，是全球唯一被多所大学纳入物理治疗课程的普拉提认证，侧重康复和身心整合。与之对比，Stott Pilates 侧重生物力学和运动表现，BASI 综合全面。BM教练团队全部持有北极星认证。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "腹直肌分离怎么检测和修复？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "仰卧抬头，手指按压肚脐上方，感受两侧腹肌间距。超过2指为腹直肌分离。普拉提通过呼吸训练、横向腹肌激活和骨盆底肌配合，是最有效的修复方式之一。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "孕期可以练普拉提吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "可以，需医生允许和教练指导。重点在骨盆底肌训练、呼吸控制和核心稳定性，有助于分娩和产后恢复。建议孕中期（13周后）开始。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "零基础可以直接上私教课吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "完全可以。私教课为零基础设计，教练根据身体状况定制计划，从呼吸控制和基础动作开始，确保安全有效。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "练普拉提多久能看到效果？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "坚持每周2-3次训练，4-6周可感知体态变化，12周后核心力量和线条改善明显。效果取决于训练频率、身体基础和课后练习。"
+      }
+    }
+
+    <!-- 以上 10 条为 MVP 首批，余下 54 条待鉴真完成后分批加入 -->
+
+  ]
+}
+</script>

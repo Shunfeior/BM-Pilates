@@ -1,0 +1,85 @@
+---
+/**
+ * CourseCard.astro — 课程卡片组件
+ * 297×477px，包含课程图/名称/分类/双价格/时长/了解详情链接
+ * 支持 variant: 'default' | 'featured'
+ */
+
+import type { Course } from '../types';
+
+interface Props {
+  course: Course;
+  variant?: 'default' | 'featured';
+}
+
+const { course, variant = 'default' } = Astro.props;
+const isFeatured = variant === 'featured';
+
+const cardWidth = isFeatured ? 'w-full' : 'w-[297px]';
+const cardHeight = isFeatured ? 'auto' : 'h-[477px]';
+---
+
+<article
+  id={course.id}
+  class={`group flex ${cardWidth} ${cardHeight} flex-col overflow-hidden rounded-[var(--radius-medium)] bg-[var(--card)] border border-[var(--border)] transition-shadow hover:shadow-lg`}
+>
+  <!-- 课程图片 -->
+  <div class="relative h-[220px] overflow-hidden">
+    <img
+      src={course.image}
+      alt={course.name}
+      class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+      loading="lazy"
+    />
+    <!-- 分类标签 -->
+    <span class="absolute left-[12px] top-[12px] rounded-[var(--radius-pill)] bg-[var(--background)]/90 px-[12px] py-[4px] font-[var(--font-caption)] text-[12px] font-medium text-[var(--foreground)]">
+      {course.category}
+    </span>
+  </div>
+
+  <!-- 卡片内容 -->
+  <div class="flex flex-1 flex-col p-[20px]">
+    <!-- 课程名称 -->
+    <h3 class="font-[var(--font-primary)] text-[20px] font-bold leading-tight text-[var(--foreground)]">
+      {course.name}
+    </h3>
+
+    <!-- 课程描述 -->
+    <p class="mt-[8px] line-clamp-2 text-[14px] leading-[1.6] text-[var(--muted-foreground)]">
+      {course.description}
+    </p>
+
+    <!-- 时长 -->
+    <div class="mt-[12px] flex items-center gap-[6px] text-[14px] text-[var(--muted-foreground)]">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="10" />
+        <polyline points="12 6 12 12 16 14" />
+      </svg>
+      <span>{course.durationMin}分钟</span>
+    </div>
+
+    <!-- 价格区 -->
+    <div class="mt-auto pt-[16px]">
+      <div class="flex items-end gap-[8px]">
+        <span class="font-[var(--font-secondary)] text-[24px] font-bold text-[var(--accent)]">
+          ¥{course.salePrice}
+        </span>
+        <span class="mb-[4px] text-[14px] text-[var(--muted-foreground)] line-through">
+          ¥{course.regularPrice.toLocaleString()}
+        </span>
+      </div>
+
+      <!-- 了解详情链接 -->
+      <a
+        href={`/courses#${course.id}`}
+        class="mt-[12px] flex items-center justify-center rounded-[var(--radius-pill)] border border-[var(--accent)] py-[8px] text-[14px] font-medium text-[var(--accent)] transition-colors hover:bg-[var(--accent)] hover:text-[var(--accent-foreground)]"
+      >
+        了解详情
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="ml-[6px]">
+          <line x1="5" y1="12" x2="19" y2="12" />
+          <polyline points="12 5 19 12 12 19" />
+        </svg>
+      </a>
+    </div>
+  </div>
+</article>

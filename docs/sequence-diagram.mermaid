@@ -1,0 +1,91 @@
+%% BM Pilates — 时序图（程序调用流程）
+%% 来源：前端官网-架构设计.md §4
+%% 包含三个关键流程：首页渲染、Q&A交互、知识库详情渲染
+
+%% ===== 流程1：首页渲染 =====
+sequenceDiagram
+    participant Browser
+    participant Astro as Astro Build (SSG)
+    participant Data as src/data/
+    participant Component as src/components/
+
+    Note over Astro: 构建时执行
+    Astro->>Data: import { siteConfig } from data/site-config
+    Astro->>Data: import { courses } from data/courses
+    Astro->>Data: import { instructors } from data/instructors
+    Astro->>Data: import { testimonials } from data/testimonials
+    Astro->>Data: import { qaItems } from data/qa (取 featured)
+    Astro->>Data: import { articles } from data/articles
+
+    Astro->>Component: BaseLayout (SEO meta + Schema)
+    Astro->>Component: Navbar variant="hero"
+    Astro->>Component: HeroSection (Hero背景 + 标题 + CTA + FloatTags)
+    Astro->>Component: PhilosophySection (深色底 + 品牌宣言)
+    Astro->>Component: CoursesSection (精选课程, 传入 courses 数据)
+    Astro->>Component: InstructorsSection (导师团队, 传入 instructors)
+    Astro->>Component: TestimonialsSection (客户见证, 传入 testimonials)
+    Astro->>Component: CultureSection (文化影响 + 背景图)
+    Astro->>Component: QASection (Q&A精选, 传入 featured QA items)
+    Astro->>Component: KnowledgeSection (知识库入口, 传入 articles)
+    Astro->>Component: Footer (页脚 + 社交链接)
+
+    Astro->>Browser: 输出静态 HTML (dist/index.html)
+    Note over Browser: 客户端加载后<br/>ScrollReveal 触发渐入动画<br/>Navbar 滚动时切换主题
+
+%% ===== 流程2：Q&A 页面交互 =====
+sequenceDiagram
+    participant Browser
+    participant Astro as Astro Build (SSG)
+    participant Data as src/data/qa.ts
+    participant ClientJS as 客户端 script
+
+    Note over Astro: 构建时执行
+    Astro->>Data: import { qaItems, qaCategories }
+    Astro->>Astro: 渲染所有 57 条 Q&A 到 HTML（默认折叠）
+    Astro->>Astro: 渲染搜索框 + Tag 筛选 + 分页控件
+    Astro->>Astro: 注入 FAQPage Schema (JSON-LD)
+    Astro->>Browser: 输出静态 HTML (dist/qa/index.html)
+
+    Note over Browser: 客户端运行时
+    Browser->>ClientJS: 页面加载完成
+    ClientJS->>ClientJS: 初始化 QAStore {keyword, selectedTags, currentPage}
+    ClientJS->>ClientJS: 计算过滤结果 = qaItems.filter(tag交集).filter(keyword)
+    ClientJS->>ClientJS: 分页切片 (15条/页)
+    ClientJS->>Browser: 更新 DOM (显示/隐藏 Q&A 项 + 分页)
+
+    Browser->>ClientJS: 用户输入搜索关键词
+    ClientJS->>ClientJS: 更新 keyword, 重置 currentPage=1
+    ClientJS->>ClientJS: 重新计算过滤结果
+    ClientJS->>Browser: 更新 DOM
+
+    Browser->>ClientJS: 用户点击 Tag (多选切换)
+    ClientJS->>ClientJS: 更新 selectedTags, 重置 currentPage=1
+    ClientJS->>ClientJS: 重新计算过滤结果（取交集）
+    ClientJS->>Browser: 更新 DOM
+
+    Browser->>ClientJS: 用户点击分页
+    ClientJS->>ClientJS: 更新 currentPage
+    ClientJS->>ClientJS: 滚动到列表顶部
+    ClientJS->>Browser: 更新 DOM
+
+%% ===== 流程3：知识库详情页渲染 =====
+sequenceDiagram
+    participant Browser
+    participant Astro as Astro Build (SSG)
+    participant Data as src/data/articles.ts
+    participant Content as src/content/articles/*.md
+
+    Note over Astro: 构建时执行 getStaticPaths()
+    Astro->>Data: import { articles }
+    Astro->>Astro: 为每篇文章生成路径 [{params: {slug: "pilates-beginner-guide"}}, ...]
+
+    loop 每篇文章
+    Astro->>Content: 读取 Markdown 文件 (import)
+    Astro->>Astro: 将 Markdown 转为 HTML
+    Astro->>Astro: 提取标题生成 TOC
+    Astro->>Astro: 查找相关文章（同分类）
+    Astro->>Astro: 注入 Article Schema (JSON-LD)
+    Astro->>Astro: 注入 BreadcrumbList Schema (JSON-LD)
+    Astro->>Astro: 渲染 Article Header + Body + Footer + Related + CTA
+    Astro->>Browser: 输出静态 HTML (dist/knowledge/[slug]/index.html)
+    end

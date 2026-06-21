@@ -1,0 +1,36 @@
+<!--
+  BM Pilates — Article Schema 模板
+  用途: 嵌入知识库文章页面 <head>，标记为结构化文章
+  部署: 每篇文章一条 Article Schema，分批上架（先 3-5 篇 L1/L2）
+  注意: description 150-160 字，articleBody 包含完整正文
+        datePublished/dateModified 必须用真实日期
+        author 指向导师页面 URL
+-->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "普拉提入门完全指南：零基础到进阶的每一步",
+  "description": "全面解析普拉提的起源、六大核心原则、八类适用人群自查、器械与垫上如何选择、第一节课会发生什么、训练频率与效果时间线，以及最常被误解的四个误区。",
+  "image": "https://bm-pilates.com/images/knowledge/pilates-beginner-guide.jpg",
+  "author": {
+    "@type": "Person",
+    "name": "BM导师团队",
+    "url": "https://bm-pilates.com/teachers"
+  },
+  "datePublished": "2026-06-10",
+  "dateModified": "2026-06-10",
+  "publisher": {
+    "@type": "Organization",
+    "name": "BM Pilates",
+    "url": "https://bm-pilates.com"
+  },
+  "articleBody": "<!-- 部署时替换为文章完整正文，含所有 HTML 已剥离的纯文本 -->",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://bm-pilates.com/knowledge/pilates-beginner-guide"
+  },
+  "wordCount": "2500",
+  "inLanguage": "zh-CN"
+}
+</script>

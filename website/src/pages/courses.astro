@@ -1,0 +1,157 @@
+---
+/**
+ * 课程体系页 — Tab 切换体验课/正式课
+ * hero-mini 区域 + Tab 切换 + 课程卡片网格 + 底部 CTA
+ */
+
+import PageLayout from '../layouts/PageLayout.astro';
+import CourseCard from '../components/CourseCard.astro';
+import CTA from '../components/CTA.astro';
+import { trialCourses, formalCourses } from '../data/courses';
+---
+
+<PageLayout
+  title="课程体系 | BM身心普拉提 — 私教体验课 · 一对一私教 · 精品小班"
+  description="BM身心普拉提提供三种课程形式：私教体验课（含体态评估+核心床训练）、一对一私教课（55分钟定制化训练）、精品小班课（2-4人）。由北极星认证教练一对一手把手指导。"
+  navbarVariant="default"
+  ogType="website"
+>
+  <!-- Hero Mini -->
+  <section class="bg-[var(--background)] pt-[160px] pb-[60px]">
+    <div class="mx-auto max-w-[1440px] px-[80px]">
+      <div class="mb-[16px]">
+        <span class="font-[var(--font-caption)] text-[14px] font-semibold uppercase tracking-[0.2em] text-[var(--muted-foreground)]">
+          OUR COURSES
+        </span>
+      </div>
+      <h1 class="font-[var(--font-primary)] text-[48px] font-bold leading-tight text-[var(--foreground)]">
+        课程体系
+      </h1>
+      <p class="mt-[16px] max-w-[680px] text-[18px] leading-[1.8] text-[var(--muted-foreground)]">
+        从体态评估到产后修复，从核心训练到颅骶疗法。9 门课程覆盖体态、孕产、康复三大方向，由北极星认证教练一对一定制方案。
+      </p>
+    </div>
+  </section>
+
+  <!-- Tab 切换区 -->
+  <section class="bg-[var(--background)] pb-[100px]">
+    <div class="mx-auto max-w-[1440px] px-[80px]">
+      <!-- Tab 按钮 -->
+      <div class="mb-[48px] flex gap-[8px] border-b border-[var(--border)]">
+        <button
+          class="course-tab active px-[32px] py-[16px] font-[var(--font-secondary)] text-[18px] font-medium transition-colors border-b-2 -mb-[1px] border-[var(--accent)] text-[var(--accent)]"
+          data-tab="trial"
+        >
+          体验课（{trialCourses.length} 门）
+        </button>
+        <button
+          class="course-tab px-[32px] py-[16px] font-[var(--font-secondary)] text-[18px] font-medium transition-colors border-b-2 -mb-[1px] border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+          data-tab="formal"
+        >
+          正式课（{formalCourses.length} 门）
+        </button>
+      </div>
+
+      <!-- 体验课面板 -->
+      <div class="course-panel block" data-panel="trial">
+        <div class="mb-[24px]">
+          <p class="font-[var(--font-secondary)] text-[16px] text-[var(--muted-foreground)]">
+            低门槛体验，感受北极星认证教练的专业教学。适合首次到店、想了解自身身体状况的客户。
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-[24px]">
+          {trialCourses.map((course) => (
+            <CourseCard course={course} variant="default" />
+          ))}
+        </div>
+      </div>
+
+      <!-- 正式课面板 -->
+      <div class="course-panel hidden" data-panel="formal">
+        <div class="mb-[24px]">
+          <p class="font-[var(--font-secondary)] text-[16px] text-[var(--muted-foreground)]">
+            系统训练方案，由北极星认证教练一对一定制。覆盖体态矫正、孕产修复、运动康复三大方向。
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-[24px]">
+          {formalCourses.map((course) => (
+            <CourseCard course={course} variant="default" />
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 底部 CTA -->
+  <CTA variant="assessment" />
+</PageLayout>
+
+<script>
+  /**
+   * 课程页 Tab 切换交互
+   */
+  const initCourseTabs = () => {
+    const tabs = document.querySelectorAll<HTMLButtonElement>('.course-tab');
+    const panels = document.querySelectorAll<HTMLElement>('.course-panel');
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const targetTab = tab.dataset.tab;
+
+        // 更新 Tab 样式
+        tabs.forEach((t) => {
+          t.classList.remove('active', 'border-[var(--accent)]', 'text-[var(--accent)]');
+          t.classList.add('border-transparent', 'text-[var(--muted-foreground)]');
+        });
+        tab.classList.add('active', 'border-[var(--accent)]', 'text-[var(--accent)]');
+        tab.classList.remove('border-transparent', 'text-[var(--muted-foreground)]');
+
+        // 切换 Panel（带淡入动画）
+        panels.forEach((panel) => {
+          if (panel.dataset.panel === targetTab) {
+            panel.classList.remove('hidden');
+            panel.style.opacity = '0';
+            requestAnimationFrame(() => {
+              panel.style.transition = 'opacity 0.3s ease';
+              panel.style.opacity = '1';
+            });
+          } else {
+            panel.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // 处理 URL hash 锚点跳转
+    const hash = window.location.hash;
+    if (hash) {
+      const courseId = hash.substring(1);
+      const courseCard = document.getElementById(courseId);
+      if (courseCard) {
+        // 如果是正式课的课程，先切换到正式课 Tab
+        const formalCourseIds = [
+          'posture-shaping',
+          'scoliosis-youth',
+          'prenatal-pilates',
+          'postpartum-rehab',
+          'visceral-fascia',
+          'craniosacral',
+        ];
+        if (formalCourseIds.includes(courseId)) {
+          const formalTab = document.querySelector<HTMLButtonElement>('[data-tab="formal"]');
+          formalTab?.click();
+        }
+        // 延迟滚动到目标
+        setTimeout(() => {
+          courseCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 300);
+      }
+    }
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initCourseTabs);
+  } else {
+    initCourseTabs();
+  }
+</script>
